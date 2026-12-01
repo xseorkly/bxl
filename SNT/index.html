@@ -78,6 +78,31 @@ details summary{cursor:pointer;font-weight:600}
 code{background:var(--paper2);padding:2px 6px;border-radius:6px;font-size:.9em}
 footer{padding:40px 0 60px;color:var(--body);font-size:.92rem}
 /* viewer */
+
+#anim{position:fixed;inset:0;background:#0C1426;z-index:120;display:none;flex-direction:column;color:#BFCADB}
+#anim.open{display:flex}
+#anim .atabs{display:flex;gap:6px;padding:10px 14px 0;overflow-x:auto}
+#anim .atabs button{background:#16223F;color:#BFCADB;border:0;border-radius:8px 8px 0 0;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer;text-align:left;white-space:nowrap}
+#anim .atabs button small{display:block;font-size:.72rem;opacity:.7}
+#anim .atabs button.on{background:#D9662B;color:#fff}
+#anim .astage{flex:1;display:flex;align-items:center;justify-content:center;padding:14px;min-height:0}
+#anim .aframe{max-width:calc((100vh - 170px) * 16 / 9);box-shadow:0 20px 60px rgba(0,0,0,.4);border-radius:8px}
+#anim .aframe.live{background:#F4F2EC;display:flex;flex-direction:column}
+#anim .ahead{font-weight:700;color:#14213D;padding:10px 16px;border-bottom:1px solid #E2DED3}
+#anim iframe{flex:1;border:0;width:100%}
+#anim .anotes{display:none;max-height:22vh;overflow:auto;background:#16223F;color:#E8ECF3;padding:12px 18px;line-height:1.5}
+#anim .anotes.show{display:block}
+#anim .abar{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+#anim .abar button{background:#1F2E50;color:#F7F5EF;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}
+#anim .abar .anext{background:#D9662B}
+#anim .acount{margin-right:auto}
+#anim .atime{font-variant-numeric:tabular-nums;font-size:1.4rem;font-weight:700;color:#F7F5EF;min-width:70px;text-align:right}
+#anim .atime.over{color:#F2A36F}
+.deck section .aq{font-size:44px;line-height:1.35;margin-top:30px}.deck section .aq li{margin:22px 0;font-size:46px;line-height:1.3}
+.deck section .aq2{font-size:32px;line-height:1.35;margin-top:14px}.deck section .aq2 li{margin:14px 0;font-size:34px;line-height:1.3}
+.deck .aqr{background:#fff;padding:24px;border-radius:16px;flex:none}
+.animgo{display:inline-block;margin-left:10px;font-size:.8rem;font-weight:600;color:#D9662B;text-decoration:none}
+@media print{#anim{display:none}}
 #viewer{position:fixed;inset:0;background:#0C1426;z-index:100;display:none;flex-direction:column}
 #viewer.open{display:flex}
 #viewer .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:18px}
@@ -226,6 +251,8 @@ footer{padding:40px 0 60px;color:var(--body);font-size:.92rem}
   select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
   .avg{font-size:2rem;font-weight:700}
   .hidden{display:none}
+  body.embed header,body.embed #qrcard,body.embed .notice{display:none}
+  body.embed main{padding-top:10px}
 
 </style>
 </head>
@@ -250,7 +277,8 @@ footer{padding:40px 0 60px;color:var(--body);font-size:.92rem}
 <p class="lead">Réseaux sociaux, smartphones, environnement, RGPD, IA : ce que la SNT apporte vraiment aux élèves, et comment le faire vivre en classe.</p>
 <div class="meta"><span>Bruxelles</span><span>10-11 décembre 2026</span><span>2 heures</span><span>Professeurs de SNT, référents numériques, documentalistes</span></div>
 <div class="btns">
-<a class="btn" href="#" data-participer>Répondre au tour de table et au quiz</a>
+<a class="btn" href="?animer=1">Animer la formation</a>
+<a class="btn ghost" href="#" data-participer>Répondre au tour de table et au quiz</a>
 <button class="btn ghost" data-present="0">Lancer le diaporama</button>
 <a class="btn ghost" href="#programme">Voir le programme</a>
 </div>
@@ -279,13 +307,13 @@ footer{padding:40px 0 60px;color:var(--body);font-size:.92rem}
 <h2>Le déroulé en un coup d'œil</h2>
 <p class="intro">Plus de 80 minutes sur 120 sont consacrées à la parole et aux activités des participants. Les phases détaillées plus bas servent de modules d'apport : le formateur en choisit deux ou trois selon ce qui ressort de l'atelier.</p>
 <div class="prog">
-<div class="pstep"><span class="time">0:00 · 5 min</span><h3>Accueil</h3><p>Le cadre et l'objectif : repartir avec un projet d'établissement construit ensemble.</p></div>
-<div class="pstep"><span class="time">0:05 · 15 min</span><h3><a href="#phase1">Tour de table : la SNT pour vous</a></h3><p>Six questions par QR code, nuage de mots.</p></div>
-<div class="pstep"><span class="time">0:20 · 25 min</span><h3><a href="#questionner">Atelier « Et vous ? » : vos pratiques, vos questions</a></h3><p>Dix questions ouvertes, lecture collective des réponses, questions à poser aux élèves.</p></div>
-<div class="pstep"><span class="time">0:45 · 10 min</span><h3><a href="#phase2">Quiz : le numérique et la société</a></h3><p>Dix questions corrigées, débriefing des moins réussies.</p></div>
-<div class="pstep"><span class="time">0:55 · 25 min</span><h3><a href="#phase3">Apports choisis selon les réponses</a></h3><p>IA (<a href="#phase3">phase 3</a>), RGPD (<a href="#phase4">phase 4</a>), projet (<a href="#phase5">phase 5</a>), appuyés sur les <a href="#contenus">contenus</a>.</p></div>
-<div class="pstep"><span class="time">1:20 · 30 min</span><h3><a href="#questionner">Co-construire le projet d'établissement</a></h3><p>Regrouper les réponses en priorités, voter, remplir le canevas.</p></div>
-<div class="pstep"><span class="time">1:50 · 10 min</span><h3><a href="#phase6">Bilan et engagements</a></h3><p>Retour au nuage de mots, engagements, évaluation.</p></div>
+<div class="pstep"><span class="time">0:00 · 5 min</span><a class="animgo" href="?animer=1#t0">▶ Animer ce temps</a><h3>Accueil</h3><p>Le cadre et l'objectif : repartir avec un projet d'établissement construit ensemble.</p></div>
+<div class="pstep"><span class="time">0:05 · 15 min</span><a class="animgo" href="?animer=1#t1">▶ Animer ce temps</a><h3><a href="#phase1">Tour de table : la SNT pour vous</a></h3><p>Six questions par QR code, nuage de mots.</p></div>
+<div class="pstep"><span class="time">0:20 · 25 min</span><a class="animgo" href="?animer=1#t2">▶ Animer ce temps</a><h3><a href="#questionner">Atelier « Et vous ? » : vos pratiques, vos questions</a></h3><p>Dix questions ouvertes, lecture collective des réponses, questions à poser aux élèves.</p></div>
+<div class="pstep"><span class="time">0:45 · 10 min</span><a class="animgo" href="?animer=1#t3">▶ Animer ce temps</a><h3><a href="#phase2">Quiz : le numérique et la société</a></h3><p>Dix questions corrigées, débriefing des moins réussies.</p></div>
+<div class="pstep"><span class="time">0:55 · 25 min</span><a class="animgo" href="?animer=1#t4">▶ Animer ce temps</a><h3><a href="#phase3">Apports choisis selon les réponses</a></h3><p>IA (<a href="#phase3">phase 3</a>), RGPD (<a href="#phase4">phase 4</a>), projet (<a href="#phase5">phase 5</a>), appuyés sur les <a href="#contenus">contenus</a>.</p></div>
+<div class="pstep"><span class="time">1:20 · 30 min</span><a class="animgo" href="?animer=1#t5">▶ Animer ce temps</a><h3><a href="#questionner">Co-construire le projet d'établissement</a></h3><p>Regrouper les réponses en priorités, voter, remplir le canevas.</p></div>
+<div class="pstep"><span class="time">1:50 · 10 min</span><a class="animgo" href="?animer=1#t6">▶ Animer ce temps</a><h3><a href="#phase6">Bilan et engagements</a></h3><p>Retour au nuage de mots, engagements, évaluation.</p></div>
 </div>
 </div></section>
 
@@ -945,6 +973,18 @@ footer{padding:40px 0 60px;color:var(--body);font-size:.92rem}
 </div>
 </div>
 
+<div id="anim" aria-label="Animer la formation">
+<nav class="atabs"></nav>
+<div class="astage"><div class="aframe frame"></div></div>
+<div class="anotes"></div>
+<div class="abar">
+<button class="aprev">← Précédent</button><button class="anext">Suivant →</button>
+<span class="acount"></span>
+<span class="atime">0:00</span><button class="aplay">Démarrer</button><button class="areset">↺</button>
+<button class="anbtn">Notes</button><button class="afull">Plein écran</button><button class="aquit">Quitter</button>
+</div>
+</div>
+
 <main id="app" style="display:none"></main>
 
 <script>
@@ -994,6 +1034,157 @@ window.addEventListener('resize',()=>fit(vf));
 function quizLink(mode){ const u=new URL(location.href); u.hash=''; u.search=''; u.searchParams.set(mode==='formateur'?'mode':'participer', mode==='formateur'?'formateur':'1'); u.searchParams.set('session', DEFAULT_SESSION); return u.toString(); }
 document.querySelectorAll('[data-participer]').forEach(a=>a.href=quizLink('participant'));
 document.querySelectorAll('[data-formateur]').forEach(a=>a.href=quizLink('formateur'));
+/* ================= MODE ANIMER : la séance, temps par temps ================= */
+const TEMPS = [
+ {id:"t0", h:"0:00", d:5, titre:"Accueil", ecrans:[
+   {t:"slide", id:"cover"},
+   {t:"slide", id:"programme"},
+   {t:"slide", id:"principe"}
+ ]},
+ {id:"t1", h:"0:05", d:15, titre:"Tour de table", ecrans:[
+   {t:"slide", id:"tourdetable"},
+   {t:"qr", parcours:"tour", titre:"Tour de table : flashez le QR code", sous:"6 questions sur la SNT, puis le quiz · anonyme · 8 minutes",
+    notes:"Laisser 5 minutes. Ne rien commenter pendant que les réponses arrivent. Ceux qui finissent vite peuvent enchaîner sur le quiz."},
+   {t:"live", view:"tour", titre:"Vos réponses", notes:"Lire le nuage de mots à voix haute. Filtrer par profil : maths, physique-chimie, documentalistes, référents. Qu'est-ce qui revient ? Qu'est-ce qui diffère ?"},
+   {t:"q", sur:"Discussion", titre:"La SNT, pour vous, c'est…", items:[
+     "Qu'est-ce que vous faites vraiment en SNT ? Quels thèmes, quelles activités ?",
+     "Quelle place a l'impact sociétal dans vos séances ?",
+     "Qu'est-ce qui est difficile ? Le temps, le matériel, la légitimité, la programmation ?",
+     "Documentalistes et référents : comment êtes-vous associés à la SNT ?"],
+    notes:"5 minutes. Faire parler un participant de chaque profil. Noter au tableau les difficultés : on y reviendra au moment du projet."},
+   {t:"slide", id:"discussion"}
+ ]},
+ {id:"t2", h:"0:20", d:25, titre:"Atelier « Et vous ? »", ecrans:[
+   {t:"slide", id:"etvous"},
+   {t:"qr", parcours:"atelier", titre:"Atelier : vos pratiques, vos questions", sous:"10 questions ouvertes · anonyme · 12 minutes",
+    notes:"Laisser 12 minutes. Pendant ce temps, ouvrir l'écran suivant pour voir arriver les réponses."},
+   {t:"live", view:"atelier", titre:"Ce que vous avez répondu", notes:"Lire à voix haute quelques réponses par thème. Demander : qu'est-ce qui revient ? qu'est-ce qui vous surprend ? qu'est-ce qui manque ?"},
+   {t:"duo", sur:"Thème 1", titre:"Réseaux sociaux et smartphones",
+    g:{h:"Et vous ?", items:["Que faites-vous déjà avec vos élèves sur les réseaux sociaux ?","La règle sur le smartphone a-t-elle été discutée avec les élèves ?","Qu'observez-vous : fatigue, conflits en ligne, comparaison ?","Est-ce le rôle de la SNT, de la vie scolaire, de toute l'équipe ?"]},
+    d:{h:"Et vos élèves ?", items:["Pourquoi l'application est-elle gratuite ? Qui paie, et avec quoi ?","Pourquoi ton fil est-il différent de celui de ton voisin ?","As-tu du mal à arrêter de faire défiler ? Est-ce un hasard ?","Qui peut voir tes publications ? En es-tu sûr ?"]},
+    notes:"Notions : algorithmes de recommandation, modèle économique fondé sur les données, cyberharcèlement (avec le CPE, programme pHARe). Ne pas faire la morale, ne jamais demander à un élève de montrer son compte."},
+   {t:"duo", sur:"Thème 2", titre:"Données personnelles et RGPD",
+    g:{h:"Et vous ?", items:["Quelles données d'élèves passent par vos outils ?","Savez-vous qui est le DPO de votre établissement ?","Avez-vous déjà utilisé un outil sans savoir où allaient les données ?","Comment informez-vous élèves et familles ?"]},
+    d:{h:"Et vos élèves ?", items:["Ton prénom, ta voix, ta position, ton pseudo : données personnelles ?","Que sait de toi l'application que tu utilises le plus ?","Pourquoi une lampe torche demanderait-elle ta position ?","Une photo publiée peut-elle vraiment être supprimée ?"]},
+    notes:"Activité forte : rédiger en groupe une vraie demande d'accès à ses données (article 15 du RGPD). Lire les métadonnées d'une photo."},
+   {t:"duo", sur:"Thème 3", titre:"Impact environnemental du numérique",
+    g:{h:"Et vous ?", items:["Abordez-vous l'impact environnemental ? Dans quel thème ?","Combien de temps gardez-vous votre téléphone ?","L'établissement a-t-il une politique sur le matériel ?","Travaillez-vous avec les éco-délégués ?"]},
+    d:{h:"Et vos élèves ?", items:["D'où viennent les métaux de ton smartphone ? Où finira-t-il ?","Qu'est-ce qui pollue le plus : le fabriquer ou l'utiliser ?","Une vidéo, un mail, une question à une IA : même consommation ?","Renoncer au numérique, ou mieux l'utiliser ?"]},
+    notes:"Repère : le numérique pèse 4,4 % de l'empreinte carbone de la France, dont 50 % pour les terminaux (ADEME-Arcep, 2025). Garder son téléphone plus longtemps est le premier levier."},
+   {t:"duo", sur:"Thème 4", titre:"Intelligence artificielle",
+    g:{h:"Et vous ?", items:["Comment vos élèves utilisent-ils l'IA ?","L'utilisez-vous pour préparer vos cours ? Le dites-vous ?","Avez-vous reçu un devoir écrit par une IA ? Qu'avez-vous fait ?","Existe-t-il une règle commune dans l'établissement ?"]},
+    d:{h:"Et vos élèves ?", items:["Pour comprendre, ou pour qu'elle fasse à ta place ?","Une IA peut-elle se tromper ? Comment le saurais-tu ?","Une IA « comprend »-elle ce qu'elle écrit ?","Apprends-tu quelque chose quand l'IA fait l'exercice ?"]},
+    notes:"Lien avec le code 1-2-3 et les consignes du CSEN (avant, pendant, après). Activité sans code : entraîner un modèle d'images puis lui faire faire des erreurs."}
+ ]},
+ {id:"t3", h:"0:45", d:10, titre:"Quiz", ecrans:[
+   {t:"slide", id:"quiz"},
+   {t:"live", view:"quiz", titre:"Résultats du quiz", notes:"Commenter les 3 questions les moins réussies. Pour chacune : dans quel thème du programme l'aborder ?"},
+   {t:"slide", id:"chiffres"}
+ ]},
+ {id:"t4", h:"0:55", d:25, titre:"Apports", ecrans:[
+   {t:"slide", id:"pourquoiimpact"},
+   {t:"slide", id:"calendrier"},
+   {t:"slide", id:"pourquoiia"},
+   {t:"slide", id:"travailleria"},
+   {t:"slide", id:"dispositifs"},
+   {t:"slide", id:"pierreloti"},
+   {t:"q", sur:"RGPD", titre:"Qu'est-ce que le RGPD ?", items:[
+     "Règlement européen 2016/679, applicable depuis le 25 mai 2018 dans toute l'Union européenne",
+     "Donnée personnelle : toute information qui identifie une personne, directement ou indirectement",
+     "Principes : une finalité, le minimum de données, une durée limitée, la sécurité, la transparence",
+     "Droits : information, accès, rectification, effacement, opposition, portabilité",
+     "Dans l'établissement : le chef d'établissement est responsable, le DPO conseille et vérifie"],
+    notes:"Dès 15 ans, un élève consent seul aux traitements fondés sur le consentement ; ce n'est pas une majorité numérique globale (CNIL). Enchaîner sur l'atelier de cas."},
+   {t:"slide", id:"pourquoirgpd"},
+   {t:"slide", id:"rgpd"},
+   {t:"slide", id:"cas"},
+   {t:"slide", id:"exemple"},
+   {t:"q", sur:"Débat", titre:"Les questions que je me suis posées", items:[
+     "Interdire le smartphone au lycée, ou apprendre à s'en servir ?",
+     "Doit-on parler de nos propres usages numériques aux élèves ?",
+     "Interdire l'IA pour les devoirs, ou l'autoriser en demandant de l'expliquer ?",
+     "Comment évaluer un travail quand on ne sait pas ce que l'élève a fait lui-même ?",
+     "Le professeur de SNT est-il le seul responsable de l'éducation au numérique ?"],
+    notes:"Choisir une ou deux questions selon le temps. Pas de bonne réponse : faire émerger les positions et les arguments."}
+ ]},
+ {id:"t5", h:"1:20", d:30, titre:"Construire le projet", ecrans:[
+   {t:"slide", id:"coconstruire"},
+   {t:"live", view:"atelier", titre:"Vos idées de projet", notes:"Se concentrer sur les questions A8 (le projet commun), A9 (qui) et A10 (besoins). Regrouper à voix haute en 3 à 8 priorités. Les écrire à l'écran suivant."},
+   {t:"live", view:"vote", titre:"Les priorités soumises au vote", notes:"Écrire une priorité par ligne dans le cadre (programme, IA encadrée, RGPD, pas de programmation), puis « Publier les propositions ». Passer ensuite à l'écran du QR code."},
+   {t:"qr", parcours:"vote", titre:"Votez pour le projet", sous:"3 priorités, un engagement, un obstacle · 5 minutes",
+    notes:"Les participants qui ont déjà répondu à l'atelier gardent leur profil. Revenir à l'écran précédent pour voir le vote."},
+   {t:"live", view:"vote", titre:"Résultat du vote", notes:"Annoncer la priorité en tête. Lire quelques engagements et obstacles."},
+   {t:"slide", id:"canevas"}
+ ]},
+ {id:"t6", h:"1:50", d:10, titre:"Bilan", ecrans:[
+   {t:"slide", id:"bilan"},
+   {t:"live", view:"tour", titre:"Retour au nuage de mots du début", notes:"Est-ce que vous diriez encore la même chose ? Chacun dit son engagement en une phrase."}
+ ]}
+];
+
+(function(){
+const P = new URLSearchParams(location.search);
+if(!P.has("animer")) return;
+const SESS = P.get("session") || DEFAULT_SESSION;
+document.getElementById("site").style.display="none";
+const A = document.getElementById("anim"); A.classList.add("open"); document.body.style.overflow="hidden";
+document.title = "Animer · Formation SNT";
+const tabs = A.querySelector(".atabs"), frame = A.querySelector(".aframe"), notesEl = A.querySelector(".anotes");
+tabs.innerHTML = TEMPS.map((t,k)=>`<button data-k="${k}"><small>${t.h} · ${t.d} min</small>${t.titre}</button>`).join("");
+tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.k,0));
+let ti=0, ei=0, left=0, running=false, timer=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function pURL(pc){ const u=new URL(location.href); u.search=""; u.hash=""; u.searchParams.set("participer","1"); u.searchParams.set("session",SESS); if(pc!=="tour") u.searchParams.set("parcours",pc); return u.toString(); }
+function fURL(v){ const u=new URL(location.href); u.search=""; u.hash=""; u.searchParams.set("mode","formateur"); u.searchParams.set("session",SESS); u.searchParams.set("view",v); u.searchParams.set("embed","1"); return u.toString(); }
+function section(cls,inner){ return `<div class="scaler deck"><section class="${cls}" style="display:flex;flex-direction:column">${inner}</section></div>`; }
+function render(){
+  const T=TEMPS[ti], E=T.ecrans[ei];
+  tabs.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===ti));
+  let notes = E.notes || "";
+  frame.classList.toggle("live", E.t==="live");
+  if(E.t==="slide"){
+    const s = SLIDES.find(x=>x.id===E.id);
+    frame.innerHTML = `<div class="scaler deck">${s?s.html:""}</div>`; notes = s ? s.notes : "";
+  } else if(E.t==="q"){
+    frame.innerHTML = section("", `<p class="eyebrow">${esc(E.sur)}</p><h2>${esc(E.titre)}</h2><ol class="aq">${E.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`);
+  } else if(E.t==="duo"){
+    const col=(c,cls)=>`<div class="card ${cls}"><span class="tag">${esc(c.h)}</span><ul class="aq2">${c.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+    frame.innerHTML = section("", `<p class="eyebrow">${esc(E.sur)}</p><h2>${esc(E.titre)}</h2><div class="grid2" style="flex:1;align-content:center">${col(E.g,"")}${col(E.d,"or")}</div>`);
+  } else if(E.t==="qr"){
+    frame.innerHTML = section("dark", `<p class="eyebrow">Avec votre téléphone</p><h2>${esc(E.titre)}</h2><div style="display:flex;gap:90px;align-items:center;flex:1"><div class="aqr" id="aqr"></div><div><p style="font-size:44px;line-height:1.3">${esc(E.sous)}</p><p style="font-size:24px;opacity:.75;margin-top:40px;word-break:break-all">${esc(pURL(E.parcours))}</p></div></div>`);
+    try{ new QRCode(document.getElementById("aqr"),{text:pURL(E.parcours),width:600,height:600}); }catch(e){ document.getElementById("aqr").textContent="QR code indisponible"; }
+  } else if(E.t==="live"){
+    frame.innerHTML = `<div class="ahead">${esc(E.titre)}</div><iframe src="${esc(fURL(E.view))}" title="${esc(E.titre)}"></iframe>`;
+  }
+  notesEl.textContent = notes || "Pas de notes pour cet écran.";
+  A.querySelector(".acount").textContent = `${T.titre} · écran ${ei+1} / ${T.ecrans.length}`;
+  fitA(); history.replaceState(null,"","#"+T.id+"-"+(ei+1));
+}
+function fitA(){ const s=frame.querySelector(".scaler"); if(s) s.style.transform="scale("+(frame.clientWidth/1920)+")"; }
+function setTimer(){ left = TEMPS[ti].d*60; showT(); }
+function showT(){ const n=Math.abs(left), m=Math.floor(n/60), s=String(n%60).padStart(2,"0"); const el=A.querySelector(".atime"); el.textContent=(left<0?"+":"")+m+":"+s; el.classList.toggle("over",left<0); A.querySelector(".aplay").textContent=running?"Pause":"Démarrer"; }
+function toggleT(){ running=!running; clearInterval(timer); if(running) timer=setInterval(()=>{left--; showT();},1000); showT(); }
+function go(t,e){ const changed = t!==ti; ti=Math.max(0,Math.min(TEMPS.length-1,t)); ei=Math.max(0,Math.min(TEMPS[ti].ecrans.length-1,e)); if(changed){ setTimer(); } render(); }
+function next(){ if(ei<TEMPS[ti].ecrans.length-1) go(ti,ei+1); else if(ti<TEMPS.length-1) go(ti+1,0); }
+function prev(){ if(ei>0) go(ti,ei-1); else if(ti>0) go(ti-1,TEMPS[ti-1].ecrans.length-1); }
+A.querySelector(".anext").onclick=next; A.querySelector(".aprev").onclick=prev;
+A.querySelector(".aplay").onclick=toggleT;
+A.querySelector(".areset").onclick=()=>{ setTimer(); };
+A.querySelector(".anbtn").onclick=()=>notesEl.classList.toggle("show");
+A.querySelector(".afull").onclick=()=>{ if(!document.fullscreenElement) A.requestFullscreen&&A.requestFullscreen(); else document.exitFullscreen(); };
+A.querySelector(".aquit").onclick=()=>{ location.href=location.pathname; };
+document.addEventListener("keydown",e=>{ if(e.target.closest&&e.target.closest("textarea,input,select")) return;
+  if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();next();}
+  if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();prev();}
+  if(e.key==="n"||e.key==="N") notesEl.classList.toggle("show");
+  if(e.key==="f"||e.key==="F") A.querySelector(".afull").click();
+  if(e.key==="t"||e.key==="T") toggleT(); });
+new ResizeObserver(fitA).observe(frame);
+const m = location.hash.match(/^#(t\d)(?:-(\d+))?/); let t0=0,e0=0;
+if(m){ t0=Math.max(0,TEMPS.findIndex(t=>t.id===m[1])); e0=(+m[2]||1)-1; }
+ti=t0; ei=Math.min(e0,TEMPS[ti].ecrans.length-1); setTimer(); render();
+})();
+
 </script>
 
 <script>
@@ -1217,7 +1408,7 @@ function renderFormateurShell(){
   document.getElementById("subtitle").textContent = "Écran formateur · session « "+SESSION+" »";
   app.innerHTML = `
   ${DEMO?`<div class="notice">Mode démo : seules les réponses saisies dans ce navigateur apparaissent. Renseignez APPS_SCRIPT_URL pour la collecte en direct.</div>`:""}
-  <div class="card"><div class="qr-wrap"><div id="qrcode"></div>
+  <div class="card" id="qrcard"><div class="qr-wrap"><div id="qrcode"></div>
     <div><div class="step">Pour répondre</div><h2>Scannez le QR code</h2><p class="url">${esc(participantURL())}</p>
     <p class="muted" id="qrhint">Réponses anonymes · environ 8 minutes.</p></div></div></div>
   <div class="toolbar">
@@ -1236,6 +1427,8 @@ function renderFormateurShell(){
     el.parentElement.querySelector(".url").textContent=participantURL();
     const v=document.getElementById("view").value; document.getElementById("qrhint").textContent = v==="atelier"?"Réponses anonymes · environ 12 minutes.":v==="vote"?"Réponses anonymes · environ 5 minutes.":"Réponses anonymes · environ 8 minutes.";
     document.getElementById("optsbox").classList.toggle("hidden", v!=="vote"); };
+  const pv=params.get("view"); if(pv && document.querySelector('#view option[value="'+pv+'"]')) document.getElementById("view").value=pv;
+  if(params.get("embed")) document.body.classList.add("embed");
   setQR();
   document.getElementById("refresh").onclick=loadResults;
   document.getElementById("view").onchange=()=>{ setQR(); draw(); };
@@ -1305,7 +1498,7 @@ function draw(){
 
 if(PARCOURS==="vote") loadOpts().then(()=>{ if(MODE==="participant") renderParticipant(); });
 if(MODE){
-  document.getElementById("site").style.display="none"; document.getElementById("viewer").remove();
+  document.getElementById("site").style.display="none"; document.getElementById("viewer").remove(); document.getElementById("anim").remove();
   document.getElementById("sitecss").media="not all"; document.getElementById("deckcss").media="not all"; document.getElementById("quizcss").media="all";
   const hd=document.createElement("header"); hd.innerHTML='<h1>Formation enseignante SNT · tour de table et quiz</h1><p id="subtitle">Bruxelles · 10-11 décembre 2026</p>';
   app.before(hd); app.style.display="block"; document.title="SNT · tour de table et quiz";
