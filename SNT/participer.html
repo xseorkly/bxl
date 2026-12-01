@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Je participe · Formation SNT</title>
+<script src="config.js"></script>
+<style>
+:root{--ink:#14213D;--paper:#F7F5EF;--line:#E2DED3;--muted:#5A6478;--acc:#D9662B;--acc2:#2F6F8F;--ok:#2E7D4F;--ko:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:14px 18px}
+header b{display:block;font-size:1.1rem}header span{opacity:.75;font-size:.9rem}
+main{max-width:560px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.step{color:var(--acc2);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+h1{font-size:1.35rem;line-height:1.3;margin:6px 0 8px}
+.aide{color:var(--muted);margin:0 0 14px}
+button,input,textarea{font:inherit}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;font-size:1.05rem;color:var(--ink)}
+.opt.sel{border-color:var(--acc);background:#FFF3EB}
+.opt.good{border-color:var(--ok);background:#EAF5EE}
+.opt.bad{border-color:var(--ko);background:#FCEBEA}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.scale button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:16px 0;font-size:1.3rem;font-weight:700;color:var(--ink)}
+.scale button.sel{border-color:var(--acc);background:#FFF3EB}
+.lbl{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;font-size:1.05rem;background:#fff}
+textarea{min-height:110px}
+.go{display:block;width:100%;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px;font-size:1.1rem;font-weight:700;margin-top:12px}
+.ghost{background:none;border:0;color:var(--acc2);text-decoration:underline;padding:8px 0;margin-top:6px}
+.wait{text-align:center;color:var(--muted);padding:24px 6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}
+.done{text-align:center}.done .ok{font-size:2.4rem;color:var(--ok)}
+.loin{background:var(--ink);color:#fff;border-radius:12px;padding:14px;margin-top:12px}
+.expli{background:#EAF5EE;border-left:4px solid var(--ok);padding:10px 12px;border-radius:0 10px 10px 0;margin-top:10px}
+.who{color:var(--muted);font-size:.85rem;text-align:center;margin-top:16px}
+.err{color:var(--ko);font-size:.9rem;margin-top:6px}
+</style>
+</head>
+<body>
+<header><b>Formation enseignante SNT</b><span>Bruxelles · une question à la fois</span></header>
+<main id="app"></main>
+<script src="seance.js"></script>
+<script src="live.js"></script>
+<script>
+const app=document.getElementById("app");
+const K=n=>"snt_"+n+"_"+SESSION;
+const store={get:(n,d)=>{try{return JSON.parse(localStorage.getItem(K(n)))??d}catch(e){return d}}, set:(n,v)=>{try{localStorage.setItem(K(n),JSON.stringify(v))}catch(e){}}};
+const pid=store.get("pid",null)||(()=>{const v=Math.random().toString(36).slice(2,10); store.set("pid",v); return v;})();
+let me=store.get("me",null);               // {prenom, profil}
+let answers=store.get("ans",{});            // id -> valeur envoyée
+let draft={}, editing={}, current=null, OPTS=[];
+const row=(q,v)=>({participant:pid, profil:me.profil, prenom:me.prenom||"", question:q, reponse:v});
+
+function join(){
+  let sel=null;
+  app.innerHTML=`<div class="card"><div class="step">Bienvenue</div><h1>Rejoindre la formation</h1>
+    <p class="aide">Une seule fois : ensuite, gardez cette page ouverte. Les questions arriveront ici.</p>
+    <label for="pn"><b>Prénom</b> (facultatif)</label><input type="text" id="pn" maxlength="40" placeholder="Laisser vide pour rester anonyme" style="margin:6px 0 14px">
+    <b>Vous êtes…</b>${PROFILS.map((p,k)=>`<button class="opt" data-k="${k}">${esc(p)}</button>`).join("")}
+    <p class="err" id="er"></p><button class="go" id="ok">Rejoindre</button>
+    <p class="aide" style="font-size:.85rem;margin-top:12px">Données : profil, réponses, prénom seulement si vous le donnez. Elles servent à animer la séance et sont supprimées ensuite (RGPD).</p></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ sel=PROFILS[+b.dataset.k]; app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b)); document.getElementById("er").textContent=""; });
+  document.getElementById("ok").onclick=async()=>{ if(!sel){ document.getElementById("er").textContent="Choisissez votre profil."; return; }
+    me={prenom:document.getElementById("pn").value.trim().slice(0,40), profil:sel}; store.set("me",me);
+    await send([row("JOIN","")]); current=null; draw(); poll(); };
+}
+
+function view(){
+  if(!current) return `<div class="card wait"><span class="dot"></span><p>Vous êtes connecté. La prochaine question arrive ici.</p><p>Regardez l'écran.</p></div>`;
+  const revealed=current.endsWith("!"); const id=current.replace(/!$/,""); const S=stepById(id);
+  if(!S) return `<div class="card wait"><span class="dot"></span><p>Regardez l'écran.</p></div>`;
+  const head=`<div class="step">${esc(S.temps.titre)}</div>`;
+  if(S.t==="accueil"||S.t==="info") return `<div class="card wait">${head}<p><b>${esc(S.titre||"Bienvenue !")}</b></p><p>Gardez cette page ouverte : la prochaine question arrivera ici.</p></div>`;
+  if(S.t==="synthese") return `<div class="card">${head}<h1>Synthèse du formateur</h1><p class="aide">Regardez l'écran : ${esc(S.titre)}.</p><div class="loin"><b>Pour aller plus loin</b><br>${esc(S.question)}</div></div>`;
+  const sent=answers[id]!==undefined && !editing[id];
+  if(S.t==="quiz"){
+    const a=answers[id];
+    if(revealed){ return `<div class="card">${head}<h1>${esc(S.texte)}</h1>${S.options.map((o,k)=>`<div class="opt ${k===S.bonne?"good":(String(k)===String(a)?"bad":"")}">${esc(o)}${k===S.bonne?" ✓":""}</div>`).join("")}
+      <p><b>${a===undefined?"Vous n'avez pas répondu.":(+a===S.bonne?"Bravo, c'est la bonne réponse !":"Ce n'était pas la bonne réponse.")}</b></p><div class="expli">${esc(S.expli)}</div></div>`; }
+    if(sent) return `<div class="card done">${head}<p class="ok">✓</p><p>Réponse enregistrée. La correction s'affichera ici.</p></div>`;
+    return `<div class="card">${head}<h1>${esc(S.texte)}</h1>${S.options.map((o,k)=>`<button class="opt" data-send="${k}">${esc(o)}</button>`).join("")}</div>`;
+  }
+  if(sent) return `<div class="card done">${head}<p class="ok">✓</p><p>Envoyé ! Regardez l'écran : les réponses du groupe s'affichent.</p><button class="ghost" id="edit">Modifier ma réponse</button></div>`;
+  let body="";
+  if(S.kind==="mot") body=`<input type="text" id="tx" maxlength="40" placeholder="Votre mot" value="${esc(draft[id]||"")}"><button class="go" id="snd">Envoyer</button>`;
+  if(S.kind==="texte") body=`<textarea id="tx" maxlength="400" placeholder="Votre réponse">${esc(draft[id]||"")}</textarea><button class="go" id="snd">Envoyer</button>`;
+  if(S.kind==="choix") body=S.options.map((o,k)=>`<button class="opt ${String(answers[id])===String(k)?"sel":""}" data-send="${k}">${esc(o)}</button>`).join("");
+  if(S.kind==="echelle") body=`<div class="scale">${[1,2,3,4,5].map(v=>`<button data-send="${v}" class="${String(answers[id])===String(v)?"sel":""}">${v}</button>`).join("")}</div><div class="lbl"><span>1 · ${esc(S.min)}</span><span>5 · ${esc(S.max)}</span></div>`;
+  if(S.kind==="multi"){ const opts=S.dyn?OPTS:S.options; const sel=draft[id]||[];
+    if(!opts.length) body=`<p class="wait"><span class="dot"></span><br>Le formateur prépare les propositions…</p>`;
+    else body=opts.map((o,k)=>`<button class="opt ${sel.includes(k)?"sel":""}" data-tog="${k}">${esc(o)}</button>`).join("")+`<p class="err" id="er"></p><button class="go" id="snd">Envoyer</button>`; }
+  return `<div class="card">${head}<h1>${esc(S.texte)}</h1>${S.aide?`<p class="aide">${esc(S.aide)}</p>`:""}${body}</div>`;
+}
+function draw(){
+  if(!me) return join();
+  app.innerHTML=view()+`<p class="who">${me.prenom?esc(me.prenom)+" · ":""}${esc(me.profil)} · <button class="ghost" id="chg">changer</button></p>`;
+  document.getElementById("chg").onclick=()=>{ me=null; store.set("me",null); join(); };
+  const id=(current||"").replace(/!$/,""); const S=stepById(id); if(!S) return;
+  const submit=async v=>{ answers[id]=v; store.set("ans",answers); editing[id]=false; await send([row(id,String(v))]); draw(); };
+  app.querySelectorAll("[data-send]").forEach(b=>b.onclick=()=>submit(b.dataset.send));
+  const tx=document.getElementById("tx"); if(tx){ tx.oninput=()=>draft[id]=tx.value; tx.focus(); }
+  app.querySelectorAll("[data-tog]").forEach(b=>b.onclick=()=>{ const k=+b.dataset.tog; let s=draft[id]||[]; s=s.includes(k)?s.filter(x=>x!==k):[...s,k]; if(S.max&&s.length>S.max) s=s.slice(1); draft[id]=s; b.classList.toggle("sel",s.includes(k)); app.querySelectorAll("[data-tog]").forEach(x=>x.classList.toggle("sel",s.includes(+x.dataset.tog))); });
+  const snd=document.getElementById("snd"); if(snd) snd.onclick=()=>{
+    if(S.kind==="multi"){ const s=draft[id]||[]; if(!s.length){ document.getElementById("er").textContent="Choisissez au moins une proposition."; return; } submit(s.sort((a,b)=>a-b).join("|")); }
+    else { const v=(draft[id]||"").trim(); if(!v) return; submit(v); } };
+  const ed=document.getElementById("edit"); if(ed) ed.onclick=()=>{ editing[id]=true; if(S.kind==="mot"||S.kind==="texte") draft[id]=answers[id]; draw(); };
+}
+let busy=false;
+async function poll(){
+  if(busy||!me) return; busy=true;
+  try{ const c=await getCurrent(); const id=(c||"").replace(/!$/,""); const S=stepById(id);
+    if(S&&S.dyn){ const rows=await fetchRows(); const o=rows.filter(r=>r.question==="OPTIONS").pop(); const n=o?String(o.reponse).split("\n").map(x=>x.trim()).filter(Boolean):[]; if(n.join()!==OPTS.join()){ OPTS=n; if(c===current) draw(); } }
+    if(c!==current){ current=c; draw(); } }
+  catch(e){} busy=false;
+}
+draw(); if(me){ poll(); } setInterval(poll, 3000);
+</script>
+</body>
+</html>
