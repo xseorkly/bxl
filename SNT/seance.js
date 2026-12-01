@@ -11,6 +11,42 @@
    ========================================================================== */
 const OUI_NON = ["Oui","Non","À discuter"];
 
+/* Questions proposées pour le débat à six chapeaux */
+const DEBATS = [
+  {q:"Faut-il autoriser l'IA pour les devoirs ?", pistes:["d3","ia1"]},
+  {q:"Faut-il interdire le smartphone au lycée ?", pistes:["d1"]},
+  {q:"Réseaux sociaux avant 15 ans : interdire ou éduquer ?", pistes:["rs1"]}
+];
+const CHAPEAUX = {
+  bleu:{nom:"Chapeau bleu", role:"Organiser : cadrer, synthétiser, décider", c:"#2F5DA8"},
+  blanc:{nom:"Chapeau blanc", role:"Les faits et les chiffres, sans interprétation", c:"#E9E6DD", ink:"#14213D"},
+  rouge:{nom:"Chapeau rouge", role:"Les émotions et l'intuition, sans justification", c:"#C62828"},
+  noir:{nom:"Chapeau noir", role:"La prudence : risques et limites", c:"#1B1B1B"},
+  jaune:{nom:"Chapeau jaune", role:"L'optimisme : bénéfices et opportunités", c:"#F2C230", ink:"#14213D"},
+  vert:{nom:"Chapeau vert", role:"La créativité : idées nouvelles et alternatives", c:"#2E7D4F"}
+};
+
+/* Six fils conducteurs pour construire une séance interdisciplinaire */
+const FILS = [
+  {q:"Qui décide de ce que je vois ?", theme:"Algorithmes et réseaux sociaux", disc:"SNT (recommandation), mathématiques (statistiques, graphes), documentaliste (bulles d'information), EMC ou philosophie (liberté de choix)", moment:"Chaque élève prédit ce que l'algorithme lui proposera, puis vérifie.", deck:"rs"},
+  {q:"Que sait-on de moi ?", theme:"Données personnelles", disc:"SNT (données, métadonnées), mathématiques (croisement, réidentification), SES ou EMC (droit), documentaliste (identité numérique), référent et DPO", moment:"Mettre à l'épreuve « je n'ai rien à cacher ».", deck:"rgpd"},
+  {q:"Mon téléphone : outil ou maître ?", theme:"Smartphone et attention", disc:"SVT (sommeil, attention), mathématiques (statistiques de temps d'écran), CPE (règle du lycée), philosophie ou lettres (liberté, dépendance), EPS", moment:"Distinguer corrélation et causalité dans un article sur les écrans.", deck:"tel"},
+  {q:"L'IA pense-t-elle à ma place ?", theme:"Délestage cognitif", disc:"Lettres (écriture), mathématiques (raisonnement), langues (traduction automatique), SNT (apprentissage d'une IA), documentaliste (sources, hallucinations)", moment:"Faire seul d'abord, puis corriger les erreurs d'une réponse d'IA.", deck:"ia"},
+  {q:"Combien pèse un clic ?", theme:"Numérique et environnement", disc:"Physique-chimie (énergie, puissance), SVT ou géographie (métaux, extraction), mathématiques (calcul d'empreinte), éco-délégués", moment:"Vérifier un chiffre qui circule sur les réseaux.", deck:"env"},
+  {q:"Vrai ou faux ? Comment je le sais ?", theme:"Désinformation et images", disc:"Histoire (critique des sources), documentaliste (vérification), SNT (image numérique, métadonnées), arts plastiques (fabrication d'une image), langues (presse étrangère)", moment:"Ajuster sa confiance selon la source et les preuves.", deck:"infox"}
+];
+const GRILLE = [
+  ["La question pour les élèves","Quelle question de société vont-ils se poser ?"],
+  ["Ce qu'ils pensent déjà","Qu'est-ce qu'ils croient savoir, et comment le faire émerger ?"],
+  ["Les notions","Quelle notion de SNT, quelle notion de chacune de nos disciplines ?"],
+  ["Le temps sans outil","À quel moment l'élève réfléchit-il seul, avant tout écran ou toute IA ?"],
+  ["Les preuves","Qu'est-ce que les élèves mesurent, observent, vérifient eux-mêmes ?"],
+  ["Le débat","Sur quels faits débattent-ils, avec quelles règles (six chapeaux, débat mouvant) ?"],
+  ["Qui fait quoi","Qu'est-ce que chaque discipline apporte, et à quel moment ?"],
+  ["La trace","Quelle production, pour quel public ?"],
+  ["La preuve de progrès","Comment saurons-nous que leur esprit critique a progressé ?"]
+];
+
 const SEANCE = [
  {id:"accueil", titre:"Accueil", duree:5, items:[
    {t:"accueil", id:"A0", court:"Bienvenue et QR code",
@@ -34,7 +70,7 @@ const SEANCE = [
     question:"Si un élève ne retenait qu'une idée de la SNT en fin de seconde, laquelle voudriez-vous que ce soit ?"}
  ]},
 
- {id:"rs", titre:"Réseaux sociaux et smartphones", duree:17, items:[
+ {id:"rs", titre:"Réseaux sociaux et smartphones", duree:14, items:[
    {t:"quiz", id:"Z7", court:"Quiz : qui paie le gratuit ?", texte:"Comment la plupart des réseaux sociaux gratuits gagnent-ils leur argent ?",
     options:["Grâce aux dons des utilisateurs","Par la publicité ciblée, grâce aux données des utilisateurs","Grâce à des subventions publiques"], bonne:1,
     expli:"Publicité ciblée : plus on reste longtemps, plus on produit de données et plus on voit de publicités. Identifier les sources de revenus des réseaux sociaux est une capacité attendue du programme."},
@@ -52,7 +88,7 @@ const SEANCE = [
     question:"Comment parler des risques des réseaux sociaux sans alimenter la panique, ni fermer les yeux ?"}
  ]},
 
- {id:"rgpd", titre:"Données et RGPD", duree:17, items:[
+ {id:"rgpd", titre:"Données et RGPD", duree:14, items:[
    {t:"quiz", id:"Z6", court:"Quiz : 15 ans", texte:"En France, à partir de quel âge un mineur peut-il consentir seul aux traitements de ses données fondés sur le consentement ?",
     options:["13 ans","15 ans","18 ans"], bonne:1,
     expli:"15 ans (article 45 de la loi Informatique et Libertés). En dessous, l'accord d'un parent s'ajoute à celui du mineur. La CNIL précise que ce n'est pas une « majorité numérique globale »."},
@@ -70,7 +106,7 @@ const SEANCE = [
     question:"Quelles données de nos élèves collectons-nous sans en avoir vraiment besoin ?"}
  ]},
 
- {id:"env", titre:"Environnement", duree:17, items:[
+ {id:"env", titre:"Environnement", duree:14, items:[
    {t:"quiz", id:"Z1", court:"Quiz : l'impact d'un smartphone", texte:"Pour un smartphone, quelle étape pèse le plus dans son impact environnemental ?",
     options:["Son utilisation quotidienne (recharge)","Sa fabrication","Son transport jusqu'au magasin","Les données échangées sur les réseaux"], bonne:1,
     expli:"La fabrication : extraction des métaux, composants, assemblage. Pour tout le numérique en France, les terminaux représentent 50 % de l'empreinte carbone (ADEME-Arcep, 2025)."},
@@ -86,7 +122,7 @@ const SEANCE = [
     question:"Quel usage numérique de notre établissement pourrions-nous supprimer sans rien perdre ?"}
  ]},
 
- {id:"ia", titre:"Intelligence artificielle", duree:17, items:[
+ {id:"ia", titre:"Intelligence artificielle", duree:14, items:[
    {t:"quiz", id:"Z8", court:"Quiz : l'hallucination", texte:"Une IA générative peut-elle citer un livre ou un article scientifique qui n'existe pas ?",
     options:["Non, elle cherche toujours dans des bases vérifiées","Oui, c'est une « hallucination »"], bonne:1,
     expli:"Oui. Le modèle produit le texte le plus probable, pas le plus vrai. D'où l'importance de faire vérifier les sources, avec le professeur documentaliste."},
@@ -103,26 +139,46 @@ const SEANCE = [
     question:"Dans votre discipline, quel effort ne doit jamais être délégué à une IA ?"}
  ]},
 
- {id:"projet", titre:"Construire le projet", duree:22, items:[
-   {t:"q", id:"P1", kind:"texte", court:"Le projet commun", texte:"Si l'établissement menait un seul projet commun sur le numérique et la société, sur quoi porterait-il ?", aide:"Une idée, même vague.",
-    notes:"Lire les idées à voix haute. Les regrouper oralement en 3 à 8 priorités, dans le cadre : programme de SNT, IA encadrée, RGPD, pas de cours de programmation. Les écrire à l'étape suivante."},
-   {t:"q", id:"P2", kind:"multi", dyn:true, max:3, court:"Le vote des priorités", texte:"Quelles priorités retenez-vous pour le projet ?", aide:"Trois choix au maximum.",
-    notes:"Écrire les priorités dans le cadre « Propositions », une par ligne, puis « Publier » : elles arrivent sur les téléphones."},
-   {t:"q", id:"P3", kind:"texte", court:"Ce que je peux porter", texte:"Qu'est-ce que vous pourriez porter concrètement, dans votre discipline ou votre fonction ?", aide:"Une action réaliste d'ici la fin de l'année."},
-   {t:"info", id:"P4", court:"Le canevas du projet", titre:"Le canevas du projet",
-    lignes:[["Constat","Ce que nous avons observé"],["Question de société","Ce que le projet demande aux élèves"],["Notions","2 ou 3 notions du programme"],["Publics","Classes, CVL, éco-délégués"],["Qui fait quoi","SNT, disciplines, CDI, référent, vie scolaire"],["Production","Ce qui sera montré, et à qui"],["Calendrier","Trois jalons dans l'année"],["Cadre","Outils validés avec le DPO, IA déclarée"],["Réussite","Comment saurons-nous que ça a marché ?"]]}
+ {id:"pause", titre:"Pause", duree:10, items:[
+   {t:"info", id:"PAU", court:"Pause", titre:"Pause · 10 minutes", texte:"Gardez votre page ouverte : la suite arrive sur votre téléphone."}
  ]},
 
- {id:"bilan", titre:"Bilan", duree:10, items:[
+ {id:"debat", titre:"Débat à six chapeaux", duree:25, items:[
+   {t:"q", id:"H0", kind:"choix", hat:"bleu", court:"Bleu · choisir la question", texte:"Quelle question voulez-vous débattre ?", options:DEBATS.map(d=>d.q),
+    notes:"Chapeau bleu : poser le cadre. Un seul chapeau à la fois, tout le groupe pense dans la même direction (pensée parallèle). Objectif : une décision d'équipe. La question la plus votée s'affiche ensuite sur chaque écran."},
+   {t:"q", id:"H1", kind:"texte", hat:"blanc", court:"Blanc · les faits", texte:"Chapeau blanc : que sait-on vraiment ? Un fait, un chiffre, une observation en classe.", aide:"Des faits, pas des opinions. Ce qui nous manque compte aussi."},
+   {t:"q", id:"H2", kind:"mot", hat:"rouge", court:"Rouge · le ressenti", texte:"Chapeau rouge : votre ressenti, en un mot, sans vous justifier.", aide:"Une émotion, une intuition."},
+   {t:"q", id:"H3", kind:"texte", hat:"noir", court:"Noir · les risques", texte:"Chapeau noir : qu'est-ce qui peut mal tourner ?", aide:"Risques, limites, effets pervers."},
+   {t:"q", id:"H4", kind:"texte", hat:"jaune", court:"Jaune · les bénéfices", texte:"Chapeau jaune : qu'est-ce que ça peut apporter ?", aide:"Bénéfices, opportunités, pour qui."},
+   {t:"q", id:"H5", kind:"texte", hat:"vert", court:"Vert · les idées", texte:"Chapeau vert : et si on faisait autrement ?", aide:"Une idée nouvelle, une alternative, une règle inventée."},
+   {t:"q", id:"H6", kind:"choix", hat:"bleu", court:"Bleu · décider", texte:"Chapeau bleu : que décidons-nous pour notre lycée ?", options:["Une règle commune pour tout le lycée","Un cadre commun, adapté par discipline","Chacun décide dans sa classe","Il faut d'abord en reparler"],
+    notes:"Synthèse du chapeau bleu : relire les réponses des chapeaux blanc, noir, jaune et vert, puis faire voter. Le résultat rejoint les décisions d'équipe du bilan."}
+ ]},
+
+ {id:"seance", titre:"Construire une séance", duree:50, items:[
+   {t:"fils", id:"C0", court:"Six fils conducteurs", titre:"Six fils conducteurs pour construire une séance interdisciplinaire",
+    notes:"Présenter les six fils en 3 minutes. Chaque fil part d'une question posée aux élèves et réserve un moment où l'élève réfléchit seul avant tout outil."},
+   {t:"q", id:"C1", kind:"choix", court:"Choisir son fil", texte:"Quel fil conducteur voulez-vous travailler ?", options:FILS.map(f=>f.q),
+    notes:"Former des groupes de 3 ou 4 professeurs de disciplines différentes autour des fils les plus choisis."},
+   {t:"grille", id:"C2", court:"La grille en 9 questions", titre:"Construire la séance : 9 questions", duree:35,
+    notes:"35 minutes. Passer dans les groupes. Insister sur la question 4 (le temps sans outil) et la question 9 (comment saurons-nous que l'esprit critique a progressé ?)."},
+   {t:"q", id:"C3", kind:"texte", court:"Votre séance en une phrase", texte:"Votre séance en une phrase : titre, question posée aux élèves, disciplines.", aide:"Une réponse par groupe."},
+   {t:"info", id:"C4", court:"Le test croisé", titre:"Le test croisé · 15 minutes",
+    lignes:[["5 min","Le groupe A présente sa séance au groupe B, qui joue les élèves pendant les premières minutes"],["5 min","On inverse les rôles"],["5 min","Chaque groupe note une force, une question, une idée pour l'autre groupe"]]},
+   {t:"q", id:"C5", kind:"texte", court:"Ce que nous modifions", texte:"Après le test croisé : qu'est-ce que votre groupe va modifier ?", aide:"Une réponse par groupe."}
+ ]},
+
+ {id:"bilan", titre:"Bilan", duree:15, items:[
    {t:"q", id:"B1", kind:"mot", court:"La SNT en un mot, maintenant", texte:"Et maintenant, la SNT pour vous, en un mot ?", compare:"T1"},
    {t:"synthese", id:"SF", court:"Synthèse finale", titre:"Comprendre des systèmes pour décider",
-    miroir:["T1","B1","R3","G3","E2","I3","P2"],
+    miroir:["T1","B1","R3","G3","E2","I3","H6","C1"],
     theorie:[
       {txt:"Les quatre thèmes ont la même structure : un système technique (algorithme de recommandation, traitement de données, chaîne de fabrication, modèle d'IA), des effets sur la société, et des choix possibles. La SNT apprend à voir le système derrière l'usage.", src:"Programme de SNT, BO 2019 : notions transversales (données, algorithmes, langages, machines) et rubriques « impacts »"},
       {txt:"Trois gestes professionnels reviennent partout : partir de la technique, faire mesurer par les élèves, débattre sur des faits. Le professeur reste neutre sur les choix de société, pas sur les faits.", src:"Synthèse des cadres de la séance : programme, CNIL, ADEME-Arcep, cadre d'usage de l'IA, CSEN"},
       {txt:"L'éducation au numérique n'est pas l'affaire d'un seul professeur : l'éducation aux médias et à l'information, la culture et la citoyenneté numériques concernent toutes les disciplines.", src:"Éduscol, éducation à la culture et à la citoyenneté numériques ; CLEMI, Les essentiels de l'EMI, 2025"}],
-    idees:["Un trinôme SNT, documentaliste, référent numérique dans chaque établissement","Les décisions d'équipe votées aujourd'hui, à présenter en conseil pédagogique","Un point d'étape dans trois mois, avec ce que chacun a testé"],
+    idees:["Un trinôme SNT, documentaliste, référent numérique dans chaque établissement","Les décisions d'équipe et les séances construites aujourd'hui, à présenter en conseil pédagogique","Un point d'étape dans trois mois, avec ce que chacun a testé"],
     question:"Quelle est la première chose que vous ferez différemment lundi ?"},
+   {t:"q", id:"B2", kind:"texte", court:"Mon engagement", texte:"Qu'est-ce que vous ferez différemment, dès la semaine prochaine ?", aide:"Une action réaliste, dans votre discipline ou votre fonction."},
    {t:"info", id:"FIN", court:"Merci", titre:"Merci !", texte:"Les ressources, les éléments de réponse et les synthèses restent en ligne sur la page Ressources."}
  ]}
 ];

@@ -164,6 +164,48 @@ const DECKS = {
     "Documentaliste : les sources et les « hallucinations ». SNT : comment une IA apprend et pourquoi elle se trompe."]},
   {fil:true}]},
 
+ chapeaux:{titre:"Les six chapeaux de la réflexion (de Bono)", slides:[
+  {t:"Penser dans la même direction, au même moment", p:[
+    "Edward de Bono (1985) sépare la pensée en six modes, chacun associé à un chapeau de couleur.",
+    "Pensée parallèle : tout le groupe porte le même chapeau en même temps, au lieu de s'affronter « pour contre contre ».",
+    "La principale difficulté de la pensée, selon lui, est la confusion : vouloir tout faire en même temps."],
+   s:["E. de Bono, Six Thinking Hats, Little, Brown, 1985 ; trad. fr. Les six chapeaux de la réflexion, Eyrolles"]},
+  {t:"Les six chapeaux", p:[
+    "Blanc : les faits et les chiffres. Rouge : les émotions, sans justification.",
+    "Noir : la prudence, les risques. Jaune : les bénéfices, l'optimisme.",
+    "Vert : la créativité, les alternatives. Bleu : l'organisation ; on commence et on termine par lui."]},
+  {t:"Pourquoi c'est un outil d'esprit critique", p:[
+    "Il oblige à distinguer les faits (blanc) des opinions et des émotions (rouge).",
+    "Il fait examiner les risques (noir) autant que les bénéfices (jaune) avant de décider.",
+    "Il s'utilise en classe, dans toutes les disciplines, y compris avec des lycéens pour une décision d'orientation."],
+   s:["M.-H. Gros et M. Wach, « La méthode des six chapeaux d'Edward de Bono appliquée à la décision en orientation », L'orientation scolaire et professionnelle, 45(1), 2016"]},
+  {t:"Avec esprit critique", p:[
+    "C'est une méthode d'animation, pas une théorie scientifique du cerveau.",
+    "Elle vaut par ce qu'elle produit : des faits mieux séparés des opinions, une décision mieux argumentée.",
+    "Variante : attribuer un chapeau par table, puis faire tourner."]},
+  {fil:true}]},
+
+ infox:{titre:"Désinformation : comprendre pour résister", slides:[
+  {t:"Le faux circule plus vite que le vrai", p:[
+    "Une étude portant sur plus de dix ans de messages sur Twitter montre que les fausses informations se diffusent plus loin, plus vite et plus largement que les vraies.",
+    "La nouveauté et l'émotion qu'elles suscitent expliquent en partie cet avantage.",
+    "Ce sont les humains, plus que les robots, qui les partagent."],
+   s:["S. Vosoughi, D. Roy et S. Aral, « The spread of true and false news online », Science, 359(6380), 2018"]},
+  {t:"Ajuster sa confiance", p:[
+    "L'esprit critique ne consiste pas à douter de tout, mais à proportionner sa confiance à la qualité des sources et des preuves.",
+    "Évaluer une information suppose de comprendre comment les connaissances sont construites.",
+    "Critique des sources en histoire, raisonnement scientifique en sciences : chaque discipline y contribue."],
+   s:["E. Pasquinelli et G. Bronner, Éduquer à l'esprit critique, CSEN, 2021","Éduscol, « Former l'esprit critique des élèves »"]},
+  {t:"Se vacciner contre la manipulation", p:[
+    "Jouer le rôle d'un désinformateur (jeu Bad News) aide à reconnaître ensuite ses techniques : usurpation, polarisation, appel aux émotions, complot.",
+    "C'est l'idée d'« inoculation » : une petite dose de manipulation, expliquée, protège mieux qu'un avertissement.",
+    "Activité : 15 minutes de jeu, puis analyse collective des techniques repérées."],
+   s:["J. Roozenbeek et S. van der Linden, « Fake news game confers psychological resistance against online misinformation », Palgrave Communications, 5, 2019"]},
+  {t:"Qui fait quoi", p:[
+    "Histoire : critique des sources. Documentaliste : vérification, éducation aux médias (CLEMI).",
+    "SNT : image numérique, métadonnées, diffusion sur les réseaux. Arts plastiques : fabriquer et retoucher une image.",
+    "Langues : comparer la presse de plusieurs pays sur un même événement."]},
+  {fil:true}]},
  inter:{titre:"Un projet interdisciplinaire : chacun a sa place", slides:[
   {t:"La SNT n'appartient à personne", p:[
     "La SNT est souvent enseignée par des professeurs de mathématiques, mais plusieurs disciplines peuvent y intervenir.",
@@ -186,7 +228,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["fil","inter"], rs:["rs","tel"], rgpd:["rgpd"], env:["env"], ia:["ia"], projet:["inter"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["fil","inter"], rs:["rs","tel"], rgpd:["rgpd"], env:["env"], ia:["ia"], pause:["fil"], debat:["chapeaux","ia","tel"], seance:["inter","rs","rgpd","tel","ia","env","infox"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",
@@ -194,6 +236,7 @@ const FIL_PAR_TEMPS = {
   rgpd:"Savoir ce qu'on livre de soi, et exercer ses droits : la maîtrise plutôt que la méfiance.",
   env:"Mesurer avant de culpabiliser : des faits, puis des choix.",
   ia:"Réfléchir d'abord, l'IA ensuite : l'effort de pensée ne se délègue pas.",
-  projet:"Un projet commun : chaque discipline apporte sa façon de penser.",
+  debat:"Séparer les faits, les émotions, les risques et les idées : c'est déjà de l'esprit critique.",
+  seance:"Chaque discipline apporte sa façon de penser : c'est ensemble qu'on forme l'esprit critique.",
   bilan:"Maître de l'outil, pas son esclave."
 };

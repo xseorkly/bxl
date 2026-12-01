@@ -37,6 +37,9 @@ textarea{min-height:110px}
 .expli{background:#EAF5EE;border-left:4px solid var(--ok);padding:10px 12px;border-radius:0 10px 10px 0;margin-top:10px}
 .who{color:var(--muted);font-size:.85rem;text-align:center;margin-top:16px}
 .err{color:var(--ko);font-size:.9rem;margin-top:6px}
+.hat{border-radius:12px;padding:10px 12px;margin-bottom:10px;color:#fff}.hat b{display:block}
+ol.g{padding-left:22px}ol.g li{margin:8px 0}ol.g li b{display:block;color:var(--acc2)}
+.fl{border-top:1px solid var(--line);padding:8px 0}.fl b{display:block}
 </style>
 </head>
 <body>
@@ -72,8 +75,11 @@ function view(){
   if(!current) return `<div class="card wait"><span class="dot"></span><p>Vous êtes connecté. La prochaine question arrive ici.</p><p>Regardez l'écran.</p></div>`;
   const revealed=current.endsWith("!"); const id=current.replace(/!$/,""); const S=stepById(id);
   if(!S) return `<div class="card wait"><span class="dot"></span><p>Regardez l'écran.</p></div>`;
-  const head=`<div class="step">${esc(S.temps.titre)}</div>`;
+  const H=S.hat?CHAPEAUX[S.hat]:null;
+  const head=`<div class="step">${esc(S.temps.titre)}</div>`+(H?`<div class="hat" style="background:${H.c};color:${H.ink||"#fff"}"><b>${esc(H.nom)}</b>${esc(H.role)}</div>`:"");
   if(S.t==="accueil"||S.t==="info") return `<div class="card wait">${head}<p><b>${esc(S.titre||"Bienvenue !")}</b></p><p>Gardez cette page ouverte : la prochaine question arrivera ici.</p></div>`;
+  if(S.t==="fils") return `<div class="card">${head}<h1>Six fils conducteurs</h1>${FILS.map((f,k)=>`<div class="fl"><b>${k+1}. « ${esc(f.q)} »</b>${esc(f.theme)}</div>`).join("")}<p class="aide" style="margin-top:10px">Regardez l'écran : vous choisirez votre fil juste après.</p></div>`;
+  if(S.t==="grille") return `<div class="card">${head}<h1>Construire la séance : 9 questions</h1><ol class="g">${GRILLE.map(g=>`<li><b>${esc(g[0])}</b>${esc(g[1])}</li>`).join("")}</ol><p class="aide">Gardez cette grille sous les yeux pendant le travail de groupe.</p></div>`;
   if(S.t==="synthese") return `<div class="card">${head}<h1>Synthèse du formateur</h1><p class="aide">Regardez l'écran : ${esc(S.titre)}.</p><div class="loin"><b>Pour aller plus loin</b><br>${esc(S.question)}</div></div>`;
   const sent=answers[id]!==undefined && !editing[id];
   if(S.t==="quiz"){

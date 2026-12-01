@@ -105,6 +105,28 @@ table.canv td:first-child{font-weight:700;width:28%;color:var(--acc2)}
 .fil b{color:#F2A36F;text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
 .fil span{flex:1;min-width:200px}
 .fil button{background:#D9662B;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:600}
+.hat{display:flex;gap:16px;align-items:center;border-radius:14px;padding:12px 18px;margin:4px 0 12px;color:#fff}
+.hat .dot{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.8);flex:none}
+.hat b{font-size:1.25rem;display:block}.hat span{opacity:.9}
+.dq{background:#fff;border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 10px;font-size:1.15rem}
+.dq small{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.fils{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.fils .f{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fils .f h3{margin:0;font-size:1.25rem}.fils .f .th{color:var(--acc);font-weight:700;font-size:.85rem;text-transform:uppercase}
+.fils .f p{margin:0;font-size:.98rem}.fils .f p b{color:var(--acc2)}
+.fils .f button{align-self:flex-start;margin-top:auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;color:var(--acc2);font-weight:600}
+ol.grille{counter-reset:g;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px}
+ol.grille li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 56px;position:relative;font-size:1.08rem}
+ol.grille li::before{counter-increment:g;content:counter(g);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.grille li b{display:block;color:var(--acc2)}
+.chosen{margin:10px 0 14px;color:var(--muted)}
+.chosen span{display:inline-block;background:#FFF3EB;color:var(--ink);border-radius:999px;padding:3px 10px;margin:2px}
+#drawer .rs{padding:4px 0 10px}#drawer .rs input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+#drawer .rcat h3{color:var(--acc);font-size:.95rem;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+#drawer .rcat .ri{padding:8px 0;border-bottom:1px solid var(--line)}
+#drawer .rcat .ri a{font-weight:600;color:var(--acc2);text-decoration:none;font-size:1.02rem}
+#drawer .rcat .ri p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+#drawer .rcat .ri small{color:var(--acc);font-size:.78rem}
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(760px,62vw);background:#fff;box-shadow:-10px 0 40px rgba(0,0,0,.25);z-index:40;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .3s}
 #drawer.on{transform:none}
 #drawer.wide{width:100vw}
@@ -155,7 +177,7 @@ table.canv td:first-child{font-weight:700;width:28%;color:var(--acc2)}
   <button id="sesbtn">Session</button>
   <button id="sidebtn">Sommaire</button>
   <button id="full">Plein écran</button>
-  <a href="ressources.html" target="_blank" style="color:#fff;font-size:.9rem">Ressources</a>
+  <button id="resbtn">Ressources</button>
 </header>
 <nav id="side" aria-label="Sommaire de la séance"></nav>
 <main id="main"></main>
@@ -187,6 +209,7 @@ table.canv td:first-child{font-weight:700;width:28%;color:var(--acc2)}
 <script src="seance.js"></script>
 <script src="pistes.js"></script>
 <script src="plus.js"></script>
+<script src="ressources.js"></script>
 <script src="live.js"></script>
 <script>
 const main=document.getElementById("main");
@@ -222,6 +245,7 @@ function publish(v){ if(v!==lastSent){ lastSent=v; send([{participant:"formateur
 document.getElementById("next").onclick=()=>go(cur+1);
 document.getElementById("prev").onclick=()=>go(cur-1);
 document.addEventListener("keydown",e=>{ if(e.target.closest("textarea,input")) return;
+  if(DR.open && DR.mode==="res"){ if(e.key==="Escape") closeDrawer(); return; }
   if(DR.open){ if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();dGo(DR.i+1);return;} if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();dGo(DR.i-1);return;} if(e.key==="Escape"){closeDrawer();return;} }
   if(e.key==="p"||e.key==="P"){ openDrawer(); return; }
   if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();go(cur+1);}
@@ -250,12 +274,20 @@ function render(){
   if(S.t==="accueil"){
     h+=`<h1 class="q">Bienvenue ! Flashez le QR code</h1><div class="big-qr"><div class="qr" id="qrA"></div><div><p>Gardez la page ouverte pendant toute la formation : les questions arriveront sur votre téléphone, une par une.</p><p>Votre prénom est facultatif.</p><p class="url">${esc(PURL)}</p><p class="count" id="count" style="display:inline-block">0 connecté</p></div></div>`;
     main.innerHTML=h+notesHTML(S); try{ new QRCode(document.getElementById("qrA"),{text:PURL,width:340,height:340}); }catch(e){}
+  } else if(S.t==="fils"){
+    h+=`<h1 class="q" style="font-size:clamp(24px,2.6vw,38px)">${esc(S.titre)}</h1><div class="fils">${FILS.map((f,k)=>`<div class="f"><span class="th">${k+1} · ${esc(f.theme)}</span><h3>« ${esc(f.q)} »</h3><p><b>Disciplines :</b> ${esc(f.disc)}</p><p><b>Moment d'esprit critique :</b> ${esc(f.moment)}</p><button onclick="openDrawer('${f.deck}')">Aller plus loin</button></div>`).join("")}</div>`;
+    main.innerHTML=h+filHTML(S)+notesHTML(S);
+  } else if(S.t==="grille"){
+    h+=`<h1 class="q" style="font-size:clamp(24px,2.6vw,38px)">${esc(S.titre)}</h1><div class="chosen" id="chosen"></div><ol class="grille">${GRILLE.map(g=>`<li><b>${esc(g[0])}</b>${esc(g[1])}</li>`).join("")}</ol>`;
+    main.innerHTML=h+filHTML(S)+notesHTML(S);
   } else if(S.t==="q"||S.t==="quiz"){
+    if(S.hat){ const H=CHAPEAUX[S.hat]; h+=`<div class="hat" style="background:${H.c};color:${H.ink||"#fff"}"><span class="dot" style="background:${H.c}"></span><div><b>${esc(H.nom)}</b><span>${esc(H.role)}</span></div></div>`;
+      if(S.id!=="H0") h+=`<div class="dq"><small>Question débattue</small><span id="dqt">${esc(debatChoisi().q)}</span></div>`; }
     h+=`<h1 class="q">${esc(S.texte)}</h1>${S.aide?`<p class="aide">${esc(S.aide)}</p>`:""}`;
     if(S.dyn) h+=`<div class="dynbox"><b>Propositions soumises au vote</b> (une par ligne, 8 au maximum)<textarea id="dyn" placeholder="Une charte IA co-construite avec le CVL"></textarea><button id="dynpub">Publier sur les téléphones</button> <span id="dynst" class="pnote"></span></div>`;
     if(S.t==="quiz") h+=`<ol class="opts" id="qopts">${S.options.map((o,k)=>`<li data-k="${k}"><b>${"ABCD"[k]}</b>${esc(o)}</li>`).join("")}</ol>`;
     h+=`<div class="tools">${S.t==="quiz"?`<button class="reveal" id="rev">${revealed[S.id]?"Réponse révélée ✓":"Révéler la réponse (R)"}</button>`:""}<button id="hide">${hidden?"Afficher les réponses (M)":"Masquer les réponses (M)"}</button></div>`;
-    h+=`<div id="ans" class="${hidden?"hide":""}"></div><div id="expl"></div>`+filHTML(S)+pistesHTML(S.pistes)+notesHTML(S);
+    h+=`<div id="ans" class="${hidden?"hide":""}"></div><div id="expl"></div>`+filHTML(S)+pistesHTML(S.id==="H1"||S.id==="H5"?debatChoisi().pistes:S.pistes)+notesHTML(S);
     main.innerHTML=h;
     document.getElementById("hide").onclick=toggleHide;
     if(S.t==="quiz") document.getElementById("rev").onclick=reveal;
@@ -277,6 +309,7 @@ function render(){
   }
   drawLive();
 }
+function debatChoisi(){ const rs=rowsFor("H0"); const c=countChoice(rs,DEBATS.length); let k=0; c.forEach((v,i)=>{ if(v>c[k]) k=i; }); return DEBATS[k]; }
 function filHTML(S){ const f=FIL_PAR_TEMPS[S.temps.id]; const d=(PLUS_PAR_TEMPS[S.temps.id]||[]).length;
   return f?`<div class="fil"><b>Fil rouge</b><span>${esc(f)}</span>${d?`<button onclick="openDrawer()">Aller plus loin (P)</button>`:""}</div>`:""; }
 function toggleHide(){ hidden=!hidden; const a=document.getElementById("ans"); if(a) a.classList.toggle("hide",hidden); const b=document.getElementById("hide"); if(b) b.textContent=hidden?"Afficher les réponses (M)":"Masquer les réponses (M)"; }
@@ -319,6 +352,9 @@ function drawLive(){
     if(S.t==="quiz" && revealed[S.id]){ document.querySelectorAll("#qopts li").forEach(li=>li.classList.toggle("good",+li.dataset.k===S.bonne)); document.getElementById("expl").innerHTML=`<div class="expli">${esc(S.expli)}</div>`; }
     if(S.compare){ a.innerHTML=`<div class="compare"><div><h4>Au début</h4>${cloud(rowsFor(S.compare))}</div><div><h4>Maintenant</h4>${rs.length?cloud(rs):'<div class="wait">Les mots arrivent…</div>'}</div></div>`; }
   }
+  if(S.t==="grille"){ const ch=document.getElementById("chosen"); if(ch){ const rs=rowsFor("C1"); const c=countChoice(rs,FILS.length); const top=FILS.map((f,k)=>[f.q,c[k]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+    ch.innerHTML = top.length ? "Fils choisis : "+top.map(x=>`<span>${esc(x[0])} · ${x[1]}</span>`).join("") : ""; } }
+  if(S.hat && S.id!=="H0"){ const d=document.getElementById("dqt"); if(d) d.textContent=debatChoisi().q; }
   if(S.t==="synthese"){ const m=document.getElementById("mir"); if(m) m.innerHTML=S.miroir.map(mirror).join(""); }
 }
 async function refresh(){
@@ -330,10 +366,23 @@ setInterval(refresh, 4000);
 
 /* ---------- panneau « Aller plus loin » ---------- */
 const DR={open:false,deck:null,i:0}; const drawer=document.getElementById("drawer");
-function decksHere(){ return PLUS_PAR_TEMPS[STEPS[cur].temps.id]||["fil"]; }
-function openDrawer(key){ const ks=decksHere(); DR.deck=key||(ks.includes(DR.deck)?DR.deck:ks[0]); DR.i=0; DR.open=true; drawer.classList.add("on"); drawD(); }
+function openRes(){ DR.mode="res"; DR.open=true; drawer.classList.add("on"); drawRes(); }
+function drawRes(q){
+  document.getElementById("dtabs").innerHTML=`<b>Ressources SNT</b> · ${RESSOURCES.reduce((a,c)=>a+c.items.length,0)} liens officiels, académiques et universitaires`;
+  const box=document.getElementById("dslide"); box.className="slide";
+  const f=(q||"").toLowerCase();
+  const cats=RESSOURCES.map(c=>({...c,items:c.items.filter(i=>!f||(i.n+" "+i.d+" "+i.s+" "+c.cat).toLowerCase().includes(f))})).filter(c=>c.items.length);
+  box.innerHTML=(q===undefined?`<div class="rs"><input id="rq" placeholder="Rechercher : IA, RGPD, Capytale, débranché, cybersécurité…"></div>`:"")+`<div id="rl">${cats.map(c=>`<div class="rcat"><h3>${esc(c.cat)}</h3>${c.items.map(i=>`<div class="ri">${i.s?`<small>${esc(i.s)}</small><br>`:""}<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.n)}</a><p>${esc(i.d)}</p></div>`).join("")}</div>`).join("")||"<p>Aucun résultat.</p>"}<p style="margin-top:18px"><a href="ressources.html" target="_blank">Dossiers de fond, éléments de réponse et fiches →</a></p></div>`;
+  if(q===undefined){ const inp=document.getElementById("rq"); inp.oninput=()=>{ const tmp=document.createElement("div"); drawResList(inp.value); }; inp.focus(); }
+  document.getElementById("dn").textContent="";
+}
+function drawResList(q){ const f=q.toLowerCase(); const cats=RESSOURCES.map(c=>({...c,items:c.items.filter(i=>!f||(i.n+" "+i.d+" "+i.s+" "+c.cat).toLowerCase().includes(f))})).filter(c=>c.items.length);
+  document.getElementById("rl").innerHTML=cats.map(c=>`<div class="rcat"><h3>${esc(c.cat)}</h3>${c.items.map(i=>`<div class="ri">${i.s?`<small>${esc(i.s)}</small><br>`:""}<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.n)}</a><p>${esc(i.d)}</p></div>`).join("")}</div>`).join("")||"<p>Aucun résultat.</p>"; }
+document.getElementById("resbtn").onclick=()=>(DR.open&&DR.mode==="res")?closeDrawer():openRes();
+function decksHere(){ const ks=PLUS_PAR_TEMPS[STEPS[cur].temps.id]||["fil"]; return (DR.deck&&!ks.includes(DR.deck)&&DR.mode==="deck"&&DECKS[DR.deck])?[DR.deck,...ks]:ks; }
+function openDrawer(key){ DR.mode="deck"; const ks=decksHere(); DR.deck=key||(ks.includes(DR.deck)?DR.deck:ks[0]); DR.i=0; DR.open=true; drawer.classList.add("on"); drawD(); }
 function closeDrawer(){ DR.open=false; drawer.classList.remove("on","wide"); document.getElementById("dwide").textContent="Projeter en grand"; }
-function dGo(i){ const n=DECKS[DR.deck].slides.length; DR.i=Math.max(0,Math.min(n-1,i)); drawD(); }
+function dGo(i){ if(DR.mode==="res") return; const n=DECKS[DR.deck].slides.length; DR.i=Math.max(0,Math.min(n-1,i)); drawD(); }
 function drawD(){
   const ks=decksHere(); const D=DECKS[DR.deck]; const sl=D.slides[DR.i];
   document.getElementById("dtabs").innerHTML=ks.map(k=>`<button class="tab ${k===DR.deck?"on":""}" data-k="${k}">${esc(DECKS[k].titre)}</button>`).join(" ");
