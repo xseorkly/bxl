@@ -1421,7 +1421,7 @@ function render(){
   SHOWRES=false;
   if(E.live){
     if(LASTSENT!==E.live && typeof send==="function"){ LASTSENT=E.live; send([{participant:"formateur",profil:"Formateur",question:"CURRENT",reponse:E.live}]); }
-    const b=document.createElement("div"); b.className="alive"; b.innerHTML=`<div class="aqrs" id="aqrs"></div><div><b>Répondez sur votre téléphone</b><span id="acnt">0 réponse</span><button type="button" id="ashow">Afficher les réponses (R)</button></div>`;
+    const b=document.createElement("div"); b.className="alive"; b.innerHTML=`<div class="aqrs" id="aqrs"></div><div><b>Répondez sur votre téléphone</b><span id="acnt">0 réponse</span><small id="astat" style="display:block;color:#8A93A6;margin:0 0 6px;max-width:230px">Connexion…</small><button type="button" id="ashow">Afficher les réponses (R)</button></div>`;
     frame.appendChild(b); try{ new QRCode(document.getElementById("aqrs"),{text:pURL("direct"),width:110,height:110}); }catch(e){}
     document.getElementById("ashow").onclick=toggleRes;
     notes = (notes?notes+" ":"") + "Les participants répondent sur leur téléphone. Touche R : afficher les réponses, puis discuter.";
@@ -1434,7 +1434,9 @@ function render(){
 let LASTSENT=null, SHOWRES=false, LROWS=[];
 async function refreshLive(){
   const E=TEMPS[ti].ecrans[ei]; if(!E.live || typeof fetchAll!=="function") return;
-  try{ LROWS = latest(await fetchAll()).filter(r=>String(r.question).startsWith(E.live+"-")); }catch(e){ return; }
+  const st=document.getElementById("astat");
+  try{ LROWS = latest(await fetchAll()).filter(r=>String(r.question).startsWith(E.live+"-")); if(st) st.textContent = DEMO ? "Mode démo (pas d'URL dans config.js)" : "Feuille Google connectée ✓"; }
+  catch(e){ if(st) st.textContent="⚠ Feuille Google injoignable : vérifier le déploiement (accès « Tout le monde »)"; return; }
   const n=new Set(LROWS.map(r=>r.participant)).size; const c=document.getElementById("acnt"); if(c) c.textContent = n+(n>1?" participants ont répondu":" participant a répondu");
   if(SHOWRES) drawRes();
 }
@@ -1745,7 +1747,11 @@ function renderFormateurShell(){
 const DIRECT = {key:null, sent:{}, timer:null};
 async function getCurrent(){
   if(DEMO){ const rows=JSON.parse(localStorage.getItem("snt_demo_"+SESSION)||"[]").filter(r=>r.question==="CURRENT"); return rows.length?rows[rows.length-1].reponse:null; }
-  try{ const r=await fetch(APPS_SCRIPT_URL+"?action=current&session="+encodeURIComponent(SESSION)+"&t="+Date.now()); const j=await r.json(); return j.current||null; }catch(e){ return DIRECT.key; }
+  try{ const r=await fetch(APPS_SCRIPT_URL+"?action=current&session="+encodeURIComponent(SESSION)+"&t="+Date.now()); const j=await r.json();
+    if(j.current!==undefined) return j.current||null;
+    // ancienne version du script (sans action=current) : on cherche la dernière question affichée dans les lignes
+    const c=(j.rows||[]).filter(x=>x.question==="CURRENT"); return c.length?c[c.length-1].reponse:null;
+  }catch(e){ return DIRECT.key; }
 }
 function startDirect(){
   drawDirect();
