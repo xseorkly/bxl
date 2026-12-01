@@ -1,0 +1,199 @@
+/* ==========================================================================
+   « Aller plus loin » : diaporamas de fond, ouverts dans un panneau latéral.
+   Chaque diaporama finit sur le fil rouge de la formation :
+   la SNT est un enseignement de culture générale et d'esprit critique ;
+   l'élève doit être maître de l'outil, pas son esclave ; chacun y a sa place.
+   ========================================================================== */
+const FIL_ROUGE = "Maître de l'outil, pas son esclave : l'élève réfléchit d'abord, l'outil vient ensuite. La SNT est un enseignement de culture générale et d'esprit critique, et chaque discipline y a sa place.";
+
+const DECKS = {
+ fil:{titre:"La SNT, un enseignement d'esprit critique", slides:[
+  {t:"Une mission de l'école, inscrite dans la loi", p:[
+    "Le code de l'éducation fait du développement de l'esprit critique un objectif de l'instruction (article L131-1-1).",
+    "Il se travaille dans tous les enseignements, en particulier en EMC et en éducation aux médias et à l'information.",
+    "Évaluer une information suppose de comprendre comment les connaissances sont construites."],
+   s:["Éduscol, « Former l'esprit critique des élèves »"]},
+  {t:"Qu'est-ce que l'esprit critique ?", p:[
+    "Ajuster sa confiance dans une information à la qualité de ses sources et de ses preuves : ni tout croire, ni douter de tout.",
+    "Le CSEN en donne des bases théoriques, des critères et douze conseils concrets pour démarrer en classe.",
+    "Une grille permet d'évaluer ces compétences en classe."],
+   s:["E. Pasquinelli et G. Bronner, Éduquer à l'esprit critique. Bases théoriques et indications pratiques, CSEN, 2021","CSEN, Référentiel et grilles pour l'évaluation en classe des compétences de l'esprit critique"]},
+  {t:"À bas bruit, à haut bruit", p:[
+    "Chaque enseignement contribue « à bas bruit » à l'esprit critique, par sa manière de raisonner : critique des sources en histoire, preuve en mathématiques, mesure en sciences.",
+    "L'éducation aux médias et à l'information en est l'exercice « à haut bruit ».",
+    "La SNT fait les deux : elle explique les systèmes et elle fait débattre de leurs effets."],
+   s:["IGÉSR, Développement de l'esprit critique chez les élèves, rapport, juillet 2021"]},
+  {t:"Ce que la SNT ajoute : voir le système derrière l'outil", p:[
+    "On ne peut critiquer que ce que l'on comprend : données, algorithmes, langages, machines.",
+    "Chaque thème du programme a une rubrique « impacts sur les pratiques humaines ».",
+    "Trois gestes : partir de la technique, faire mesurer, débattre sur des faits."],
+   s:["Programme de SNT, BO spécial n° 1 du 22 janvier 2019"]},
+  {fil:true}]},
+
+ tel:{titre:"Le smartphone : attention, cognition, et science qui se corrige", slides:[
+  {t:"Ce que recommandent les experts", p:[
+    "Commission « Enfants et écrans » (2024) : pas de téléphone avec Internet avant 13 ans, pas de réseaux sociaux avant 15 ans.",
+    "Le rapport mondial de l'UNESCO (2023) demande de n'introduire une technologie à l'école que si elle est appropriée, équitable, durable et capable d'être généralisée.",
+    "Selon ce rapport, près d'un pays sur quatre interdisait déjà le smartphone à l'école."],
+   s:["Rapport « Enfants et écrans. À la recherche du temps perdu », avril 2024","UNESCO, Global Education Monitoring Report 2023, Technology in education: a tool on whose terms?"]},
+  {t:"Un cas d'école : l'effet « brain drain »", p:[
+    "En 2017, une étude affirme que la simple présence de son smartphone, même éteint, réduit les capacités cognitives disponibles.",
+    "Des réplications préenregistrées n'ont pas retrouvé cet effet.",
+    "Leçon d'esprit critique : un résultat spectaculaire n'est pas une vérité établie tant qu'il n'a pas été reproduit."],
+   s:["A. F. Ward et al., Journal of the Association for Consumer Research, 2(2), 2017","J. C. Ruiz Pardo et J. P. Minda, Acta Psychologica, 230, 2022"]},
+  {t:"Les preuves sur la technologie à l'école sont minces", p:[
+    "Le rapport de l'UNESCO souligne le manque de preuves solides et impartiales sur la valeur ajoutée du numérique éducatif.",
+    "Certaines technologies améliorent certains apprentissages dans certains contextes, pas plus.",
+    "Le bénéfice disparaît quand l'outil est utilisé à l'excès ou sans enseignant formé."],
+   s:["UNESCO, Global Education Monitoring Report 2023"]},
+  {t:"En classe", p:[
+    "Faire relever son temps d'écran, puis le discuter, sans juger.",
+    "Étudier les mécanismes qui retiennent l'attention : notifications, défilement infini, recommandations.",
+    "Construire et expliquer la règle du lycée avec le CVL."]},
+  {fil:true}]},
+
+ rs:{titre:"Réseaux sociaux : modèle économique, algorithmes, controverses", slides:[
+  {t:"Quand c'est gratuit…", p:[
+    "Le programme demande d'identifier les sources de revenus des réseaux sociaux : la publicité ciblée, nourrie par les données des utilisateurs.",
+    "Il cite aussi les bulles de recommandation, l'appauvrissement de la pensée critique et la cyberviolence.",
+    "Capacités attendues : paramétrer ses abonnements, connaître les formes de cyberviolence et le code pénal."],
+   s:["Programme de SNT, thème « Réseaux sociaux », BO 2019"]},
+  {t:"Les publics en réseau", p:[
+    "Les adolescents cherchent en ligne ce que cherchaient les générations précédentes : se retrouver, gagner de l'autonomie.",
+    "Ce qui change : ce qu'on publie persiste, se voit, se retrouve et se diffuse.",
+    "Les peurs des adultes empêchent parfois les jeunes d'apprendre à s'y débrouiller."],
+   s:["d. boyd, It's Complicated: The Social Lives of Networked Teens, Yale University Press, 2014"]},
+  {t:"Comment les algorithmes classent", p:[
+    "Quatre logiques : la popularité (on compte les clics), l'autorité (les liens), la réputation (les « j'aime »), la prédiction à partir de nos traces.",
+    "Comprendre ces logiques, c'est comprendre pourquoi deux fils ne se ressemblent pas.",
+    "Activité : simuler un algorithme de recommandation sur papier."],
+   s:["D. Cardon, À quoi rêvent les algorithmes, Seuil, 2015"]},
+  {t:"Apprendre à lire une controverse", p:[
+    "J. Haidt (2024) voit dans le smartphone et les réseaux sociaux une cause majeure de la dégradation de la santé mentale des adolescents.",
+    "C. Odgers (Nature, 2024) juge les preuves équivoques et met en garde contre une panique qui détournerait des vraies causes.",
+    "Avec les élèves : chercher les preuves de chaque camp, distinguer corrélation et causalité."],
+   s:["J. Haidt, The Anxious Generation, 2024","C. L. Odgers, « The great rewiring », Nature, 628, p. 29-30, 2024"]},
+  {t:"Qui fait quoi", p:[
+    "Mathématiques : statistiques d'usage, graphes et « petit monde » (programme de SNT).",
+    "Documentaliste : désinformation, sources, éducation aux médias.",
+    "CPE et vie scolaire : cyberharcèlement, programme pHARe. Lettres, philosophie, EMC : le débat argumenté."]},
+  {fil:true}]},
+
+ rgpd:{titre:"Données personnelles : ce que dit le droit, ce que dit la recherche", slides:[
+  {t:"Le RGPD en bref", p:[
+    "Règlement européen 2016/679, applicable depuis le 25 mai 2018 dans toute l'Union européenne.",
+    "Principes : une finalité, le minimum de données, une durée limitée, la sécurité, la transparence.",
+    "Droits : information, accès, rectification, effacement, opposition, portabilité."],
+   s:["Règlement (UE) 2016/679, articles 5 et 12 à 22"]},
+  {t:"15 ans : ce que la loi dit vraiment", p:[
+    "Dès 15 ans, un mineur consent seul aux traitements de ses données fondés sur le consentement ; avant, un parent consent aussi.",
+    "Ce n'est pas une « majorité numérique globale » : la CNIL le précise.",
+    "La CNIL veut que les mineurs exercent eux-mêmes leurs droits."],
+   s:["Loi Informatique et Libertés, article 45","CNIL, recommandations sur les droits numériques des mineurs"]},
+  {t:"L'intégrité contextuelle", p:[
+    "La vie privée n'oppose pas le public et le secret : une donnée circule bien ou mal selon le contexte.",
+    "Une note confiée au professeur n'a pas vocation à finir chez un annonceur.",
+    "Question pour les élèves : dans quel contexte ai-je donné cette information ?"],
+   s:["H. Nissenbaum, Privacy in Context, Stanford University Press, 2010"]},
+  {t:"« Je n'ai rien à cacher »", p:[
+    "L'argument réduit la vie privée au secret.",
+    "Il oublie l'agrégation de données anodines, l'exclusion, et le déséquilibre de pouvoir entre qui collecte et qui est observé.",
+    "Activité : reconstituer un profil à partir de données banales et fictives."],
+   s:["D. J. Solove, San Diego Law Review, 44, 2007"]},
+  {t:"Qui fait quoi", p:[
+    "Mathématiques : anonymisation, croisement de données, probabilités de réidentification.",
+    "Documentaliste : identité numérique, traces. EMC et SES : le droit et les libertés.",
+    "Référent numérique et DPO : les outils validés de l'établissement."]},
+  {fil:true}]},
+
+ env:{titre:"Numérique et environnement : mesurer, puis choisir", slides:[
+  {t:"Les ordres de grandeur", p:[
+    "Le numérique : 4,4 % de l'empreinte carbone de la France en 2022.",
+    "Terminaux 50 %, centres de données 46 %, réseaux 4 %.",
+    "La fabrication concentre la majorité des impacts : garder son matériel plus longtemps est le premier levier."],
+   s:["ADEME-Arcep, évaluation de l'impact environnemental du numérique en France, 2025"]},
+  {t:"L'effet rebond", p:[
+    "Rendre une technologie plus efficace peut augmenter sa consommation totale, parce qu'on s'en sert davantage.",
+    "Exemples à discuter : vidéo en haute définition, stockage illimité, IA générative.",
+    "L'efficacité ne suffit pas sans réflexion sur les usages."],
+   s:["W. S. Jevons, The Coal Question, 1865"]},
+  {t:"Et l'IA ?", p:[
+    "L'Arcep a consacré un rapport aux défis environnementaux de l'IA générative.",
+    "Le cadre d'usage demande de renoncer à l'IA quand une simple recherche sur le Web suffit.",
+    "Activité : comparer deux IA sur compar:IA et leur consommation estimée."],
+   s:["Arcep, IA générative : quels défis environnementaux ?","Cadre d'usage de l'IA en éducation, juin 2025"]},
+  {t:"Qui fait quoi", p:[
+    "Physique-chimie : énergie, puissance, ordres de grandeur.",
+    "SVT et géographie : métaux, extraction, déchets. Mathématiques : calcul d'empreinte.",
+    "Éco-délégués : inventaire du matériel, collecte, réemploi."]},
+  {fil:true}]},
+
+ ia:{titre:"IA : délestage cognitif, charge cognitive, esprit critique", slides:[
+  {t:"Le délestage cognitif", p:[
+    "Confier une partie de son travail mental à un outil : agenda, GPS, calculatrice… et maintenant l'IA.",
+    "On le fait quand on croit l'outil plus efficace que soi, mais cette croyance ne correspond pas toujours à la réalité.",
+    "Bénéfice : on libère de l'énergie. Coût : on retient moins, et on croit savoir plus qu'on ne sait."],
+   s:["E. F. Risko et S. J. Gilbert, « Cognitive offloading », Trends in Cognitive Sciences, 20(9), p. 676-688, 2016"]},
+  {t:"La charge cognitive", p:[
+    "La mémoire de travail est limitée : trop d'informations à traiter en même temps empêche d'apprendre.",
+    "Il faut donc réduire la charge inutile (consignes confuses, distractions)…",
+    "… mais préserver l'effort qui construit les connaissances. C'est cet effort qu'une IA peut supprimer."],
+   s:["J. Sweller, « Cognitive load during problem solving: effects on learning », Cognitive Science, 12(2), p. 257-285, 1988"]},
+  {t:"Les difficultés désirables", p:[
+    "Ce qui rend l'apprentissage facile sur le moment n'est pas ce qui le rend durable.",
+    "Se tester, espacer, produire soi-même ralentit, mais fait mieux retenir.",
+    "Une IA qui donne la réponse rend la tâche facile… et l'apprentissage fragile."],
+   s:["R. A. Bjork et E. L. Bjork, Journal of Applied Research in Memory and Cognition, 9(4), 2020"]},
+  {t:"Ce que montrent des études récentes", p:[
+    "Enquête sur 666 personnes : plus on utilise souvent l'IA, plus les scores de pensée critique sont bas, et le délestage cognitif explique ce lien. L'effet est plus marqué chez les plus jeunes.",
+    "Étude du MIT sur 54 participants, avec électroencéphalogramme : ceux qui rédigeaient avec une IA montraient la connectivité cérébrale la plus faible. Les auteurs parlent de « dette cognitive ».",
+    "Esprit critique sur ces études : une corrélation n'est pas une cause, l'échantillon du MIT est petit et l'étude est une prépublication."],
+   s:["M. Gerlich, « AI tools in society: impacts on cognitive offloading and the future of critical thinking », Societies, 15(1), 2025","N. Kosmyna et al., « Your brain on ChatGPT », MIT Media Lab, arXiv:2506.08872, 2025"]},
+  {t:"Ce que disent l'institution et le CSEN", p:[
+    "L'impression d'intelligence d'une IA générative est une « illusion trompeuse ».",
+    "Son usage doit soutenir l'effort d'apprentissage, pas l'économiser ; on évalue la façon dont l'élève pense, vérifie et justifie.",
+    "Au lycée, l'usage autonome est possible dans un cadre défini explicitement par l'enseignant ; sinon, c'est une fraude."],
+   s:["CSEN, conférence du 25 mars 2026","Cadre d'usage de l'IA en éducation, juin 2025"]},
+  {t:"En classe : penser d'abord, l'IA ensuite", p:[
+    "L'élève cherche seul, puis confronte sa réponse à celle de l'IA et explique les écarts.",
+    "Consignes qui font penser : « ne me donne pas la réponse, pose-moi des questions ».",
+    "L'IA comme contradicteur : l'élève défend sa position contre elle."]},
+  {t:"Qui fait quoi", p:[
+    "Toutes les disciplines : dire, pour chaque devoir, si l'IA est libre, déclarée ou interdite (code 1-2-3).",
+    "Lettres et langues : l'écriture personnelle. Mathématiques : le raisonnement. Sciences : la vérification par l'expérience.",
+    "Documentaliste : les sources et les « hallucinations ». SNT : comment une IA apprend et pourquoi elle se trompe."]},
+  {fil:true}]},
+
+ inter:{titre:"Un projet interdisciplinaire : chacun a sa place", slides:[
+  {t:"La SNT n'appartient à personne", p:[
+    "La SNT est souvent enseignée par des professeurs de mathématiques, mais plusieurs disciplines peuvent y intervenir.",
+    "Le vademecum SNT-NSI consacre une partie aux liens entre la SNT et les autres disciplines.",
+    "L'esprit critique se travaille dans chaque enseignement, à bas bruit."],
+   s:["Vademecum SNT-NSI, Éduscol, août 2023","IGÉSR, rapport sur l'esprit critique, 2021"]},
+  {t:"Nos objectifs communs", p:[
+    "Travailler l'impact sociétal des réseaux sociaux, du smartphone et de l'intelligence artificielle.",
+    "Former des élèves capables de réfléchir par eux-mêmes, maîtres des outils et non dépendants.",
+    "Faire de l'esprit critique et de l'effort de réflexion le cœur du projet."]},
+  {t:"Qui fait quoi", p:[
+    "SNT : comprendre les systèmes. Mathématiques : données, statistiques, modélisation. Physique-chimie : énergie, mesure, capteurs.",
+    "Documentaliste : information et sources. Référent numérique et DPO : outils et données.",
+    "CPE et vie scolaire : climat scolaire, harcèlement. Autres disciplines : débat, écriture, éthique. Élèves : CVL, éco-délégués."]},
+  {t:"S'organiser", p:[
+    "Un trinôme pilote : professeur de SNT, documentaliste, référent numérique.",
+    "Un projet annuel avec un canevas commun et trois jalons.",
+    "Les décisions d'équipe votées aujourd'hui, présentées en conseil pédagogique."]},
+  {fil:true}]}
+};
+
+/* diaporamas proposés pour chaque temps de la séance */
+const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["fil","inter"], rs:["rs","tel"], rgpd:["rgpd"], env:["env"], ia:["ia"], projet:["inter"], bilan:["fil","inter"]};
+/* fil rouge affiché sous chaque question */
+const FIL_PAR_TEMPS = {
+  tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",
+  rs:"Comprendre le modèle économique et les algorithmes, pour que l'élève choisisse au lieu de subir.",
+  rgpd:"Savoir ce qu'on livre de soi, et exercer ses droits : la maîtrise plutôt que la méfiance.",
+  env:"Mesurer avant de culpabiliser : des faits, puis des choix.",
+  ia:"Réfléchir d'abord, l'IA ensuite : l'effort de pensée ne se délègue pas.",
+  projet:"Un projet commun : chaque discipline apporte sa façon de penser.",
+  bilan:"Maître de l'outil, pas son esclave."
+};

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-role="animer">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -101,6 +101,47 @@ table.canv td:first-child{font-weight:700;width:28%;color:var(--acc2)}
 #qrov .box{background:#fff;border-radius:18px;padding:26px;text-align:center}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .compare h4{margin:0 0 6px;color:var(--muted)}
+.fil{margin:18px 0 6px;background:#14213D;color:#fff;border-radius:12px;padding:12px 16px;font-size:1.05rem;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fil b{color:#F2A36F;text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
+.fil span{flex:1;min-width:200px}
+.fil button{background:#D9662B;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:600}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(760px,62vw);background:#fff;box-shadow:-10px 0 40px rgba(0,0,0,.25);z-index:40;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .3s}
+#drawer.on{transform:none}
+#drawer.wide{width:100vw}
+#drawer .dh{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#drawer .dh .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.88rem}
+#drawer .dh .tab.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+#drawer .dh .sp{margin-left:auto;display:flex;gap:6px}
+#drawer .dh .sp button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px}
+#drawer .slide{flex:1;overflow:auto;padding:28px clamp(20px,4vw,60px)}
+#drawer .slide .dk{color:var(--acc);font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
+#drawer .slide h2{font-size:clamp(24px,2.4vw,40px);line-height:1.2;margin:8px 0 18px}
+#drawer .slide ul{padding-left:24px;margin:0}
+#drawer .slide li{font-size:clamp(17px,1.5vw,24px);line-height:1.45;margin:12px 0}
+#drawer .slide .src{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:.9rem;font-style:italic}
+#drawer .slide.filbg{background:#14213D;color:#fff}
+#drawer .slide.filbg h2{color:#fff}
+#drawer .slide.filbg p{font-size:clamp(20px,2vw,30px);line-height:1.4}
+#drawer .slide.filbg .theme{color:#F2A36F}
+#drawer .df{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+#drawer .df .n{margin-right:auto;color:var(--muted)}
+#drawer .df button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px}
+#drawer .df .nx{background:var(--acc);color:#fff;border-color:var(--acc)}
+#sesov{position:fixed;inset:0;background:rgba(12,20,38,.6);display:none;align-items:flex-start;justify-content:center;z-index:60;padding-top:8vh}
+#sesov.on{display:flex}
+#sesov .box{background:#fff;border-radius:16px;padding:22px;width:min(560px,94vw);max-height:84vh;overflow:auto}
+#sesov h2{margin:0 0 6px}
+#sesov label{display:block;font-weight:600;margin:14px 0 6px}
+#sesov input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}
+#sesov .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#sesov button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px}
+#sesov .pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+#sesov .dan{background:#B3261E;border-color:#B3261E;color:#fff;font-weight:600}
+#sesov ul{padding-left:0;list-style:none;margin:6px 0}
+#sesov li{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-bottom:1px solid var(--line)}
+#sesov li a{color:var(--acc2)}
+#sesov .msg{margin-top:8px;font-weight:600}
+@media(max-width:900px){#drawer{width:100vw}}
 @media(max-width:900px){body{grid-template-columns:0 1fr}#side{display:none}body.side #side{display:block;position:fixed;top:52px;left:0;bottom:0;width:280px;z-index:20;box-shadow:0 0 30px rgba(0,0,0,.2)}.compare{grid-template-columns:1fr}.bars .b{grid-template-columns:1fr 1fr 50px;font-size:1rem}}
 </style>
 </head>
@@ -109,9 +150,12 @@ table.canv td:first-child{font-weight:700;width:28%;color:var(--acc2)}
   <span class="ttl">Formation SNT · Animer<small id="sess"></small></span>
   <span class="timer" id="timer">0:00</span>
   <button id="play">Démarrer</button>
+  <button id="plusbtn">Aller plus loin</button>
   <button id="qrbtn">QR code</button>
+  <button id="sesbtn">Session</button>
   <button id="sidebtn">Sommaire</button>
   <button id="full">Plein écran</button>
+  <a href="ressources.html" target="_blank" style="color:#fff;font-size:.9rem">Ressources</a>
 </header>
 <nav id="side" aria-label="Sommaire de la séance"></nav>
 <main id="main"></main>
@@ -121,15 +165,34 @@ table.canv td:first-child{font-weight:700;width:28%;color:var(--acc2)}
   <button id="prev">← Précédent</button>
   <button class="next" id="next">Suivant →</button>
 </footer>
+<aside id="drawer" aria-label="Aller plus loin">
+  <div class="dh"><span id="dtabs"></span><span class="sp"><button id="dwide">Projeter en grand</button><button id="dclose">Fermer ✕</button></span></div>
+  <div class="slide" id="dslide"></div>
+  <div class="df"><span class="n" id="dn"></span><button id="dprev">←</button><button class="nx" id="dnext">→</button></div>
+</aside>
+<div id="sesov"><div class="box">
+  <h2>Session</h2>
+  <p>Session en cours : <b id="sescur"></b> · <span id="sescount"></span></p>
+  <label for="sesnew">Nouvelle session (un nom par établissement ou par groupe)</label>
+  <input id="sesnew" maxlength="40" placeholder="Lycée Jean Monnet – 10 décembre">
+  <div class="row"><button class="pri" id="sesgo">Démarrer cette session</button></div>
+  <label>Sessions existantes</label><div id="seslist" class="pnote">Chargement…</div>
+  <label for="sescode">Effacer toutes les réponses de la session en cours</label>
+  <input id="sescode" placeholder="Code d'effacement (défini dans le script Google)">
+  <div class="row"><button class="dan" id="sesdel">Effacer les réponses</button><button id="sesclose">Fermer</button></div>
+  <p class="msg" id="sesmsg"></p>
+</div></div>
 <div id="qrov"><div class="box"><div id="qrbig"></div><p class="url" id="qrurl"></p><p>Cliquer pour fermer</p></div></div>
 
 <script src="seance.js"></script>
 <script src="pistes.js"></script>
+<script src="plus.js"></script>
 <script src="live.js"></script>
 <script>
 const main=document.getElementById("main");
 let cur=0, ROWS=[], hidden=false, revealed={}, lastSent=null, visited=new Set();
-const PURL=(()=>{ const u=new URL("participer.html",location.href); if(QS.get("session")) u.searchParams.set("session",SESSION); return u.toString(); })();
+const PURL=(()=>{ const u=new URL("participer.html",location.href); u.searchParams.set("session",SESSION); return u.toString(); })();
+try{ localStorage.setItem("snt_last_session",SESSION); }catch(e){}
 document.getElementById("sess").textContent=" · groupe "+SESSION;
 
 /* ---------- sommaire ---------- */
@@ -159,6 +222,8 @@ function publish(v){ if(v!==lastSent){ lastSent=v; send([{participant:"formateur
 document.getElementById("next").onclick=()=>go(cur+1);
 document.getElementById("prev").onclick=()=>go(cur-1);
 document.addEventListener("keydown",e=>{ if(e.target.closest("textarea,input")) return;
+  if(DR.open){ if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();dGo(DR.i+1);return;} if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();dGo(DR.i-1);return;} if(e.key==="Escape"){closeDrawer();return;} }
+  if(e.key==="p"||e.key==="P"){ openDrawer(); return; }
   if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();go(cur+1);}
   if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(cur-1);}
   if(e.key==="m"||e.key==="M") toggleHide();
@@ -190,7 +255,7 @@ function render(){
     if(S.dyn) h+=`<div class="dynbox"><b>Propositions soumises au vote</b> (une par ligne, 8 au maximum)<textarea id="dyn" placeholder="Une charte IA co-construite avec le CVL"></textarea><button id="dynpub">Publier sur les téléphones</button> <span id="dynst" class="pnote"></span></div>`;
     if(S.t==="quiz") h+=`<ol class="opts" id="qopts">${S.options.map((o,k)=>`<li data-k="${k}"><b>${"ABCD"[k]}</b>${esc(o)}</li>`).join("")}</ol>`;
     h+=`<div class="tools">${S.t==="quiz"?`<button class="reveal" id="rev">${revealed[S.id]?"Réponse révélée ✓":"Révéler la réponse (R)"}</button>`:""}<button id="hide">${hidden?"Afficher les réponses (M)":"Masquer les réponses (M)"}</button></div>`;
-    h+=`<div id="ans" class="${hidden?"hide":""}"></div><div id="expl"></div>`+pistesHTML(S.pistes)+notesHTML(S);
+    h+=`<div id="ans" class="${hidden?"hide":""}"></div><div id="expl"></div>`+filHTML(S)+pistesHTML(S.pistes)+notesHTML(S);
     main.innerHTML=h;
     document.getElementById("hide").onclick=toggleHide;
     if(S.t==="quiz") document.getElementById("rev").onclick=reveal;
@@ -203,7 +268,7 @@ function render(){
       <section><h3>Ce que disent la recherche et les textes</h3><div class="theo">${S.theorie.map(t=>`<div class="t">${esc(t.txt)}<small>${esc(t.src)}</small></div>`).join("")}</div></section>
       <section><h3>De nouvelles idées</h3><ul class="idees">${S.idees.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></section>
       <section><h3>Pour aller plus loin</h3><div class="loin">${esc(S.question)}</div></section></div>`;
-    main.innerHTML=h+notesHTML(S);
+    main.innerHTML=h+filHTML(S)+notesHTML(S);
   } else if(S.t==="info"){
     h+=`<h1 class="q">${esc(S.titre)}</h1>`;
     if(S.lignes) h+=`<table class="canv">${S.lignes.map(l=>`<tr><td>${esc(l[0])}</td><td>${esc(l[1])}</td></tr>`).join("")}</table>`;
@@ -212,6 +277,8 @@ function render(){
   }
   drawLive();
 }
+function filHTML(S){ const f=FIL_PAR_TEMPS[S.temps.id]; const d=(PLUS_PAR_TEMPS[S.temps.id]||[]).length;
+  return f?`<div class="fil"><b>Fil rouge</b><span>${esc(f)}</span>${d?`<button onclick="openDrawer()">Aller plus loin (P)</button>`:""}</div>`:""; }
 function toggleHide(){ hidden=!hidden; const a=document.getElementById("ans"); if(a) a.classList.toggle("hide",hidden); const b=document.getElementById("hide"); if(b) b.textContent=hidden?"Afficher les réponses (M)":"Masquer les réponses (M)"; }
 function reveal(){ const S=STEPS[cur]; if(S.t!=="quiz") return; revealed[S.id]=true; publish(S.id+"!"); render(); }
 
@@ -260,6 +327,51 @@ async function refresh(){
   catch(e){ st.textContent="● Feuille Google injoignable"; st.style.color="#B3261E"; }
 }
 setInterval(refresh, 4000);
+
+/* ---------- panneau « Aller plus loin » ---------- */
+const DR={open:false,deck:null,i:0}; const drawer=document.getElementById("drawer");
+function decksHere(){ return PLUS_PAR_TEMPS[STEPS[cur].temps.id]||["fil"]; }
+function openDrawer(key){ const ks=decksHere(); DR.deck=key||(ks.includes(DR.deck)?DR.deck:ks[0]); DR.i=0; DR.open=true; drawer.classList.add("on"); drawD(); }
+function closeDrawer(){ DR.open=false; drawer.classList.remove("on","wide"); document.getElementById("dwide").textContent="Projeter en grand"; }
+function dGo(i){ const n=DECKS[DR.deck].slides.length; DR.i=Math.max(0,Math.min(n-1,i)); drawD(); }
+function drawD(){
+  const ks=decksHere(); const D=DECKS[DR.deck]; const sl=D.slides[DR.i];
+  document.getElementById("dtabs").innerHTML=ks.map(k=>`<button class="tab ${k===DR.deck?"on":""}" data-k="${k}">${esc(DECKS[k].titre)}</button>`).join(" ");
+  document.querySelectorAll("#dtabs .tab").forEach(b=>b.onclick=()=>{ DR.deck=b.dataset.k; DR.i=0; drawD(); });
+  const box=document.getElementById("dslide"); box.scrollTop=0;
+  if(sl.fil){ const f=FIL_PAR_TEMPS[STEPS[cur].temps.id]; box.className="slide filbg";
+    box.innerHTML=`<div class="dk">Fil rouge</div><h2>Ce que nous voulons pour nos élèves</h2><p>${esc(FIL_ROUGE)}</p>${f?`<p class="theme">${esc(f)}</p>`:""}`; }
+  else { box.className="slide"; box.innerHTML=`<div class="dk">${esc(D.titre)}</div><h2>${esc(sl.t)}</h2><ul>${sl.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${sl.s?`<div class="src">${sl.s.map(esc).join("<br>")}</div>`:""}`; }
+  document.getElementById("dn").textContent=`Diapositive ${DR.i+1} / ${D.slides.length}`;
+}
+document.getElementById("plusbtn").onclick=()=>DR.open?closeDrawer():openDrawer();
+document.getElementById("dclose").onclick=closeDrawer;
+document.getElementById("dprev").onclick=()=>dGo(DR.i-1);
+document.getElementById("dnext").onclick=()=>dGo(DR.i+1);
+document.getElementById("dwide").onclick=()=>{ const w=drawer.classList.toggle("wide"); document.getElementById("dwide").textContent=w?"Réduire":"Projeter en grand"; };
+
+/* ---------- sessions ---------- */
+const sesov=document.getElementById("sesov");
+async function openSes(){
+  sesov.classList.add("on"); document.getElementById("sescur").textContent=SESSION; document.getElementById("sesmsg").textContent="";
+  const n=ROWS.filter(r=>r.participant!=="formateur"&&r.question!=="JOIN").length; document.getElementById("sescount").textContent=n+" réponse"+(n>1?"s":"")+" enregistrée"+(n>1?"s":"");
+  const L=await listSessions(); const box=document.getElementById("seslist");
+  if(!L) box.innerHTML="Liste indisponible : mettez à jour le script Google (voir les consignes).";
+  else if(!L.length) box.textContent="Aucune session.";
+  else box.innerHTML="<ul>"+L.map(x=>`<li><span>${esc(x.session)} · ${x.n} lignes</span><a href="?session=${encodeURIComponent(x.session)}">ouvrir</a></li>`).join("")+"</ul>";
+}
+document.getElementById("sesbtn").onclick=openSes;
+document.getElementById("sesclose").onclick=()=>sesov.classList.remove("on");
+sesov.onclick=e=>{ if(e.target===sesov) sesov.classList.remove("on"); };
+document.getElementById("sesgo").onclick=()=>{ const v=document.getElementById("sesnew").value.trim().slice(0,40); if(!v){ document.getElementById("sesmsg").textContent="Donnez un nom à la session."; return; }
+  try{ localStorage.setItem("snt_last_session",v); }catch(e){} location.href="animer.html?session="+encodeURIComponent(v); };
+document.getElementById("sesdel").onclick=async()=>{
+  const code=document.getElementById("sescode").value.trim(); const m=document.getElementById("sesmsg");
+  if(!DEMO && !code){ m.textContent="Saisissez le code d'effacement."; return; }
+  m.textContent="Effacement en cours…"; await clearSession(code);
+  setTimeout(async()=>{ await refresh(); const n=ROWS.filter(r=>r.participant!=="formateur").length; m.textContent = n ? "Les réponses sont toujours là : vérifiez le code, ou mettez à jour le script Google." : "Session effacée ✓"; openSesCount();
+    if(!n){ revealed={}; lastSent=null; const S=STEPS[cur]; publish(S.id); drawLive(); } }, 2500); };
+function openSesCount(){ const n=ROWS.filter(r=>r.participant!=="formateur"&&r.question!=="JOIN").length; document.getElementById("sescount").textContent=n+" réponse"+(n>1?"s":"")+" enregistrée"+(n>1?"s":""); }
 
 /* ---------- démarrage ---------- */
 const start=STEPS.findIndex(s=>"#"+s.id===location.hash);

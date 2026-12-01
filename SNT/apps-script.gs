@@ -14,6 +14,8 @@
  */
 
 const SHEET_NAME = 'Réponses';
+// Code demandé par le bouton « Effacer la session » de la page Animer : changez-le.
+const CODE_EFFACEMENT = 'SNT-effacer';
 const HEADERS = ['Reçu le', 'Session', 'Participant', 'Profil', 'Question', 'Réponse', 'Prénom (facultatif)'];
 
 function getSheet_() {
@@ -37,6 +39,15 @@ function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents);
     const session = clean_(body.session, 40);
+    if (body.action === 'clear') {
+      if (String(body.code) !== CODE_EFFACEMENT) return json_({ ok: false, error: 'code' });
+      const sh = getSheet_(); const values = sh.getDataRange().getValues();
+      const keep = values.slice(1).filter(function (v) { return String(v[1]) !== session; });
+      if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, values[0].length).clearContent();
+      if (keep.length) sh.getRange(2, 1, keep.length, values[0].length).setValues(keep);
+      CacheService.getScriptCache().remove('cur_' + session);
+      return json_({ ok: true });
+    }
     const rows = (body.rows || []).slice(0, 30).map(function (r) {
       return [new Date(), session, clean_(r.participant, 20), clean_(r.profil, 60),
               clean_(r.question, 10), clean_(r.reponse, 400), clean_(r.prenom, 40)];
@@ -61,6 +72,11 @@ function doPost(e) {
 function doGet(e) {
   const p = e.parameter || {};
   const session = clean_(p.session, 40);
+  if (p.action === 'sessions') {
+    const counts = {};
+    getSheet_().getDataRange().getValues().slice(1).forEach(function (v) { const k = String(v[1]); counts[k] = (counts[k] || 0) + 1; });
+    return json_({ sessions: Object.keys(counts).map(function (k) { return { session: k, n: counts[k] }; }) });
+  }
   if (p.action === 'current') {
     // Question de discussion affichée par le formateur (lecture rapide, sans parcourir la feuille)
     let cur = CacheService.getScriptCache().get('cur_' + session);
@@ -81,4 +97,8 @@ function doGet(e) {
     });
   return ContentService.createTextOutput(JSON.stringify({ rows: rows }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
