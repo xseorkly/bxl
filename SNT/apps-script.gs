@@ -9,12 +9,12 @@
  *      Qui a accès : Tout le monde
  * 4. Copier l'URL de déploiement (…/exec) dans APPS_SCRIPT_URL de index.html.
  *
- * Données : identifiant aléatoire, profil, réponses. Aucune donnée nominative.
+ * Données : identifiant aléatoire, profil, réponses, prénom seulement si le participant le donne.
  * Pensez à vider la feuille après la formation (RGPD : durée de conservation).
  */
 
 const SHEET_NAME = 'Réponses';
-const HEADERS = ['Reçu le', 'Session', 'Participant', 'Profil', 'Question', 'Réponse'];
+const HEADERS = ['Reçu le', 'Session', 'Participant', 'Profil', 'Question', 'Réponse', 'Prénom (facultatif)'];
 
 function getSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -39,7 +39,7 @@ function doPost(e) {
     const session = clean_(body.session, 40);
     const rows = (body.rows || []).slice(0, 30).map(function (r) {
       return [new Date(), session, clean_(r.participant, 20), clean_(r.profil, 60),
-              clean_(r.question, 10), clean_(r.reponse, 400)];
+              clean_(r.question, 10), clean_(r.reponse, 400), clean_(r.prenom, 40)];
     });
     rows.forEach(function (r) {
       if (r[4] === 'CURRENT') CacheService.getScriptCache().put('cur_' + session, r[5], 21600);
@@ -77,7 +77,7 @@ function doGet(e) {
     .filter(function (v) { return String(v[1]) === session; })
     .map(function (v) {
       return { recu: v[0], participant: String(v[2]), profil: String(v[3]),
-               question: String(v[4]), reponse: String(v[5]) };
+               question: String(v[4]), reponse: String(v[5]), prenom: String(v[6] || '') };
     });
   return ContentService.createTextOutput(JSON.stringify({ rows: rows }))
     .setMimeType(ContentService.MimeType.JSON);
