@@ -90,6 +90,19 @@ footer{padding:40px 0 60px;color:var(--body);font-size:.92rem}
 #anim .aframe.live{background:#F4F2EC;display:flex;flex-direction:column}
 #anim .ahead{font-weight:700;color:#14213D;padding:10px 16px;border-bottom:1px solid #E2DED3}
 #anim iframe{flex:1;border:0;width:100%}
+#anim .alive{position:absolute;right:1.6%;bottom:2.5%;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #DDD8CC;border-radius:12px;padding:8px 12px 8px 8px;box-shadow:0 6px 20px rgba(0,0,0,.15);color:#14213D;font-size:.85rem;z-index:2}
+#anim .alive b{display:block}#anim .alive span{display:block;color:#5A6478;margin:2px 0 6px}
+#anim .alive button{background:#D9662B;color:#fff;border:0;border-radius:7px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+#anim .aqrs{width:110px;height:110px;flex:none}
+#anim .ahead span{float:right;font-weight:400;color:#5A6478;font-size:.85rem}
+#anim .lres{flex:1;overflow:auto;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-content:start;color:#14213D}
+#anim .lcard{background:#fff;border:1px solid #E2DED3;border-radius:12px;padding:12px 14px}
+#anim .lcard h4{margin:0 0 8px;font-size:1.15rem}
+#anim .lcard ul{margin:0;padding:0;list-style:none}#anim .lcard li{border-left:3px solid #2F6F8F;padding:4px 10px;margin:8px 0;font-size:1.15rem}
+#anim .lcard li small{display:block;color:#5A6478;font-size:.75rem}
+#anim .lnone{color:#5A6478;margin:0}
+#anim .lbar{display:grid;grid-template-columns:170px 1fr 34px;gap:8px;align-items:center;margin:8px 0;font-size:1.05rem}
+#anim .lbar div{background:#EEE9DD;height:14px;border-radius:7px;overflow:hidden}#anim .lbar i{display:block;height:100%;background:#D9662B}
 #anim .anotes{display:none;max-height:22vh;overflow:auto;background:#16223F;color:#E8ECF3;padding:12px 18px;line-height:1.5}
 #anim .anotes.show{display:block}
 #anim .abar{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
@@ -263,6 +276,7 @@ footer{padding:40px 0 60px;color:var(--body);font-size:.92rem}
   .hidden{display:none}
   body.embed header,body.embed #qrcard,body.embed .notice{display:none}
   body.embed main{padding-top:10px}
+  .dq{margin:14px 0}.dq p{margin:0 0 6px}
 
 </style>
 </head>
@@ -1255,14 +1269,16 @@ const TEMPS = [
  {id:"t0", h:"0:00", d:5, titre:"Accueil", ecrans:[
    {t:"slide", id:"cover"},
    {t:"slide", id:"programme"},
-   {t:"slide", id:"principe"}
+   {t:"slide", id:"principe"},
+   {t:"qr", parcours:"direct", titre:"Flashez une fois, gardez la page ouverte", sous:"Les questions de discussion s'afficheront sur votre téléphone pendant toute la formation",
+    notes:"Ceux qui commencent par le tour de table resteront aussi connectés : la page de fin du tour de table reçoit les questions en direct."}
  ]},
  {id:"t1", h:"0:05", d:15, titre:"Tour de table", ecrans:[
    {t:"slide", id:"tourdetable"},
    {t:"qr", parcours:"tour", titre:"Tour de table : flashez le QR code", sous:"6 questions sur la SNT, puis le quiz · anonyme · 8 minutes",
     notes:"Laisser 5 minutes. Ne rien commenter pendant que les réponses arrivent. Ceux qui finissent vite peuvent enchaîner sur le quiz."},
    {t:"live", view:"tour", titre:"Vos réponses", notes:"Lire le nuage de mots à voix haute. Filtrer par profil : maths, physique-chimie, documentalistes, référents. Qu'est-ce qui revient ? Qu'est-ce qui diffère ?"},
-   {t:"q", sur:"Discussion", titre:"La SNT, pour vous, c'est…", items:[
+   {t:"q", live:"SNT", sur:"Discussion", titre:"La SNT, pour vous, c'est…", items:[
      "Qu'est-ce que vous faites vraiment en SNT ? Quels thèmes, quelles activités ?",
      "Quelle place a l'impact sociétal dans vos séances ?",
      "Qu'est-ce qui est difficile ? Le temps, le matériel, la légitimité, la programmation ?",
@@ -1276,25 +1292,25 @@ const TEMPS = [
    {t:"qr", parcours:"atelier", titre:"Atelier : vos pratiques, vos questions", sous:"10 questions ouvertes · anonyme · 12 minutes",
     notes:"Laisser 12 minutes. Pendant ce temps, ouvrir l'écran suivant pour voir arriver les réponses."},
    {t:"live", view:"atelier", titre:"Ce que vous avez répondu", notes:"Lire à voix haute quelques réponses par thème. Demander : qu'est-ce qui revient ? qu'est-ce qui vous surprend ? qu'est-ce qui manque ?"},
-   {t:"duo", sur:"Thème 1", titre:"Réseaux sociaux et smartphones",
+   {t:"duo", live:"RS", sur:"Thème 1", titre:"Réseaux sociaux et smartphones",
     g:{h:"Et vous ?", items:["Que faites-vous déjà avec vos élèves sur les réseaux sociaux ?","La règle sur le smartphone a-t-elle été discutée avec les élèves ?","Qu'observez-vous : fatigue, conflits en ligne, comparaison ?","Est-ce le rôle de la SNT, de la vie scolaire, de toute l'équipe ?"]},
     d:{h:"Et vos élèves ?", items:["Pourquoi l'application est-elle gratuite ? Qui paie, et avec quoi ?","Pourquoi ton fil est-il différent de celui de ton voisin ?","As-tu du mal à arrêter de faire défiler ? Est-ce un hasard ?","Qui peut voir tes publications ? En es-tu sûr ?"]},
     notes:"Notions : algorithmes de recommandation, modèle économique fondé sur les données, cyberharcèlement (avec le CPE, programme pHARe). Ne pas faire la morale, ne jamais demander à un élève de montrer son compte."},
    {t:"pistes", k:"rs1"},
    {t:"pistes", k:"rs2"},
-   {t:"duo", sur:"Thème 2", titre:"Données personnelles et RGPD",
+   {t:"duo", live:"RG", sur:"Thème 2", titre:"Données personnelles et RGPD",
     g:{h:"Et vous ?", items:["Quelles données d'élèves passent par vos outils ?","Savez-vous qui est le DPO de votre établissement ?","Avez-vous déjà utilisé un outil sans savoir où allaient les données ?","Comment informez-vous élèves et familles ?"]},
     d:{h:"Et vos élèves ?", items:["Ton prénom, ta voix, ta position, ton pseudo : données personnelles ?","Que sait de toi l'application que tu utilises le plus ?","Pourquoi une lampe torche demanderait-elle ta position ?","Une photo publiée peut-elle vraiment être supprimée ?"]},
     notes:"Activité forte : rédiger en groupe une vraie demande d'accès à ses données (article 15 du RGPD). Lire les métadonnées d'une photo."},
    {t:"pistes", k:"rg1"},
    {t:"pistes", k:"rg2"},
-   {t:"duo", sur:"Thème 3", titre:"Impact environnemental du numérique",
+   {t:"duo", live:"EN", sur:"Thème 3", titre:"Impact environnemental du numérique",
     g:{h:"Et vous ?", items:["Abordez-vous l'impact environnemental ? Dans quel thème ?","Combien de temps gardez-vous votre téléphone ?","L'établissement a-t-il une politique sur le matériel ?","Travaillez-vous avec les éco-délégués ?"]},
     d:{h:"Et vos élèves ?", items:["D'où viennent les métaux de ton smartphone ? Où finira-t-il ?","Qu'est-ce qui pollue le plus : le fabriquer ou l'utiliser ?","Une vidéo, un mail, une question à une IA : même consommation ?","Renoncer au numérique, ou mieux l'utiliser ?"]},
     notes:"Repère : le numérique pèse 4,4 % de l'empreinte carbone de la France, dont 50 % pour les terminaux (ADEME-Arcep, 2025). Garder son téléphone plus longtemps est le premier levier."},
    {t:"pistes", k:"env1"},
    {t:"pistes", k:"env2"},
-   {t:"duo", sur:"Thème 4", titre:"Intelligence artificielle",
+   {t:"duo", live:"IA", sur:"Thème 4", titre:"Intelligence artificielle",
     g:{h:"Et vous ?", items:["Comment vos élèves utilisent-ils l'IA ?","L'utilisez-vous pour préparer vos cours ? Le dites-vous ?","Avez-vous reçu un devoir écrit par une IA ? Qu'avez-vous fait ?","Existe-t-il une règle commune dans l'établissement ?"]},
     d:{h:"Et vos élèves ?", items:["Pour comprendre, ou pour qu'elle fasse à ta place ?","Une IA peut-elle se tromper ? Comment le saurais-tu ?","Une IA « comprend »-elle ce qu'elle écrit ?","Apprends-tu quelque chose quand l'IA fait l'exercice ?"]},
     notes:"Lien avec le code 1-2-3 et les consignes du CSEN (avant, pendant, après). Activité sans code : entraîner un modèle d'images puis lui faire faire des erreurs."},
@@ -1324,7 +1340,7 @@ const TEMPS = [
    {t:"slide", id:"rgpd"},
    {t:"slide", id:"cas"},
    {t:"slide", id:"exemple"},
-   {t:"q", sur:"Débat", titre:"Les questions que je me suis posées", items:[
+   {t:"q", live:"DEB", sur:"Débat", titre:"Les questions que je me suis posées", choix:[["Interdire","Apprendre à s'en servir","Les deux"],["Oui","Non","Ça dépend"],["Interdire","Autoriser avec un cadre","Ça dépend"],null,["Oui","Non, toute l'équipe"]], items:[
      "Interdire le smartphone au lycée, ou apprendre à s'en servir ?",
      "Doit-on parler de nos propres usages numériques aux élèves ?",
      "Interdire l'IA pour les devoirs, ou l'autoriser en demandant de l'expliquer ?",
@@ -1348,6 +1364,13 @@ const TEMPS = [
  ]}
 ];
 
+function LIVESPEC(key){
+  for(const T of TEMPS) for(const E of T.ecrans){ if(E.live!==key) continue;
+    if(E.t==="duo") return {key, sur:E.sur+" · "+E.titre, titre:"Et vous ?", qs:[...E.g.items.map((x,k)=>({id:key+"-"+(k+1), label:x, type:"text"})), {id:key+"-Q", label:"Une question que vous poseriez à vos élèves sur ce thème ?", type:"text"}]};
+    return {key, sur:E.sur, titre:E.titre, qs:E.items.map((x,k)=>{ const o=E.choix&&E.choix[k]; return o?{id:key+"-"+(k+1), label:x, type:"choix", options:o}:{id:key+"-"+(k+1), label:x, type:"text"}; })};
+  }
+  return null;
+}
 (function(){
 const P = new URLSearchParams(location.search);
 if(!P.has("animer")) return;
@@ -1387,10 +1410,39 @@ function render(){
   } else if(E.t==="live"){
     frame.innerHTML = `<div class="ahead">${esc(E.titre)}</div><iframe src="${esc(fURL(E.view))}" title="${esc(E.titre)}"></iframe>`;
   }
+  SHOWRES=false;
+  if(E.live){
+    if(LASTSENT!==E.live && typeof send==="function"){ LASTSENT=E.live; send([{participant:"formateur",profil:"Formateur",question:"CURRENT",reponse:E.live}]); }
+    const b=document.createElement("div"); b.className="alive"; b.innerHTML=`<div class="aqrs" id="aqrs"></div><div><b>Répondez sur votre téléphone</b><span id="acnt">0 réponse</span><button type="button" id="ashow">Afficher les réponses (R)</button></div>`;
+    frame.appendChild(b); try{ new QRCode(document.getElementById("aqrs"),{text:pURL("direct"),width:110,height:110}); }catch(e){}
+    document.getElementById("ashow").onclick=toggleRes;
+    notes = (notes?notes+" ":"") + "Les participants répondent sur leur téléphone. Touche R : afficher les réponses, puis discuter.";
+    refreshLive();
+  }
   notesEl.textContent = notes || "Pas de notes pour cet écran.";
   A.querySelector(".acount").textContent = `${T.titre} · écran ${ei+1} / ${T.ecrans.length}`;
   fitA(); history.replaceState(null,"","#"+T.id+"-"+(ei+1));
 }
+let LASTSENT=null, SHOWRES=false, LROWS=[];
+async function refreshLive(){
+  const E=TEMPS[ti].ecrans[ei]; if(!E.live || typeof fetchAll!=="function") return;
+  try{ LROWS = latest(await fetchAll()).filter(r=>String(r.question).startsWith(E.live+"-")); }catch(e){ return; }
+  const n=new Set(LROWS.map(r=>r.participant)).size; const c=document.getElementById("acnt"); if(c) c.textContent = n+(n>1?" participants ont répondu":" participant a répondu");
+  if(SHOWRES) drawRes();
+}
+function toggleRes(){ const E=TEMPS[ti].ecrans[ei]; if(!E.live) return; if(SHOWRES){ render(); return; } SHOWRES=true; drawRes(); refreshLive(); }
+function drawRes(){
+  const E=TEMPS[ti].ecrans[ei], spec=LIVESPEC(E.live); frame.classList.add("live");
+  const n=new Set(LROWS.map(r=>r.participant)).size;
+  frame.innerHTML = `<div class="ahead">${esc(spec.sur)} · réponses du groupe <span>${n} participant${n>1?"s":""} · R pour revenir à la question</span></div><div class="lres">${spec.qs.map(q=>{
+    const rs=LROWS.filter(r=>r.question===q.id);
+    let body;
+    if(q.type==="choix"){ const c=q.options.map((o,k)=>rs.filter(r=>String(r.reponse)===String(k)).length);
+      body=q.options.map((o,k)=>`<div class="lbar"><span>${esc(o)}</span><div><i style="width:${rs.length?Math.round(c[k]/rs.length*100):0}%"></i></div><b>${c[k]}</b></div>`).join(""); }
+    else body = rs.length ? `<ul>${rs.map(r=>`<li>${esc(r.reponse)}<small>${esc(r.profil)}</small></li>`).join("")}</ul>` : `<p class="lnone">Pas encore de réponse.</p>`;
+    return `<div class="lcard"><h4>${esc(q.label)}</h4>${body}</div>`; }).join("")}</div>`;
+}
+setInterval(refreshLive, 5000);
 function fitA(){ const s=frame.querySelector(".scaler"); if(s) s.style.transform="scale("+(frame.clientWidth/1920)+")"; }
 function setTimer(){ left = TEMPS[ti].d*60; showT(); }
 function showT(){ const n=Math.abs(left), m=Math.floor(n/60), s=String(n%60).padStart(2,"0"); const el=A.querySelector(".atime"); el.textContent=(left<0?"+":"")+m+":"+s; el.classList.toggle("over",left<0); A.querySelector(".aplay").textContent=running?"Pause":"Démarrer"; }
@@ -1409,11 +1461,13 @@ document.addEventListener("keydown",e=>{ if(e.target.closest&&e.target.closest("
   if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();prev();}
   if(e.key==="n"||e.key==="N") notesEl.classList.toggle("show");
   if(e.key==="f"||e.key==="F") A.querySelector(".afull").click();
-  if(e.key==="t"||e.key==="T") toggleT(); });
+  if(e.key==="t"||e.key==="T") toggleT();
+  if(e.key==="r"||e.key==="R") toggleRes(); });
 new ResizeObserver(fitA).observe(frame);
 const m = location.hash.match(/^#(t\d)(?:-(\d+))?/); let t0=0,e0=0;
 if(m){ t0=Math.max(0,TEMPS.findIndex(t=>t.id===m[1])); e0=(+m[2]||1)-1; }
-ti=t0; ei=Math.min(e0,TEMPS[ti].ecrans.length-1); setTimer(); render();
+ti=t0; ei=Math.min(e0,TEMPS[ti].ecrans.length-1); setTimer();
+window.addEventListener("DOMContentLoaded", render);
 })();
 
 (function(){ const box=document.getElementById("pistesSite"); if(!box||typeof PISTES==="undefined") return;
@@ -1467,7 +1521,7 @@ const VOTE = [
   {id:"V2", type:"text", theme:"S'engager", titre:"Qu'est-ce que vous pourriez porter concrètement, dans votre discipline ou votre fonction ?", aide:"Une action réaliste d'ici la fin de l'année."},
   {id:"V3", type:"text", theme:"Anticiper", titre:"Qu'est-ce qui pourrait bloquer, et comment l'éviter ?", aide:"Un obstacle et, si possible, une parade."}
 ];
-const PARCOURS_LABEL = {tour:"Tour de table et quiz", atelier:"Atelier : vos pratiques, vos questions", vote:"Vote : construire le projet"};
+const PARCOURS_LABEL = {direct:"Questions en direct", tour:"Tour de table et quiz", atelier:"Atelier : vos pratiques, vos questions", vote:"Vote : construire le projet"};
 let OPTS = [];
 
 const QUIZ = [
@@ -1507,7 +1561,7 @@ const QUIZ = [
 const params = new URLSearchParams(location.search);
 const SESSION = (params.get("session") || DEFAULT_SESSION).slice(0,40);
 const MODE = params.get("mode") === "formateur" ? "formateur" : (params.has("participer") ? "participant" : null);
-const PARCOURS = ["atelier","vote"].includes(params.get("parcours")) ? params.get("parcours") : "tour";
+const PARCOURS = ["atelier","vote","direct"].includes(params.get("parcours")) ? params.get("parcours") : "tour";
 const app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pid = (() => { const k="snt_pid_"+SESSION; let v=localStorage.getItem(k); if(!v){v=Math.random().toString(36).slice(2,10); localStorage.setItem(k,v);} return v; })();
@@ -1537,8 +1591,9 @@ async function loadOpts(){
 const state = { profil:null, i:0, answers:{}, quizShown:{} };
 const QSET = () => PARCOURS==="atelier" ? ATELIER : PARCOURS==="vote" ? VOTE : TOUR;
 const ALLQ = [...TOUR, ...ATELIER, ...VOTE];
-const steps = () => PARCOURS==="tour" ? ["profil", ...TOUR.map(q=>q.id), "transition", ...QUIZ.map(q=>q.id), "fin"] : ["profil", ...QSET().map(q=>q.id), "fin"];
+const steps = () => PARCOURS==="direct" ? ["profil","direct"] : PARCOURS==="tour" ? ["profil", ...TOUR.map(q=>q.id), "transition", ...QUIZ.map(q=>q.id), "fin"] : ["profil", ...QSET().map(q=>q.id), "fin"];
 try{ state.profil = localStorage.getItem("snt_profil_"+SESSION) || null; }catch(e){}
+if(PARCOURS==="direct" && state.profil) state.i=1;
 
 function renderParticipant(){
   const list = steps(); const cur = list[state.i];
@@ -1558,6 +1613,7 @@ function renderParticipant(){
     return;
   }
 
+  if(cur==="direct"){ app.innerHTML = html + `<div id="direct"></div>`; startDirect(); return; }
   if(cur==="transition"){
     html += `<div class="card"><div class="step">Partie 2</div><h2>Quiz : le numérique et la société</h2>
       <p>10 questions sur les réseaux sociaux, les smartphones, l'environnement, les données et l'IA. La correction s'affiche après chaque réponse.</p>
@@ -1570,14 +1626,14 @@ function renderParticipant(){
     html += `<div class="card"><div class="step">Merci !</div><h2>Vos réponses sont enregistrées</h2>
       <p>${PARCOURS==="atelier"?"Elles s'affichent à l'écran : nous allons les regrouper ensemble pour dégager les priorités du projet.":"Nous allons regarder ensemble les priorités retenues et les engagements de chacun."}</p>
       <div class="actions"><button class="btn ghost" id="prev">Modifier mes réponses</button><span></span></div></div>`;
-    app.innerHTML = html; bindNav(); return;
+    app.innerHTML = html + `<div id="direct"></div>`; bindNav(); startDirect(); return;
   }
   if(cur==="fin"){
     const score = QUIZ.filter(q=>state.answers[q.id]===q.bonne).length;
     html += `<div class="card"><div class="step">Merci !</div><h2>Vos réponses sont enregistrées</h2>
       <p>Score au quiz : <b>${score} / ${QUIZ.length}</b></p>
       <p class="muted">Levez les yeux vers l'écran : nous allons regarder les résultats du groupe ensemble.</p></div>`;
-    app.innerHTML = html; return;
+    app.innerHTML = html + `<div id="direct"></div>`; startDirect(); return;
   }
 
   const tq = QSET().find(q=>q.id===cur);
@@ -1675,6 +1731,32 @@ function renderFormateurShell(){
   loadResults(); setInterval(loadResults, 6000);
 }
 
+/* ------------------ Questions en direct ------------------ */
+const DIRECT = {key:null, sent:{}, timer:null};
+async function getCurrent(){
+  if(DEMO){ const rows=JSON.parse(localStorage.getItem("snt_demo_"+SESSION)||"[]").filter(r=>r.question==="CURRENT"); return rows.length?rows[rows.length-1].reponse:null; }
+  try{ const r=await fetch(APPS_SCRIPT_URL+"?action=current&session="+encodeURIComponent(SESSION)+"&t="+Date.now()); const j=await r.json(); return j.current||null; }catch(e){ return DIRECT.key; }
+}
+function startDirect(){
+  drawDirect();
+  if(DIRECT.timer) return;
+  const tick=async()=>{ const k=await getCurrent(); if(k!==DIRECT.key){ DIRECT.key=k; drawDirect(); } };
+  tick(); DIRECT.timer=setInterval(tick, 4000);
+}
+function drawDirect(){
+  const el=document.getElementById("direct"); if(!el) return;
+  const spec = DIRECT.key && typeof LIVESPEC==="function" ? LIVESPEC(DIRECT.key) : null;
+  if(!spec){ el.innerHTML = PARCOURS==="direct" ? `<div class="card"><div class="step">Questions en direct</div><h2>En attente de la prochaine question…</h2><p class="muted">Gardez cette page ouverte : la question s'affichera ici dès qu'elle sera à l'écran.</p></div>` : `<p class="muted" style="text-align:center">Gardez cette page ouverte : les questions de discussion s'afficheront ici.</p>`; return; }
+  const a = state.answers;
+  if(DIRECT.sent[DIRECT.key]){ el.innerHTML=`<div class="card"><div class="step">${esc(spec.sur)}</div><h2>Merci, c'est envoyé !</h2><p class="muted">Regardez l'écran : les réponses du groupe vont s'afficher. La question suivante arrivera ici.</p><div class="actions"><button class="btn ghost" id="dedit">Modifier ma réponse</button><span></span></div></div>`; document.getElementById("dedit").onclick=()=>{DIRECT.sent[DIRECT.key]=false; drawDirect();}; return; }
+  el.innerHTML=`<div class="card"><div class="step">${esc(spec.sur)} · en direct</div><h2>${esc(spec.titre)}</h2>
+    ${spec.qs.map(q=>`<div class="dq"><p><b>${esc(q.label)}</b></p>${q.type==="choix"? q.options.map((o,k)=>`<label class="opt ${a[q.id]===String(k)?"sel":""}"><input type="radio" name="${q.id}" value="${k}" ${a[q.id]===String(k)?"checked":""}> ${esc(o)}</label>`).join("") : `<textarea data-q="${q.id}" placeholder="Votre réponse (facultatif)">${esc(a[q.id]||"")}</textarea>`}</div>`).join("")}
+    <div class="actions"><span class="muted">Répondez à ce que vous voulez.</span><button class="btn" id="dsend">Envoyer</button></div></div>`;
+  el.querySelectorAll("textarea").forEach(t=>t.oninput=()=>{a[t.dataset.q]=t.value;});
+  el.querySelectorAll("input[type=radio]").forEach(r=>r.onchange=()=>{a[r.name]=r.value; el.querySelectorAll(`input[name="${r.name}"]`).forEach(x=>x.parentElement.classList.toggle("sel",x.checked));});
+  document.getElementById("dsend").onclick=async()=>{ const rows=spec.qs.filter(q=>String(a[q.id]??"").trim()!=="").map(q=>row(q.id, String(a[q.id]).slice(0,400))); if(!rows.length) return; await send(rows); DIRECT.sent[DIRECT.key]=true; drawDirect(); };
+}
+
 let ROWS=[];
 async function loadResults(){
   try{ ROWS = await fetchAll(); document.getElementById("stamp").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-FR"); draw(); }
@@ -1735,7 +1817,7 @@ if(PARCOURS==="vote") loadOpts().then(()=>{ if(MODE==="participant") renderParti
 if(MODE){
   document.getElementById("site").style.display="none"; document.getElementById("viewer").remove(); document.getElementById("anim").remove();
   document.getElementById("sitecss").media="not all"; document.getElementById("deckcss").media="not all"; document.getElementById("quizcss").media="all";
-  const hd=document.createElement("header"); hd.innerHTML='<h1>Formation enseignante SNT · tour de table et quiz</h1><p id="subtitle">Bruxelles · 10-11 décembre 2026</p>';
+  const hd=document.createElement("header"); hd.innerHTML='<h1>Formation enseignante SNT</h1><p id="subtitle">Bruxelles · 10-11 décembre 2026</p>';
   app.before(hd); app.style.display="block"; document.title="SNT · tour de table et quiz";
   if(MODE==="formateur") renderFormateurShell(); else renderParticipant();
 }

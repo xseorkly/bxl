@@ -1,5 +1,5 @@
 /**
- * Collecte des réponses — Formation SNT (tour de table + quiz)
+ * Collecte des réponses — Formation SNT (tour de table, quiz, atelier, vote, questions en direct)
  *
  * Installation (5 minutes) :
  * 1. Créer une Google Sheet vide (ex. « Formation SNT – réponses »).
@@ -41,6 +41,9 @@ function doPost(e) {
       return [new Date(), session, clean_(r.participant, 20), clean_(r.profil, 60),
               clean_(r.question, 10), clean_(r.reponse, 400)];
     });
+    rows.forEach(function (r) {
+      if (r[4] === 'CURRENT') CacheService.getScriptCache().put('cur_' + session, r[5], 21600);
+    });
     if (rows.length) {
       const sh = getSheet_();
       sh.getRange(sh.getLastRow() + 1, 1, rows.length, HEADERS.length).setValues(rows);
@@ -56,7 +59,19 @@ function doPost(e) {
 }
 
 function doGet(e) {
-  const session = clean_((e.parameter || {}).session, 40);
+  const p = e.parameter || {};
+  const session = clean_(p.session, 40);
+  if (p.action === 'current') {
+    // Question de discussion affichée par le formateur (lecture rapide, sans parcourir la feuille)
+    let cur = CacheService.getScriptCache().get('cur_' + session);
+    if (cur === null) {
+      const all = getSheet_().getDataRange().getValues().slice(1)
+        .filter(function (v) { return String(v[1]) === session && String(v[4]) === 'CURRENT'; });
+      cur = all.length ? String(all[all.length - 1][5]) : '';
+    }
+    return ContentService.createTextOutput(JSON.stringify({ current: cur }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
   const values = getSheet_().getDataRange().getValues().slice(1);
   const rows = values
     .filter(function (v) { return String(v[1]) === session; })
