@@ -1,7 +1,7 @@
 const slides=[...document.querySelectorAll('.slide')];
 const stage=document.getElementById('stage');
 let cur=0;
-function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${s})`;}
+function fit(){const vp=document.getElementById('viewport');const s=Math.min((vp.clientWidth||innerWidth)/1280,(vp.clientHeight||innerHeight)/720);stage.style.transform=`scale(${s})`;}
 addEventListener('resize',fit);fit();
 slides.forEach((s,i)=>{const f=document.createElement('div');f.className='foot';f.innerHTML=`<span>${document.body.dataset.deck||'Sciences et technologie C2-C3'}</span><span>${i+1} / ${slides.length}</span>`;if(!s.classList.contains('title')&&!s.classList.contains('section'))s.appendChild(f);});
 function loadVideos(s,on){s.querySelectorAll('.video').forEach(v=>{
@@ -21,7 +21,7 @@ function full(){if(!document.fullscreenElement)document.documentElement.requestF
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('iframe'))return;
   const k=e.key;if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1);}else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1);}
   else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(k==='n'||k==='N')toggle('notes');else if(k==='o'||k==='O')toggle('overview');else if(k==='f'||k==='F')full();else if(k==='?')toggle('help');else if(k==='Escape'){document.getElementById('overview').classList.remove('on');document.getElementById('help').classList.remove('on');}});
-document.getElementById('viewport').addEventListener('click',e=>{if(e.target.closest('a,button,iframe,.video'))return;go(cur+(e.clientX<innerWidth*0.3?-1:1));});
+document.getElementById('viewport').addEventListener('click',e=>{if(e.target.closest('a,button,iframe,.video'))return;{const r=e.currentTarget.getBoundingClientRect();go(cur+(e.clientX-r.left<r.width*0.3?-1:1));}});
 let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null;});
 document.getElementById('b-prev').onclick=()=>go(cur-1);document.getElementById('b-next').onclick=()=>go(cur+1);
 document.getElementById('b-notes').onclick=()=>toggle('notes');document.getElementById('b-over').onclick=()=>toggle('overview');

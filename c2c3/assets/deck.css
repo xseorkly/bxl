@@ -1,7 +1,7 @@
 :root{--g:#1f6f5c;--g2:#e3f1ec;--ink:#1d2a2a;--mu:#5d6b6b;--line:#dfe4e0;--fr:#3a5fa8;--ma:#a8453a;--ar:#7a4fa3;--au:#5b6b2f;--warm:#d9662b;--bg:#f6f7f4}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
-#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 #stage{width:1280px;height:720px;position:relative;transform-origin:center center}
 .slide{position:absolute;inset:0;background:#fff;padding:56px 72px 64px;display:none;flex-direction:column;overflow:hidden}
 .slide.active{display:flex}

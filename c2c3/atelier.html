@@ -755,6 +755,11 @@ function init(){
   }
   const start = (location.hash || '#accueil').slice(1);
   showTab(ONGLETS.some(o => o[0] === start) ? start : 'accueil');
+  // L'onglet suit l'adresse (#accroche, #stations…) : utilisé par la vue stagiaire du diaporama formateur
+  addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if(ONGLETS.some(o => o[0] === id) && $('#' + id).hidden) showTab(id);
+  });
   setInterval(() => { if(['mur','representations','accroche','monstre','stations'].some(id => !$('#' + id).hidden)) refresh(); }, REFRESH_MS);
 }
 init();
