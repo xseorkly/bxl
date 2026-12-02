@@ -66,6 +66,7 @@ function doPost(e) {
   verrou.waitLock(10000);
   try {
     const corps = JSON.parse(e.postData.contents || '{}');
+    if (corps.action === 'nouvel_atelier') return nouvelAtelier_(String(corps.code || ''));
     const type = String(corps.type || '');
     if (TYPES_AUTORISES.indexOf(type) === -1) return json_({ ok: false, erreur: 'type inconnu' });
     const donnees = JSON.stringify(corps.donnees || {});
@@ -86,6 +87,24 @@ function doPost(e) {
   } finally {
     verrou.releaseLock();
   }
+}
+
+/**
+ * Nouvel atelier, déclenché depuis le diaporama du formateur.
+ * Rien n'est effacé : l'onglet actuel est renommé « archive … » et un onglet vide le remplace.
+ * Protégé par un code : Paramètres du projet (roue dentée) → Propriétés du script →
+ * ajouter la propriété CODE_FORMATEUR avec le code de ton choix.
+ */
+function nouvelAtelier_(code) {
+  const attendu = PropertiesService.getScriptProperties().getProperty('CODE_FORMATEUR');
+  if (!attendu) return json_({ ok: false, erreur: 'Code formateur non défini dans les propriétés du script (CODE_FORMATEUR).' });
+  if (code !== attendu) return json_({ ok: false, erreur: 'Code formateur incorrect.' });
+  const sh = feuille_();
+  if (sh.getLastRow() <= 1) return json_({ ok: true, archive: '' });
+  const nom = 'archive ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH-mm-ss');
+  sh.setName(nom);
+  feuille_();
+  return json_({ ok: true, archive: nom });
 }
 
 /** À lancer à la main après la séance pour repartir de zéro (garde l'en-tête). */

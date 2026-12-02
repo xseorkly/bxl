@@ -369,11 +369,12 @@
 
 <footer>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE · Ressources : programmes de sciences et technologie (BO n° 24 du 11 juin 2026), documents de référence fournis pour l'atelier. Aucune donnée personnelle n'est demandée.</footer>
 
+<script src="assets/config.js"></script>
 <script>
 /* ====== CONFIGURATION ======
    Collez ici l'URL de l'application Web Apps Script (voir README).
    Laissée vide, la page fonctionne en mode local (cet appareil seulement). */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwfdbrguJNXrhix86ecnWlSlfWWwqvgwskmaLFjl5AuQJIEd8PMXv3oGRykFtZZiFJgOw/exec';
+const SCRIPT_URL = window.ATELIER_SCRIPT_URL || '';  // réglée dans assets/config.js
 const REFRESH_MS = 20000;
 
 /* ====== DONNÉES DE RÉFÉRENCE ====== */
