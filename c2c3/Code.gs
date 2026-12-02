@@ -13,8 +13,23 @@ const SHEET_NAME = 'contributions';
 const TYPES_AUTORISES = ['pratique', 'representation', 'besoin', 'projet', 'equipe', 'note', 'retour', 'mot', 'competence', 'station', 'engagement'];
 const TAILLE_MAX = 20000; // caractères par contribution
 
+// Fonctionne dans les deux cas : script ouvert depuis la feuille (Extensions → Apps Script)
+// ou script autonome créé sur script.google.com (une feuille est alors créée dans le Drive).
+function classeur_() {
+  const actif = SpreadsheetApp.getActiveSpreadsheet();
+  if (actif) return actif;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SHEET_ID');
+  if (id) {
+    try { return SpreadsheetApp.openById(id); } catch (err) { /* feuille supprimée : on en recrée une */ }
+  }
+  const ss = SpreadsheetApp.create('Atelier sciences C2-C3 · contributions');
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
+}
+
 function feuille_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = classeur_();
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
