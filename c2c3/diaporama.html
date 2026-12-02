@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diaporama · Faire vivre les sciences et la technologie, du CP au CM2</title>
+<style>
+:root{--g:#1f6f5c;--g2:#e3f1ec;--ink:#1d2a2a;--mu:#5d6b6b;--line:#dfe4e0;--fr:#3a5fa8;--ma:#a8453a;--ar:#7a4fa3;--au:#5b6b2f;--warm:#d9662b;--bg:#f6f7f4}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center}
+.slide{position:absolute;inset:0;background:#fff;padding:56px 72px 64px;display:none;flex-direction:column;overflow:hidden}
+.slide.active{display:flex}
+.slide h1{font-size:54px;line-height:1.1;margin:0 0 18px;letter-spacing:-.5px}
+.slide h2{font-size:40px;line-height:1.15;margin:0 0 22px;color:var(--g)}
+.slide h3{font-size:26px;margin:0 0 10px}
+.slide p,.slide li{font-size:25px;line-height:1.42}
+.slide ul,.slide ol{margin:0;padding-left:30px}
+.slide li{margin:0 0 10px}
+.slide small,.src{font-size:16px;color:var(--mu)}
+.kicker{font-size:18px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--warm);margin-bottom:10px}
+.foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:14px;color:var(--mu)}
+/* types */
+.title{background:linear-gradient(135deg,#1f6f5c,#134a3d);color:#fff;justify-content:center}
+.title h1{font-size:64px;color:#fff}
+.title p{font-size:28px;opacity:.9}
+.title .kicker{color:#ffd3b8}
+.section{background:var(--g);color:#fff;justify-content:center}
+.section h2{color:#fff;font-size:60px}
+.section .num{font-size:120px;font-weight:800;opacity:.25;line-height:1}
+.section p{font-size:28px;opacity:.92;max-width:900px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.box{background:var(--bg);border-radius:16px;padding:20px 24px;border:1px solid var(--line)}
+.box h3{margin-top:0}
+.box p,.box li{font-size:21px}
+.box.fr{border-top:6px solid var(--fr)}.box.ma{border-top:6px solid var(--ma)}.box.ar{border-top:6px solid var(--ar)}.box.au{border-top:6px solid var(--au)}.box.g{border-top:6px solid var(--g)}
+.box.no{background:#fbeee3;border-color:#f1d2bb}.box.yes{background:var(--g2);border-color:#bfe0d4}
+.big{font-size:84px;font-weight:800;color:var(--g);line-height:1}
+.big.w{color:var(--warm)}
+.quote{font-size:32px;line-height:1.35;border-left:8px solid var(--warm);padding:8px 0 8px 28px;margin:12px 0 18px;font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:19px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--g2)}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.timeline .t{border-radius:14px;padding:18px;background:var(--bg);border-top:8px solid var(--g)}
+.timeline .t b{display:block;font-size:22px;margin:6px 0}
+.timeline .t span{font-size:17px;color:var(--mu)}
+.timeline .t .min{font-size:30px;font-weight:800;color:var(--g)}
+.chain{display:flex;gap:10px;align-items:stretch;margin:14px 0}
+.chain div{flex:1;background:var(--bg);border-radius:12px;padding:14px;text-align:center;font-size:19px;border:1px solid var(--line)}
+.chain div b{display:block;font-size:22px;color:var(--g)}
+.chain .ar{align-self:center;flex:0;border:0;background:none;font-size:28px;color:var(--mu);padding:0}
+.video{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cols .video{flex:none;aspect-ratio:16/9;align-self:center;width:100%}
+.video .ph{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;text-align:center;padding:20px}
+.btnlink{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 20px;font-size:21px;margin:6px 10px 0 0}
+.btnlink.sec{background:var(--g2);color:var(--g)}
+.tag{display:inline-block;font-size:16px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--g2);color:var(--g);margin-right:6px}
+.menu{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.menu .box{text-align:left}
+.menu .box .L{font-size:48px;font-weight:800;color:var(--g);line-height:1}
+.center{text-align:center}
+.mt{margin-top:18px}
+/* UI */
+#bar{position:fixed;left:0;right:0;bottom:0;height:4px;background:#333;z-index:20}
+#bar i{display:block;height:100%;background:var(--warm);width:0;transition:width .2s}
+#ctrl{position:fixed;right:14px;top:14px;z-index:21;display:flex;gap:6px;opacity:.15;transition:opacity .2s}
+#ctrl:hover,#ctrl:focus-within{opacity:1}
+#ctrl button,#ctrl a{background:#222;color:#fff;border:1px solid #444;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+#notes{position:fixed;left:0;right:0;bottom:4px;max-height:34vh;overflow:auto;background:#fffbe9;color:#222;padding:14px 20px;font-size:17px;line-height:1.5;z-index:19;border-top:3px solid var(--warm);display:none}
+#notes.on{display:block}
+#notes b{color:var(--warm)}
+#overview{position:fixed;inset:0;background:#111;z-index:30;overflow:auto;padding:24px;display:none}
+#overview.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;align-content:start}
+#overview button{background:#fff;border:3px solid transparent;border-radius:10px;padding:12px;text-align:left;font:inherit;cursor:pointer;min-height:90px}
+#overview button.cur{border-color:var(--warm)}
+#overview button small{display:block;color:var(--mu);font-size:12px}
+#help{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:40;display:none;place-items:center}
+#help.on{display:grid}
+#help div{background:#fff;border-radius:14px;padding:24px 30px;font-size:17px;max-width:520px}
+@media print{
+  html,body{background:#fff}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;width:auto;height:auto}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;border:1px solid #ccc;margin:0 auto 10px}
+  #ctrl,#bar,#notes,#overview,#help{display:none!important}
+  .video iframe{display:none}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 -->
+<section class="slide title" data-notes="Accueil (2 min). Se présenter. Annoncer l'intention : un atelier, pas un exposé. Chacun repart avec quelque chose pour sa classe. Donner l'adresse du site et le QR code : tout est en ligne, diaporama compris.">
+  <div class="kicker">Atelier de formation · 2 heures</div>
+  <h1>Faire vivre les sciences et la technologie,<br>du CP au CM2</h1>
+  <p>Construire des projets qui relient sciences, français, mathématiques et arts</p>
+  <p class="mt" style="font-size:20px">EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE · d'après les ressources de François Monnier (EMFE)</p>
+  <p style="font-size:20px">Site de l'atelier : <b>xseorkly.github.io/bxl/c2c3</b></p>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-notes="Présenter les 5 temps. Insister : le formateur parle peu. Les temps 1 à 3 partent de leurs pratiques ; le temps 4 est un menu au choix ; le temps 5 fait circuler les productions.">
+  <div class="kicker">Notre séance</div>
+  <h2>Deux heures en cinq temps</h2>
+  <div class="timeline">
+    <div class="t"><div class="min">15'</div><b>1 · État des lieux</b><span>Ce que vous faites aujourd'hui</span></div>
+    <div class="t"><div class="min">20'</div><b>2 · Représentations</b><span>C'est quoi, faire des sciences ?</span></div>
+    <div class="t"><div class="min">15'</div><b>3 · Besoins et envies</b><span>Lieux, matériel, idées</span></div>
+    <div class="t" style="border-color:var(--warm)"><div class="min" style="color:var(--warm)">45'</div><b>4 · Ateliers au choix</b><span>Concevoir, réfléchir, découvrir</span></div>
+    <div class="t"><div class="min">25'</div><b>5 · Mise en commun</b><span>Partager, réagir, s'engager</span></div>
+  </div>
+  <p class="mt">Tout se fait sur le site : <b>Atelier collaboratif</b> → onglets 1 à 5, et un mur commun projeté.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide section" data-notes="Temps 1 (15 min). 3 minutes en silence sur le site (onglet 1 · Pratiques) ou post-it. Puis tour de table de 30 secondes par personne, sans commentaire. Regrouper à voix haute : manipulation, documentaire, sortie, élevage, fabrication, programmation.">
+  <div class="num">1</div>
+  <h2>État des lieux</h2>
+  <p>« Notez une activité de sciences ou de technologie menée ce trimestre, et ce qui vous a freiné. »</p>
+  <p style="font-size:22px">3 minutes · site, onglet <b>1 · Pratiques</b> · puis tour de table de 30 secondes chacun</p>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-notes="Accroche chiffrée (1 min), pour dédramatiser : vous n'êtes pas seuls. Source : DEPP, note d'information 24.47, TIMSS 2023, reprise dans la présentation des nouveaux programmes. Score stable depuis 2019 : aucune progression.">
+  <div class="kicker">Le constat · TIMSS 2023, élèves de CM1</div>
+  <h2>Vous n'êtes pas seuls</h2>
+  <div class="cols3" style="margin-top:10px">
+    <div class="box g center"><div class="big">488</div><p>score moyen de la France en sciences<br><b>30 points sous la moyenne de l'UE</b></p></div>
+    <div class="box g center"><div class="big w">47 h</div><p>de sciences par an déclarées en CM1<br><b>pour 72 h recommandées</b></p></div>
+    <div class="box g center"><div class="big">80 %</div><p>des enseignants de CM1<br><b>sans formation continue en sciences</b></p></div>
+  </div>
+  <p class="src mt">Source : DEPP, NI n° 24.47 et document de travail n° 2024-E21 ; IEA-TIMSS 2023 (repris dans les ressources de François Monnier).</p>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-notes="Deux faiblesses nettes. Chacune appelle un pont : la manipulation (la technologie, la fabrication) et l'écrit qui explique (le français). C'est le fil de la séance. Les erreurs révèlent des conceptions : 15 % choisissent la cuillère en bois comme conducteur de chaleur.">
+  <div class="kicker">Le constat</div>
+  <h2>Deux faiblesses… et deux ponts</h2>
+  <div class="cols">
+    <div class="box no"><h3>La physique qui s'apprend en manipulant</h3>
+      <p>« Quel circuit allume l'ampoule ? » : <b>37 %</b> de réussite en France, <b>61 %</b> dans l'UE (54 % en 2019).</p>
+      <p>Aimants qui se repoussent : <b>6 %</b> de réussite.</p>
+      <p><b>→ Pont : fabriquer, tester, programmer</b></p></div>
+    <div class="box no"><h3>Expliquer son raisonnement par écrit</h3>
+      <p>« Comment les graines de pissenlit sont-elles dispersées ? » : <b>33 %</b> sans réponse en France, 21 % dans l'UE.</p>
+      <p><b>→ Pont : la langue au service du savoir scientifique</b></p></div>
+  </div>
+  <p class="src mt">Source : DEPP, document de travail n° 2024-E21.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide section" data-notes="Temps 2 (20 min). 3 minutes d'écriture individuelle sur le site (onglet 2), puis débat mouvant.">
+  <div class="num">2</div>
+  <h2>Représentations</h2>
+  <p>« Pour moi, faire des sciences à l'école, c'est… »</p>
+  <p style="font-size:22px">Une phrase · site, onglet <b>2 · Représentations</b></p>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-notes="Débat mouvant (12 min). Un côté de la salle = d'accord, l'autre = pas d'accord, le milieu = ça dépend. Après chaque affirmation, 2 ou 3 personnes argumentent. On peut changer de place. Les votes s'affichent en direct dans l'onglet 2 du site.">
+  <div class="kicker">Débat mouvant</div>
+  <h2>D'accord, pas d'accord, ça dépend ?</h2>
+  <ol style="font-size:32px">
+    <li style="font-size:32px;margin-bottom:26px">« Si les élèves manipulent, ils apprennent. »</li>
+    <li style="font-size:32px;margin-bottom:26px">« La technologie, c'est fabriquer des objets. »</li>
+    <li style="font-size:32px">« Les sciences prennent du temps au français et aux maths. »</li>
+  </ol>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-notes="Le miroir : le message central des webinaires de François. Proposer à chacun de passer une activité récente au crible des 4 questions (diapositive suivante).">
+  <div class="kicker">Le miroir</div>
+  <h2>Activité scientifique ou situation d'apprentissage ?</h2>
+  <div class="cols">
+    <div class="box no"><h3>Une activité scientifique</h3><ul><li>Les élèves manipulent et sont engagés.</li><li>L'expérience « marche ».</li><li>On a fait quelque chose.</li><li>Ce qu'on a appris reste implicite.</li></ul></div>
+    <div class="box yes"><h3>Une situation d'apprentissage</h3><ul><li>Un problème que les élèves s'approprient.</li><li>Un savoir précis, identifié à l'avance.</li><li>Une confrontation des idées et des résultats.</li><li>Une trace qui dit ce qu'on a appris.</li></ul></div>
+  </div>
+  <p class="mt"><b>Réussir la manipulation ≠ acquérir la connaissance.</b></p>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-notes="Ces 4 questions serviront de crible à tous les projets de l'atelier (dernière étape de la grille).">
+  <div class="kicker">Le crible</div>
+  <h2>Quatre questions pour vérifier qu'une activité fait apprendre</h2>
+  <div class="cols4 mt">
+    <div class="box g"><div class="big" style="font-size:56px">1</div><p>Quel <b>problème</b> les élèves cherchent-ils à résoudre ?</p></div>
+    <div class="box g"><div class="big" style="font-size:56px">2</div><p>Quel <b>savoir précis</b> vise-t-on ?</p></div>
+    <div class="box g"><div class="big" style="font-size:56px">3</div><p>À quel moment les élèves <b>pensent</b>-ils, et pas seulement font ?</p></div>
+    <div class="box g"><div class="big" style="font-size:56px">4</div><p>Que <b>retiendront</b>-ils, et sous quelle forme ?</p></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-notes="Vidéo facultative (à lancer si le temps le permet). Rappel : la démarche d'investigation est un ensemble de repères, pas un rituel. Une sortie, un élevage, une séance documentaire bien menée sont aussi des démarches scientifiques.">
+  <div class="kicker">En vidéo</div>
+  <h2>La démarche d'investigation : des repères, pas un rituel</h2>
+  <div class="cols" style="grid-template-columns:1.4fr 1fr">
+    <div class="video" data-yt="ES0vj4v6VZI"></div>
+    <div><p><b>Situation → problème → hypothèses → investigation → confrontation → structuration</b></p>
+      <p style="font-size:21px">Selon l'objectif, on passe plus de temps sur l'observation, la mesure, la fabrication ou la documentation.</p>
+      <p style="font-size:21px">Trois critères : <b>priorité au réel</b>, <b>reproductibilité et robustesse</b>, <b>du réel au modèle</b>.</p></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-notes="Faire réagir sur la colonne de droite : ces gestes sont bien intentionnés (aider, gagner du temps) mais privent les élèves du problème. L'enjeu n'est pas de ne rien dire, mais de dire au bon moment.">
+  <div class="kicker">La posture de l'enseignant</div>
+  <h2>Dire au bon moment</h2>
+  <div class="cols">
+    <div class="box yes"><h3>Faire</h3><ul><li>Recueillir les idées sans les juger.</li><li>Relancer : « Comment en être sûrs ? Et si on change… ? »</li><li>Comparer les résultats des groupes.</li><li>Institutionnaliser le savoir visé.</li><li>Faire tourner les rôles.</li></ul></div>
+    <div class="box no"><h3>Éviter</h3><ul><li>Valider ou corriger tout de suite.</li><li>Donner d'emblée le montage « qui marche ».</li><li>Conclure sur un seul essai.</li><li>Finir sur la manipulation, sans trace.</li><li>Des rôles fixes (souvent genrés).</li></ul></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide section" data-notes="Bref rappel du cadre (5 min maximum) : il donne la légitimité aux projets que les collègues vont inventer. Le détail est dans l'atelier C et dans le dossier du site.">
+  <div class="num">★</div>
+  <h2>Le cadre : le programme 2026</h2>
+  <p>BO n° 24 du 11 juin 2026 · sciences et technologie, cycles 2 et 3</p>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-notes="Année de transition : deux programmes coexistent dans l'école. Point important pour l'interdisciplinarité : en CP et en CM1, sciences, histoire-géographie et EPS changent en même temps (BO n° 22 du 28 mai 2026). Français et maths : BO de 2024 (C2) et n° 16 du 17 avril 2025 (C3).">
+  <div class="kicker">Calendrier</div>
+  <h2>Qui suit quel programme cette année ?</h2>
+  <table>
+    <tr><th></th><th>2026-2027</th><th>2027-2028</th></tr>
+    <tr><td><b>CP et CM1</b></td><td>Nouveau programme de sciences et technologie<br><small>et nouveaux programmes d'histoire-géographie et d'EPS</small></td><td>Nouveau</td></tr>
+    <tr><td><b>CE1, CE2, CM2</b></td><td>Ancien programme (2020 / 2023)</td><td>Nouveau</td></tr>
+    <tr><td><b>Français, maths</b></td><td colspan="2">Nouveaux programmes (2024 au cycle 2, 2025 au cycle 3), en vigueur</td></tr>
+    <tr><td><b>Arts plastiques, musique</b></td><td colspan="2">Programme de 2020 (nouveaux textes en projet)</td></tr>
+  </table>
+  <p class="mt"><b>CP et CM1 : le bon moment pour bâtir des projets communs.</b></p>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-notes="Les 4 domaines sont les mêmes du CP à la 6e. Nouveautés : corps humain et santé devient un domaine à part entière ; attention et cerveau ; au cycle 3, l'énergie laisse la place aux signaux ; la Terre rejoint le vivant.">
+  <div class="kicker">Architecture</div>
+  <h2>Quatre domaines, du CP à la 6e</h2>
+  <div class="cols4">
+    <div class="box g"><h3>La matière</h3><p>C2 : mesures, électricité<br>C3 : mouvements, signaux</p></div>
+    <div class="box g"><h3>Les êtres vivants dans leur environnement</h3><p>La Terre y est intégrée au cycle 3</p></div>
+    <div class="box g"><h3>Le corps humain et la santé</h3><p>Nouveau domaine · attention, cerveau</p></div>
+    <div class="box g"><h3>Les objets techniques au cœur de la société</h3><p>Besoin, fonctionnement, conception, programmation</p></div>
+  </div>
+  <p class="mt">Déclinés <b>année par année</b>, en <b>spirale</b> : chaque année, on revisite et on approfondit.</p>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-notes="Phrase à faire lire à voix haute : c'est elle qui autorise les projets de l'atelier. Ce qui est prescrit : les objectifs annuels. Ce qui est libre : le chemin.">
+  <div class="kicker">Liberté pédagogique</div>
+  <h2>Le programme fixe le cap, pas le chemin</h2>
+  <div class="quote">« Les propositions de démarches et d'activités sont ouvertes et non prescriptives. »</div>
+  <div class="cols">
+    <div class="box"><h3>Prescrit</h3><p>Les objectifs d'apprentissage, année par année.</p></div>
+    <div class="box yes"><h3>Libre</h3><p>Le chemin : supports, sorties, projets, outils choisis par l'équipe.</p></div>
+  </div>
+  <p class="src mt">Programme de sciences et technologie, BO n° 24 du 11 juin 2026.</p>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-notes="La robustesse est nommée dès le CP : changer volontairement un détail jugé sans effet (couleur du fil, forme du récipient) pour vérifier qu'il ne change rien. C'est ce qui permet de passer du résultat d'un groupe à une conclusion générale.">
+  <div class="kicker">Les principes</div>
+  <h2>Ce qui fonde la démarche scientifique</h2>
+  <div class="cols3">
+    <div class="box g"><h3>La primauté des faits</h3><p>Quand un discours contredit l'observation ou l'expérience, ce sont les faits qui l'emportent.</p></div>
+    <div class="box g"><h3>La reproductibilité</h3><p>On refait, on compare les résultats des groupes avant de conclure.</p></div>
+    <div class="box g"><h3>La robustesse</h3><p>On change un détail « qui ne compte pas » (la couleur du fil) pour vérifier qu'il ne change rien.</p></div>
+  </div>
+  <p class="mt">Et toujours : partir des <b>conceptions des élèves</b> pour les confronter aux faits.</p>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-notes="Pour aller plus loin : la vidéo Regards sur les programmes (Éduscol) et les diaporamas complets de François (cycle 2 : 104 diapositives ; cycle 3 : 118), avec des séquences de classe détaillées. Liens dans la médiathèque du site.">
+  <div class="kicker">Pour aller plus loin</div>
+  <h2>Les ressources officielles et celles de François</h2>
+  <div class="cols">
+    <div class="box"><h3>Éduscol</h3><p>« Regards sur les programmes » : émission vidéo sur les programmes de sciences et technologie des cycles 2 et 3.</p>
+      <a class="btnlink" href="https://eduscol.education.gouv.fr/6878/enseigner-les-sciences-et-la-technologie-du-cycle-1-au-cycle-3" target="_blank" rel="noopener">Ouvrir Éduscol</a></div>
+    <div class="box"><h3>Diaporamas de François Monnier</h3><p>Programme cycle 2 et cycle 3 : principes, domaines, exemples de séquences du CP au CM2.</p>
+      <a class="btnlink sec" href="mediatheque.html#diaporamas" target="_blank">Voir la médiathèque</a></div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide section" data-notes="Les ponts : présenter rapidement (5 min), ils serviront de suggestions dans la grille de conception.">
+  <div class="num">⇄</div>
+  <h2>Les ponts avec les autres enseignements</h2>
+  <p>Ce que le programme dit vraiment, et ce qu'il reste à construire</p>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-notes="Citation du programme 2026. Les connecteurs se travaillent naturellement quand on explique un résultat d'expérience. Au CP, les traces se font à l'oral et en dictée à l'adulte.">
+  <div class="kicker" style="color:var(--fr)">Français</div>
+  <h2 style="color:var(--fr)">Un « levier pour développer les compétences lexicales et syntaxiques »</h2>
+  <div class="cols4">
+    <div class="box fr"><h3>Oral</h3><p>Prévoir avant d'essayer, expliquer, justifier, débattre, présenter ses travaux.</p></div>
+    <div class="box fr"><h3>Écrit</h3><p>Carnet d'expériences, protocole, notice, écrit de synthèse, lettre argumentée.</p></div>
+    <div class="box fr"><h3>Lexique</h3><p>Langue courante / langue scientifique : fondre ≠ dissoudre, poids ≠ masse.</p></div>
+    <div class="box fr"><h3>Syntaxe</h3><p>Connecteurs : parce que, donc, si… alors, plus… plus…</p></div>
+  </div>
+  <p class="src mt">Programmes de sciences et technologie 2026, partie « Contribution à la maîtrise de la langue ».</p>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-notes="Le programme demande une coordination explicite avec « grandeurs et mesures ». Vigilance : pas de vitesse ni de v = d/t au CM.">
+  <div class="kicker" style="color:var(--ma)">Mathématiques</div>
+  <h2 style="color:var(--ma)">Des grandeurs « coordonnées avec la progression » de maths</h2>
+  <table>
+    <tr><th>Notion</th><th>Cycle 2</th><th>Cycle 3</th></tr>
+    <tr><td>Masses</td><td>Soupeser, balance (CP), masses marquées (CE1), g/kg (CE2)</td><td>Peser avant/après dissolution (CM2)</td></tr>
+    <tr><td>Durées</td><td>Construire un sablier, formuler une loi (CE2)</td><td>Instant et durée, chronométrer (CM1)</td></tr>
+    <tr><td>Données</td><td>Graphique en bâtons de la croissance d'une chenille (CE2)</td><td>Relevés météo, courbes de croissance (CM1)</td></tr>
+    <tr><td>Grands nombres</td><td>—</td><td>Frise des temps géologiques : 1 m pour 100 millions d'années (CM2)</td></tr>
+    <tr><td>Espace</td><td>Plan de l'école, quadrillage du robot</td><td>Trajectoire « par rapport à » (CM2)</td></tr>
+  </table>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-notes="Les arts plastiques et l'éducation musicale ne sont pas cités dans les programmes de sciences. C'est donc le pont à construire par l'équipe. Le théâtre d'ombres (CM1) est l'exemple choisi par François pour son lien naturel aux arts.">
+  <div class="kicker" style="color:var(--ar)">Arts et autres enseignements</div>
+  <h2 style="color:var(--ar)">Les arts : le pont à construire ensemble</h2>
+  <div class="cols">
+    <div class="box ar"><h3>Arts plastiques, musique</h3><ul><li>Non cités dans le programme de sciences.</li><li>Théâtre d'ombres (CM1), maquettes, design d'objet.</li><li>Instruments fabriqués : le son est un signal.</li><li>Sculptures animées, exposition.</li></ul></div>
+    <div class="box au"><h3>Autres</h3><ul><li><b>EPS</b> : course, saut, pouls et effort.</li><li><b>Histoire-géographie</b> : frises, plan, risque du pays d'accueil.</li><li><b>EMC</b> : sécurité, agir pour l'environnement.</li><li><b>Numérique</b> : robot (CE1), blocs (CE2), boucles et conditions (CM2).</li></ul></div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide section" data-notes="Temps 3 (15 min). Chacun complète les 5 rubriques sur le site (onglet 3). Ensuite, former des groupes de 3 ou 4 : par envie commune, par cycle ou par école.">
+  <div class="num">3</div>
+  <h2>Besoins et envies</h2>
+  <p>Lieux · matériel · niveaux · envies · contraintes</p>
+  <p style="font-size:22px">Site, onglet <b>3 · Besoins</b> · puis formation des groupes de 3 ou 4</p>
+</section>
+
+<!-- 23 -->
+<section class="slide section" data-notes="Temps 4 (45 min). D'abord 5 minutes de présentation du projet Le Monstre, qui montre tout en un seul projet. Puis menu au choix.">
+  <div class="num">4</div>
+  <h2>Ateliers au choix</h2>
+  <p>D'abord un exemple qui montre tout : le projet « Le Monstre »</p>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-notes="Lire le texte à voix haute. Demander : pourriez-vous dessiner ce monstre ? Qu'est-ce qui manque ? Le texte devient un cahier des charges : c'est la figurine qui dit si le texte était précis.">
+  <div class="kicker">Le projet « Le Monstre » · cycle 3</div>
+  <h2>Un texte d'élève devient un objet</h2>
+  <div class="quote" style="font-size:26px">« Je suis très grand, mais pas trop. Mes pieds sont de couleur jaune. Mon pied gauche a une forme rectangulaire tandis que le droit a une forme triangulaire. Mon ventre est bien rond et bien gros comme les ogres ! […] Ma tête est de forme ovale et je porte toujours un chapeau. »</div>
+  <div class="chain">
+    <div><b>Écrire</b>le portrait</div><div class="ar">→</div>
+    <div><b>Dessiner</b>à partir du texte</div><div class="ar">→</div>
+    <div><b>Géométriser</b>figures → solides</div><div class="ar">→</div>
+    <div><b>Concevoir</b>sur Tinkercad</div><div class="ar">→</div>
+    <div><b>Fabriquer</b>imprimer, peindre</div><div class="ar">→</div>
+    <div><b>Présenter</b>l'œuvre</div>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-notes="Le projet traverse les trois questions du programme d'arts plastiques du cycle 3. Le texte d'origine contient une erreur de reprise (« mes bras… elles ») : un support de révision idéal pour les accords.">
+  <div class="kicker">Le Monstre · ce que les élèves apprennent</div>
+  <h2>Un projet, quatre enseignements</h2>
+  <div class="cols4">
+    <div class="box fr"><h3>Français</h3><p>Décrire (CM2) · expansions du nom · épithète / attribut · accords · adjectifs de forme : rectangulaire, cubique, cylindrique</p></div>
+    <div class="box ma"><h3>Maths</h3><p>Figures planes → solides · patrons · mm et cm · masse en g · coût : proportionnalité · tableau de données</p></div>
+    <div class="box ar"><h3>Arts plastiques</h3><p>Ressemblance et écart · le volume · matériaux, geste, couleur · exposer son œuvre</p></div>
+    <div class="box g"><h3>Technologie</h3><p>Cahier des charges · CAO · fabrication additive · carnet de conception (CM2)</p></div>
+  </div>
+  <p class="mt" style="font-size:21px">Cahier des charges : <b>moins de 4 × 4 × 6 cm, moins de 5 g de PLA, moins de 50 centimes.</b></p>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-notes="Vidéo du projet : qu'est-ce que l'impression 3D ? (environ 2 min). Elle sert d'entrée aux élèves.">
+  <div class="kicker">Le Monstre · fabriquer</div>
+  <h2>Qu'est-ce que l'impression 3D ?</h2>
+  <div class="video" data-yt="IwZ7dThFxkI"></div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-notes="Tinkercad : gratuit, en ligne. Créer une classe avec des codes élèves, sans adresse personnelle ; faire valider par le référent RGPD. Sans imprimante, version carton ou pâte à modeler.">
+  <div class="kicker">Le Monstre · concevoir</div>
+  <h2>Tinkercad, et la version sans imprimante</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div class="video" data-yt="pIuhWQp3M28"></div>
+    <div>
+      <div class="box ar"><h3>Au cycle 2</h3><p>Portrait dicté (CP) · monstre en pâte à modeler ou en solides de carton · dessiner le monstre décrit par un camarade.</p></div>
+      <p class="mt" style="font-size:20px">Question aux collègues : <b>« Quel autre texte de votre classe pourrait devenir un objet ? »</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-notes="Le menu : chacun choisit selon ce qui est ressorti des temps 1 à 3. A et B en autonomie sur le site ; le formateur anime C puis D (20 min chacun) et lance E par une démo de 5 min. Si le groupe est petit, n'ouvrir qu'un ou deux ateliers.">
+  <div class="kicker">Temps 4 · le menu</div>
+  <h2>Choisissez votre atelier (45 min)</h2>
+  <div class="menu">
+    <div class="box g"><div class="L">A</div><h3>Concevoir un projet</h3><p>Grille en 5 étapes sur le site · autonomie</p></div>
+    <div class="box g"><div class="L">B</div><h3>Réfléchir en équipe</h3><p>Cartographier l'année · autonomie</p></div>
+    <div class="box"><div class="L">C</div><h3>Les programmes 2026</h3><p>Présentation 20 min</p></div>
+    <div class="box"><div class="L">D</div><h3>NIRD et Nuit du Code</h3><p>Présentation 20 min</p></div>
+    <div class="box"><div class="L">E</div><h3>micro:bit, EDU:BIT, REKA:BIT</h3><p>Démo puis défis</p></div>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-notes="Atelier A : la grille est sur le site, onglet 4. La banque propose 30 situations déclenchantes (bouton « Utiliser »). Relances : où est le problème pour les élèves ? Les maths sont-elles au service du savoir, ou plaquées ? L'art est-il une vraie production ?">
+  <div class="kicker">Atelier A</div>
+  <h2>Concevoir un projet en 5 étapes</h2>
+  <div class="chain">
+    <div><b>1</b>Situation déclenchante</div><div class="ar">→</div>
+    <div><b>2</b>Problème et savoir visé</div><div class="ar">→</div>
+    <div><b>3</b>Les ponts : français, maths, arts</div><div class="ar">→</div>
+    <div><b>4</b>Déroulé et trace</div><div class="ar">→</div>
+    <div><b>5</b>Crible des 4 questions</div>
+  </div>
+  <p class="mt">Besoin d'une idée ? Onglet <b>Banque</b> : 30 situations du CP au CM2, à reprendre en un clic.</p>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-notes="Atelier B : la méthode d'équipe proposée par François. Production : une carte de l'année sur le site.">
+  <div class="kicker">Atelier B</div>
+  <h2>Réfléchir en équipe : la méthode en 4 étapes</h2>
+  <div class="cols4">
+    <div class="box g"><h3>1 · Cartographier</h3><p>Croiser les 4 domaines et les années du cycle.</p></div>
+    <div class="box g"><h3>2 · Répartir</h3><p>Placer les objectifs sur les 5 périodes (saisons, élevages, sorties).</p></div>
+    <div class="box g"><h3>3 · Articuler</h3><p>Repérer les rencontres avec le français et les maths.</p></div>
+    <div class="box g"><h3>4 · Programmer</h3><p>Un ou deux temps forts communs, le matériel à mutualiser.</p></div>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-notes="Atelier C (20 min). Deux exemples vivants issus des diaporamas de François. Sablier : la couleur du sable est un test de robustesse. Sel : les écarts entre groupes ne sont pas un échec, ils deviennent l'objet d'apprentissage.">
+  <div class="kicker">Atelier C · le programme en classe</div>
+  <h2>Deux exemples vivants</h2>
+  <div class="cols">
+    <div class="box g"><span class="tag">CE2</span><h3>Notre sablier mesure-t-il toujours la même durée ?</h3><p>Fabriquer, faire varier un paramètre à la fois, formuler une loi. Changer la couleur du sable : un test de <b>robustesse</b>.</p><p><b>Ponts</b> : durées, tableau des effets, minuteurs pour l'EPS, clepsydre.</p></div>
+    <div class="box g"><span class="tag">CM1 · CM2</span><h3>Peut-on dissoudre autant de sel qu'on veut ?</h3><p>Les résultats des groupes diffèrent : on construit un protocole commun. Au CM2, on prouve par la pesée que le sel est toujours là.</p><p><b>Ponts</b> : fondre ≠ dissoudre, mesures, écarts.</p></div>
+  </div>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-notes="Atelier D, NIRD (10 min). Vidéo France Info (3 min) sur l'obsolescence logicielle. La démarche est née au lycée Carnot de Bruay-la-Buissière. Exemple primaire : les CM2 de l'école Louis Barrié à Figeac reconditionnent des ordinateurs pour une école voisine.">
+  <div class="kicker">Atelier D · NIRD</div>
+  <h2>Numérique inclusif, responsable et durable</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div class="video" data-yt="76T8oubek-c"></div>
+    <div>
+      <p style="font-size:21px">Une démarche pour aller vers un numérique plus autonome dans les écoles, notamment sous Linux.</p>
+      <p style="font-size:21px"><b>À l'école</b> : des CM2 de Figeac reconditionnent des ordinateurs pour l'école voisine.</p>
+      <p style="font-size:21px"><b>Ponts</b> : objets techniques (démonter, cycle de vie), développement durable, égalité filles-garçons, écrits documentaires.</p>
+      <a class="btnlink" href="https://nird.forge.apps.education.fr/" target="_blank" rel="noopener">Site NIRD</a>
+    </div>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-notes="Atelier D, Nuit du Code (10 min). Marathon de programmation : équipes de 2 ou 3, 6 h au plus, moins au cycle 3. Catégorie Scratch CM1-6e. Inscription gratuite ; fiches, tutoriels et sujets d'entraînement fournis. Montrer le diaporama officiel et le site de l'animateur.">
+  <div class="kicker">Atelier D · Nuit du Code</div>
+  <h2>Programmer un jeu vidéo, dès le CM1</h2>
+  <div class="cols">
+    <div class="box g"><ul><li>Équipes de <b>2 ou 3 élèves</b>, <b>6 h au plus</b> (moins au cycle 3).</li><li>Catégorie <b>Scratch CM1-6e</b>, à partir d'un univers de jeu fourni.</li><li>Inscription gratuite, ressources d'entraînement fournies.</li></ul></div>
+    <div class="box ar"><h3>Les ponts</h3><p>Programmation : boucles, conditions (CM2) · Français : scénario, récit du jeu · Arts : décors, personnages, sons · Maths : repérage, coordonnées</p></div>
+  </div>
+  <p class="mt"><a class="btnlink" href="https://nuitducode.github.io/ndc-diaporama-presentation/" target="_blank" rel="noopener">Diaporama officiel</a><a class="btnlink sec" href="https://xseorkly.github.io/nuitducode/" target="_blank" rel="noopener">Site Nuit du Code (formateur)</a></p>
+</section>
+
+<!-- 34 -->
+<section class="slide" data-notes="Atelier E (démo 5 min). La micro:bit seule suffit pour beaucoup de projets. Vidéo : comment connecter la carte et y charger un programme. Programmation par blocs dans MakeCode, en français.">
+  <div class="kicker">Atelier E · la carte micro:bit</div>
+  <h2>Un objet qui mesure, réagit et communique</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.2fr">
+    <div class="box g"><ul style="font-size:21px"><li>25 LED, 2 boutons, logo tactile</li><li>Accéléromètre, boussole</li><li>Lumière, température</li><li>Micro et haut-parleur (V2)</li><li>Radio entre cartes</li></ul><p style="font-size:19px">Programmation par blocs : <b>MakeCode</b></p></div>
+    <div class="video" data-yt="1vKTiK8VJKE"></div>
+  </div>
+</section>
+
+<!-- 35 -->
+<section class="slide" data-notes="Deux cartes d'extension Cytron. EDU:BIT : kit d'apprentissage sans câblage, avec un livret de 11 leçons. REKA:BIT : carte de robotique avec ports Grove. Ressources officielles en anglais, blocs MakeCode en français.">
+  <div class="kicker">Atelier E · les cartes Cytron</div>
+  <h2>EDU:BIT pour apprendre, REKA:BIT pour construire</h2>
+  <div class="cols">
+    <div class="box g"><h3>EDU:BIT</h3><p>Sans câblage : feu tricolore, LED de couleur, buzzer, capteur de son, capteur infrarouge, potentiomètre, boutons, ports moteurs et servos.</p><p><b>11 leçons</b> : moniteur de bruit, dé numérique, métronome…</p></div>
+    <div class="box g"><h3>REKA:BIT</h3><p>Robotique : 2 moteurs, 4 servomoteurs, 2 LED RGB, <b>6 ports Grove</b> pour brancher des capteurs (distance, humidité) sans soudure.</p><p><b>5 projets en carton</b> avec vidéo, modèle et code.</p></div>
+  </div>
+</section>
+
+<!-- 36 -->
+<section class="slide" data-notes="Projet Cytron n° 1 : barrière de parking en carton, servomoteur et bâtonnet de glace. CE2 : décrire l'objet. CM2 : démarche de conception (ouverture automatique, sécurité des piétons).">
+  <div class="kicker">Atelier E · REKA:BIT · projet 1</div>
+  <h2>La barrière de parking</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div class="video" data-yt="T8vmGgw4g48"></div>
+    <div><p style="font-size:21px"><b>« Comment le parking de l'école sait-il quand ouvrir ? »</b></p>
+      <p style="font-size:20px"><span class="tag">CE2</span> décrire l'objet, programmer l'ouverture sur un bouton</p>
+      <p style="font-size:20px"><span class="tag">CM2</span> concevoir, améliorer, comparer les solutions</p>
+      <p style="font-size:20px"><b>Ponts</b> : maquette (arts), angles et mesures, cahier des charges, sécurité (EMC)</p></div>
+  </div>
+</section>
+
+<!-- 37 -->
+<section class="slide" data-notes="Projet Cytron n° 3 : robot en carton avec capteur d'humidité et pompe. CE1 : besoins des plantes, avec témoin. CM1-CM2 : programmer « si le sol est sec, alors arroser ».">
+  <div class="kicker">Atelier E · REKA:BIT · projet 3</div>
+  <h2>Le robot jardinier</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div class="video" data-yt="rHIbvH-5C2s"></div>
+    <div><p style="font-size:21px"><b>« Qui arrose nos plantations pendant les vacances ? »</b></p>
+      <p style="font-size:20px"><span class="tag">CE1</span> besoins des plantes, observation avec un témoin</p>
+      <p style="font-size:20px"><span class="tag">CM1-CM2</span> « si le sol est sec, alors arroser »</p>
+      <p style="font-size:20px"><b>Ponts</b> : mesures et graphique, carnet d'observation, personnage en carton, économiser l'eau</p></div>
+  </div>
+</section>
+
+<!-- 38 -->
+<section class="slide" data-notes="Projet Cytron n° 5 : voiture robot avec capteur à ultrasons, châssis dans une boîte alimentaire. Rejoint l'exemple CM2 des documents de François : « Comment le robot évite-t-il les obstacles ? ». Les projets EDU:BIT sont listés à droite.">
+  <div class="kicker">Atelier E · et aussi</div>
+  <h2>La voiture robot, et les projets EDU:BIT</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div class="video" data-yt="yNv3k8XQKBk"></div>
+    <div class="box g"><h3>EDU:BIT</h3><ul style="font-size:20px"><li><b>Moniteur de bruit</b> (CE1-CM1, attention, EMC)</li><li><b>Feu tricolore</b> et bouton piéton (CM1)</li><li><b>Dé numérique</b>, détecteur de posture</li><li><b>Boîte à musique</b>, métronome (éducation musicale)</li></ul></div>
+  </div>
+</section>
+
+<!-- 39 -->
+<section class="slide section" data-notes="Temps 5 (25 min). Projeter le mur du site (onglet 5).">
+  <div class="num">5</div>
+  <h2>Mise en commun et suites</h2>
+  <p>Site, onglet <b>5 · Mur</b></p>
+</section>
+
+<!-- 40 -->
+<section class="slide" data-notes="Galerie 5 min, présentation éclair 90 secondes par groupe (10 min), retours croisés 5 min, engagements 5 min. Fixer la date d'un retour d'expérience.">
+  <div class="kicker">Temps 5</div>
+  <h2>Partager, réagir, s'engager</h2>
+  <div class="cols4">
+    <div class="box g"><h3>Galerie</h3><p>5 min · chacun parcourt le mur des projets.</p></div>
+    <div class="box g"><h3>90 secondes</h3><p>10 min · chaque groupe présente sa situation et ses ponts.</p></div>
+    <div class="box g"><h3>Retours croisés</h3><p>5 min · « un point fort, une question » sur une autre fiche.</p></div>
+    <div class="box g" style="border-top-color:var(--warm)"><h3>Engagements</h3><p>5 min · qui teste quoi, dans quelle classe, quand ?</p></div>
+  </div>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-notes="Conclure sur trois messages. Rappeler que tout est sur le site : diaporama, dossier complet, médiathèque, mur.">
+  <div class="kicker">Ce qu'on retient</div>
+  <h2>Trois messages</h2>
+  <ol>
+    <li><b>Manipuler ne suffit pas</b> : un problème, un savoir visé, une trace.</li>
+    <li><b>Les sciences nourrissent le français et les maths</b> : elles ne leur prennent pas de temps.</li>
+    <li><b>Le programme fixe le cap, pas le chemin</b> : vos projets sont légitimes.</li>
+  </ol>
+</section>
+
+<!-- 42 -->
+<section class="slide title" data-notes="Remercier. Rappeler le site et la date du prochain retour d'expérience.">
+  <div class="kicker">Merci</div>
+  <h1>Tout est en ligne</h1>
+  <p>xseorkly.github.io/bxl/c2c3</p>
+  <p style="font-size:22px">Diaporama · dossier complet · médiathèque · atelier collaboratif</p>
+  <p class="mt" style="font-size:18px">EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE · ressources : François Monnier (EMFE, Lycée français Anna de Noailles, Bucarest)</p>
+</section>
+
+</div></div>
+
+<div id="notes" aria-live="polite"></div>
+<div id="bar"><i></i></div>
+<div id="ctrl">
+  <a href="index.html" title="Accueil du site">⌂</a>
+  <button id="b-prev" title="Précédente (←)">‹</button>
+  <button id="b-next" title="Suivante (→)">›</button>
+  <button id="b-notes" title="Notes du formateur (N)">Notes</button>
+  <button id="b-over" title="Vue d'ensemble (O)">Plan</button>
+  <button id="b-full" title="Plein écran (F)">⛶</button>
+  <button id="b-help" title="Aide (?)">?</button>
+</div>
+<div id="overview"></div>
+<div id="help"><div><h3 style="margin-top:0">Raccourcis</h3>
+  <p>→ / Espace / clic : suivante · ← : précédente</p>
+  <p><b>N</b> : notes du formateur · <b>O</b> : vue d'ensemble · <b>F</b> : plein écran</p>
+  <p>Début / Fin : première / dernière diapositive</p>
+  <p>Les vidéos se chargent quand leur diapositive s'affiche. Pour imprimer le diaporama en PDF : Ctrl + P.</p>
+  <p class="src">Cliquez pour fermer.</p></div></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const stage=document.getElementById('stage');
+let cur=0;
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${s})`;}
+addEventListener('resize',fit);fit();
+slides.forEach((s,i)=>{const f=document.createElement('div');f.className='foot';f.innerHTML=`<span>Sciences et technologie C2-C3 · atelier</span><span>${i+1} / ${slides.length}</span>`;if(!s.classList.contains('title')&&!s.classList.contains('section'))s.appendChild(f);});
+function loadVideos(s,on){s.querySelectorAll('.video').forEach(v=>{
+  if(on&&!v.querySelector('iframe')){const id=v.dataset.yt;const f=document.createElement('iframe');
+    f.src=`https://www.youtube-nocookie.com/embed/${id}?rel=0`;f.title='Vidéo';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';v.innerHTML='';v.appendChild(f);
+    const a=document.createElement('a');a.href=`https://www.youtube.com/watch?v=${id}`;a.target='_blank';a.rel='noopener';a.textContent='Ouvrir sur YouTube ↗';a.style.cssText='position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;padding:4px 8px;border-radius:6px;text-decoration:none;z-index:2';v.appendChild(a);}
+  if(!on&&v.querySelector('iframe')){v.innerHTML='<div class="ph">Vidéo</div>';}
+});}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(slides[cur]){slides[cur].classList.remove('active');loadVideos(slides[cur],false);}
+  cur=n;slides[cur].classList.add('active');loadVideos(slides[cur],true);
+  document.querySelector('#bar i').style.width=((cur+1)/slides.length*100)+'%';
+  const t=slides[cur].querySelector('h1,h2');document.getElementById('notes').innerHTML=`<b>Diapositive ${cur+1} · ${t?t.textContent:''}</b><br>`+(slides[cur].dataset.notes||'');
+  history.replaceState(null,'','#'+(cur+1));buildOverview();}
+function buildOverview(){const o=document.getElementById('overview');o.innerHTML='';slides.forEach((s,i)=>{const b=document.createElement('button');const k=s.querySelector('.kicker');const t=s.querySelector('h1,h2');b.innerHTML=`<small>${i+1}${k?' · '+k.textContent:''}</small>${t?t.textContent:''}`;if(i===cur)b.className='cur';b.onclick=()=>{go(i);o.classList.remove('on');};o.appendChild(b);});}
+function toggle(id){document.getElementById(id).classList.toggle('on');}
+function full(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('iframe'))return;
+  const k=e.key;if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1);}else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1);}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(k==='n'||k==='N')toggle('notes');else if(k==='o'||k==='O')toggle('overview');else if(k==='f'||k==='F')full();else if(k==='?')toggle('help');else if(k==='Escape'){document.getElementById('overview').classList.remove('on');document.getElementById('help').classList.remove('on');}});
+document.getElementById('viewport').addEventListener('click',e=>{if(e.target.closest('a,button,iframe,.video'))return;go(cur+(e.clientX<innerWidth*0.3?-1:1));});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null;});
+document.getElementById('b-prev').onclick=()=>go(cur-1);document.getElementById('b-next').onclick=()=>go(cur+1);
+document.getElementById('b-notes').onclick=()=>toggle('notes');document.getElementById('b-over').onclick=()=>toggle('overview');
+document.getElementById('b-full').onclick=full;document.getElementById('b-help').onclick=()=>toggle('help');document.getElementById('help').onclick=()=>toggle('help');
+slides.forEach(s=>loadVideos(s,false));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

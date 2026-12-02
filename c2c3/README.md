@@ -1,6 +1,6 @@
 # Atelier « Faire vivre les sciences et la technologie, du CP au CM2 »
 
-Site collaboratif pour l'atelier de 2 h : mur des pratiques, représentations, besoins, grille de conception de projets interdisciplinaires (sciences, français, mathématiques, arts), atelier d'équipe, notes des ateliers C-D-E, mur commun avec retours croisés et export PDF, banque de situations déclenchantes C2 et C3.
+Site de formation : diaporama du formateur, dossier complet, médiathèque, et site collaboratif pour l'atelier de 2 h : mur des pratiques, représentations, besoins, grille de conception de projets interdisciplinaires (sciences, français, mathématiques, arts), atelier d'équipe, notes des ateliers C-D-E, mur commun avec retours croisés et export PDF, banque de situations déclenchantes C2 et C3.
 
 EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE
 
@@ -8,7 +8,11 @@ EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | Le site complet (une seule page, aucune dépendance) |
+| `index.html` | Accueil du site |
+| `diaporama.html` | Diaporama du formateur (42 diapositives, notes, vidéos) |
+| `dossier/*.html` | Le dossier complet en 6 pages |
+| `mediatheque.html` | Vidéos et diaporamas de référence |
+| `atelier.html` | Le site collaboratif de l'atelier (une seule page, aucune dépendance) |
 | `Code.gs` | Le script Google qui enregistre les contributions dans un Google Sheet |
 
 Sans configuration, le site fonctionne en **mode local** (chaque appareil garde ses propres contributions). Pour un mur partagé, suivre les étapes 1 et 2.
@@ -29,7 +33,7 @@ La feuille « contributions » se crée automatiquement au premier envoi.
 
 ## 2. Coller l'URL dans le site
 
-Dans `index.html`, vers le début du `<script>` :
+Dans `atelier.html`, vers le début du `<script>` :
 
 ```js
 const SCRIPT_URL = 'https://script.google.com/macros/s/XXXXXXXX/exec';
@@ -39,7 +43,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/XXXXXXXX/exec';
 
 Le site est publié dans le dépôt `xseorkly/bxl`, dossier `c2c3/` : **https://xseorkly.github.io/bxl/c2c3/**
 
-Après avoir collé l'URL Apps Script dans `c2c3/index.html`, enregistrer (commit) : le workflow GitHub Pages du dépôt republie le site en une minute environ. Faire un QR code de l'adresse pour la séance.
+Après avoir collé l'URL Apps Script dans `c2c3/atelier.html`, enregistrer (commit) : le workflow GitHub Pages du dépôt republie le site en une minute environ. Faire un QR code de l'adresse pour la séance.
 
 ## Avant et après la séance
 
