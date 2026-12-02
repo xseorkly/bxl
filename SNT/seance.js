@@ -11,6 +11,24 @@
    ========================================================================== */
 const OUI_NON = ["Oui","Non","À discuter"];
 
+/* Où en est le programme de SNT (sources : lettres de saisine des 20 juillet et 2 novembre 2026, page du CSP) */
+const PROGRAMME = {
+  dates:[
+    ["2019","Programme actuel : 7 thèmes, 1 h 30 par semaine, pas de thème IA."],
+    ["20 juillet 2026","Première saisine du Conseil supérieur des programmes : réviser toute la SNT pour y intégrer l'IA."],
+    ["15 septembre 2026","Le groupe de rédaction du CSP est constitué."],
+    ["2 novembre 2026","Seconde saisine : elle précise les attentes et demande aussi un avis pour la voie professionnelle."],
+    ["Décembre 2026","Publication attendue du projet de programme, puis consultation."],
+    ["Rentrée 2027","Programme rénové en seconde. Horaire à confirmer."]],
+  cols:[
+    {h:"Un ancrage scientifique", items:["Le rôle central des données","La pensée informatique et algorithmique","La réalité matérielle et les infrastructures du numérique","Les enjeux environnementaux, géopolitiques, économiques, informationnels et démocratiques, notamment des réseaux sociaux"]},
+    {h:"Le volet IA", items:["Comprendre l'IA sans technicité excessive : données, biais, protection, souveraineté numérique","Développer l'esprit critique : dimensions sociétales, éthiques, juridiques, environnementales, en lien avec l'EMI et l'EMC","Donner à chaque élève les clés d'un usage éclairé, dans le cadre des compétences numériques (Pix)"]},
+    {h:"Les autres attentes", items:["Un programme « synthétique et concret », mis à jour régulièrement","Éveiller les vocations scientifiques et technologiques","Une représentation équilibrée des femmes et des hommes","Un intitulé qui pourra changer, une déclinaison pour la voie professionnelle"]}],
+  cle:"« L'École doit permettre aux élèves d'avoir la maîtrise de ces outils, et non d'en devenir l'objet. »",
+  horaire:"Horaire : la saisine de juillet prévoyait 2 h par semaine, dont 1 h d'IA. Celle du 2 novembre ne précise plus l'horaire : il reste à confirmer par l'arrêté.",
+  sources:[["Lettre de saisine du 2 novembre 2026","lettre-saisine-snt-2-novembre-2026.pdf"],["Lettre de saisine du 20 juillet 2026","https://www.education.gouv.fr/sites/default/files/document/lettre-de-saisine-relative-la-revision-du-programme-de-snt-20-juillet-2026pdf-519177.pdf"],["Page du CSP : révision du programme de SNT","https://www.education.gouv.fr/le-conseil-superieur-des-programmes/revision-du-programme-de-sciences-numeriques-et-technologie-snt-de-seconde-505738"]]
+};
+
 /* Questions proposées pour le débat à six chapeaux */
 const DEBATS = [
   {q:"Faut-il autoriser l'IA pour les devoirs ?", pistes:["d3","ia1"]},
@@ -97,9 +115,12 @@ const GRILLE = [
 ];
 
 const SEANCE = [
- {id:"accueil", titre:"Accueil", duree:5, items:[
+ {id:"accueil", titre:"Accueil", duree:8, items:[
    {t:"accueil", id:"A0", court:"Bienvenue et QR code",
     notes:"Chacun flashe le QR code une seule fois et garde la page ouverte : les questions arriveront sur son téléphone. Prénom facultatif. Annoncer le principe : une question, vos réponses à l'écran, on discute, puis une synthèse."}
+,
+   {t:"prog", id:"A1", court:"Où en est le programme ?", titre:"Où en est le programme de SNT ?",
+    notes:"3 minutes. Message : le programme change, mais le cap est connu et c'est celui de cette formation. La lettre du 2 novembre demande que les élèves aient « la maîtrise de ces outils, et non d'en devenir l'objet », un esprit critique travaillé avec l'EMI et l'EMC, des données, leurs biais et leur protection, la réalité matérielle du numérique, la souveraineté numérique et l'égalité filles-garçons. Sur l'horaire, rester prudent : la saisine de juillet prévoyait 2 h dont 1 h d'IA, celle du 2 novembre ne le précise plus ; attendre l'arrêté."}
  ]},
 
  {id:"tour", titre:"Tour de table", duree:15, items:[

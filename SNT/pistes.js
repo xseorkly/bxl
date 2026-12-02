@@ -161,7 +161,7 @@ const PISTES = {
      "Pix IA pour toutes les secondes ?",
      "Une charte IA avec le CVL ?"]}],
   res:["cadre","csen","pixia","kitia","pixedu","cafeia"],
-  notes:"À partir de la rentrée 2027, une heure hebdomadaire de SNT sera consacrée à l'IA (saisine du CSP du 20 juillet 2026). Phrase clé : si nous ne le faisons pas, les élèves apprendront l'IA seuls, auprès des entreprises qui la vendent."},
+  notes:"Le programme rénové de SNT intégrant l'IA doit s'appliquer à la rentrée 2027 (saisines du CSP des 20 juillet et 2 novembre 2026). Horaire à confirmer : la saisine de juillet prévoyait 2 h dont 1 h d'IA, celle du 2 novembre ne le précise plus. Phrase clé : si nous ne le faisons pas, les élèves apprendront l'IA seuls, auprès des entreprises qui la vendent."},
  ia2:{sur:"IA · Et vos élèves ?", titre:"Des idées de séances, sans programmer", cols:[
    {h:"Comprendre", items:[
      "Parcours Pix « L'essentiel sur l'IA », puis mise en commun des idées reçues",

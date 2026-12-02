@@ -115,6 +115,11 @@ table.canv td:first-child{font-weight:700;width:28%;color:var(--acc2)}
 .fils .f h3{margin:0;font-size:1.25rem}.fils .f .th{color:var(--acc);font-weight:700;font-size:.85rem;text-transform:uppercase}
 .fils .f p{margin:0;font-size:.98rem}.fils .f .chips span{display:inline-block;background:#EAF2F6;color:var(--acc2);border-radius:999px;padding:2px 9px;margin:2px 2px 0 0;font-size:.8rem;font-weight:600}.fils .f p b{color:var(--acc2)}
 .fils .f button{align-self:flex-start;margin-top:auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;color:var(--acc2);font-weight:600}
+.ptl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ptl div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc2);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.ptl div.hot{border-top-color:var(--acc);background:#FFF7F1}
+.ptl b{display:block;color:var(--acc2);margin-bottom:4px}.ptl div.hot b{color:var(--acc)}
+@media(max-width:1100px){.ptl{grid-template-columns:repeat(3,1fr)}}
 ol.grille{counter-reset:g;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px}
 ol.grille li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 56px;position:relative;font-size:1.08rem}
 ol.grille li::before{counter-increment:g;content:counter(g);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -274,6 +279,16 @@ function render(){
   if(S.t==="accueil"){
     h+=`<h1 class="q">Bienvenue ! Flashez le QR code</h1><div class="big-qr"><div class="qr" id="qrA"></div><div><p>Gardez la page ouverte pendant toute la formation : les questions arriveront sur votre téléphone, une par une.</p><p>Votre prénom est facultatif.</p><p class="url">${esc(PURL)}</p><p class="count" id="count" style="display:inline-block">0 connecté</p></div></div>`;
     main.innerHTML=h+notesHTML(S); try{ new QRCode(document.getElementById("qrA"),{text:PURL,width:340,height:340}); }catch(e){}
+  } else if(S.t==="prog"){
+    const P=PROGRAMME;
+    h+=`<h1 class="q" style="font-size:clamp(24px,2.6vw,38px)">${esc(S.titre)}</h1>
+      <div class="loin" style="font-size:clamp(18px,1.6vw,24px);margin-bottom:14px">${esc(P.cle)} <small style="opacity:.7;font-size:.75em">Lettre du ministre, 2 novembre 2026</small></div>
+      <div class="ptl">${P.dates.map((d,k)=>`<div class="${k===P.dates.length-1?"hot":""}"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></div>`).join("")}</div>
+      <h3 style="margin:16px 0 8px;color:var(--acc);text-transform:uppercase;font-size:.85rem;letter-spacing:.06em">Ce que demande la lettre du 2 novembre</h3>
+      <div class="pcols">${P.cols.map(c=>`<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px"><h4>${esc(c.h)}</h4><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>
+      <p class="aide" style="margin-top:6px">⚠ ${esc(P.horaire)}</p>
+      <p class="res">${P.sources.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join("")}</p>`+`<div class="fil"><b>Aller plus loin</b><span>Deux enjeux cités par la lettre : la souveraineté numérique européenne et les modèles économiques du numérique.</span><button onclick="openDrawer('souv')">Souveraineté</button><button onclick="openDrawer('eco')">Qui paie ?</button></div>`;
+    main.innerHTML=h+notesHTML(S);
   } else if(S.t==="fils"){
     h+=`<h1 class="q" style="font-size:clamp(24px,2.6vw,38px)">${esc(S.titre)}</h1><p class="aide">Une question de société qui traverse plusieurs thèmes du programme de SNT, au lieu de les traiter l'un après l'autre. Chaque projet part d'une situation-problème tirée de la vie des élèves.</p><div class="fils">${FILS.map((f,k)=>`<div class="f"><span class="th">${k+1} · ${esc(f.theme)}</span><h3>« ${esc(f.q)} »</h3><p><b>Situation-problème :</b> ${esc(f.sp)}</p><p class="chips">${f.themes.map(t=>`<span>${esc(t)}</span>`).join("")}</p><button onclick="openDrawer('p${k}')">Voir le projet : objectif, pourquoi, comment</button></div>`).join("")}</div>`;
     main.innerHTML=h+filHTML(S)+notesHTML(S);

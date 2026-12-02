@@ -2,7 +2,7 @@
 const RESSOURCES = [
 {
 "cat": "Textes officiels et programmes",
-"intro": "Le programme en vigueur reste celui de 2019 (7 thèmes, 1 h 30 par semaine), en attendant le programme révisé intégrant l'IA, prévu pour la rentrée 2027.",
+"intro": "Le programme en vigueur reste celui de 2019 (7 thèmes, 1 h 30 par semaine), en attendant le programme révisé intégrant l'IA, prévu pour la rentrée 2027 (horaire à confirmer).",
 "items": [
 {
 "n": "Programme de SNT – BO spécial n° 1 du 22 janvier 2019",
@@ -23,9 +23,21 @@ const RESSOURCES = [
 "s": ""
 },
 {
+"n": "Lettre de saisine du 2 novembre 2026 (PDF)",
+"u": "lettre-saisine-snt-2-novembre-2026.pdf",
+"d": "Seconde saisine : maîtrise des outils, esprit critique avec l'EMI et l'EMC, souveraineté numérique, égalité filles-garçons, voie professionnelle",
+"s": ""
+},
+{
+"n": "Révision du programme de SNT (Conseil supérieur des programmes)",
+"u": "https://www.education.gouv.fr/le-conseil-superieur-des-programmes/revision-du-programme-de-sciences-numeriques-et-technologie-snt-de-seconde-505738",
+"d": "Page officielle : saisines des 20 juillet et 2 novembre 2026, composition du groupe de rédaction",
+"s": ""
+},
+{
 "n": "Lettre de saisine du ministre (PDF)",
 "u": "https://www.education.gouv.fr/sites/default/files/document/lettre-de-saisine-relative-la-revision-du-programme-de-snt-20-juillet-2026pdf-519177.pdf",
-"d": "Objectifs du futur volet IA ; une heure hebdomadaire d'IA pour tous les élèves de seconde à partir de la rentrée 2027",
+"d": "Objectifs du futur volet IA ; la saisine de juillet prévoyait une heure hebdomadaire d'IA, celle du 2 novembre ne précise plus l'horaire",
 "s": ""
 },
 {
@@ -554,7 +566,7 @@ const RESSOURCES = [
 },
 {
 "cat": "Intelligence artificielle : comprendre, expérimenter, débattre",
-"intro": "Pour préparer l'heure d'IA de 2027, ces ressources suivent trois temps : comprendre comment une IA apprend, l'entraîner soi-même, puis débattre de ses biais, de son cadre légal et de son coût environnemental.",
+"intro": "Pour préparer le volet IA du programme de 2027, ces ressources suivent trois temps : comprendre comment une IA apprend, l'entraîner soi-même, puis débattre de ses biais, de son cadre légal et de son coût environnemental.",
 "items": [
 {
 "n": "Parcours Pix « L'essentiel sur l'IA » – présentation (académie de Paris)",

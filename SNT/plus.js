@@ -206,6 +206,75 @@ const DECKS = {
     "SNT : image numérique, métadonnées, diffusion sur les réseaux. Arts plastiques : fabriquer et retoucher une image.",
     "Langues : comparer la presse de plusieurs pays sur un même événement."]},
   {fil:true}]},
+ eco:{titre:"Qui paie ? Les modèles économiques des applis, des logiciels et de l'IA", slides:[
+  {t:"La question à poser à chaque outil", p:[
+    "Développer et faire tourner une appli, un logiciel ou une IA coûte cher : ingénieurs, serveurs, électricité, calcul.",
+    "Si l'utilisateur ne paie pas, quelqu'un d'autre paie, ou l'utilisateur paie autrement.",
+    "Comprendre le modèle économique, c'est comprendre ce que l'outil cherche à obtenir de nous."]},
+  {t:"Modèle 1 : la gratuité financée par la publicité", p:[
+    "Selon la CNIL, la gratuité n'est souvent qu'apparente : nos données personnelles financent le service par la publicité ciblée.",
+    "Toute une industrie, l'« AdTech », achète et vend en temps réel l'affichage de publicités adaptées à chaque profil.",
+    "Conséquence : le service a intérêt à capter notre attention le plus longtemps possible (fil infini, notifications, recommandations)."],
+   s:["CNIL, « Cookie walls et monétisation des données personnelles : les enjeux juridiques et éthiques », 2021"]},
+  {t:"Modèle 2 : freemium, abonnement, « consentir ou payer »", p:[
+    "Freemium : une version gratuite limitée, des fonctions ou contenus en plus pour les abonnés (musique, vidéo, IA conversationnelles).",
+    "Abonnement : l'utilisateur paie directement ; il devient client plutôt que produit.",
+    "« Consentir ou payer » : accepter les traceurs publicitaires, ou payer pour un service sans ciblage. Une enquête Harris pour la CNIL (2025) montre que l'abonnement progresse, sans être le choix préféré des Français."],
+   s:["CNIL, « Les Français sont-ils prêts à payer pour des services en ligne sans publicité ciblée ? », octobre 2025"]},
+  {t:"Modèle 3 : vendre aux institutions, ou partager", p:[
+    "Licences et contrats : l'établissement, la collectivité ou l'entreprise paie pour ses utilisateurs (ENT, logiciels de vie scolaire, suites bureautiques).",
+    "Offres gratuites pour l'éducation : elles habituent élèves et enseignants à un écosystème. C'est l'une des raisons pour lesquelles le ministère les écarte (réponse du 15 novembre 2022).",
+    "Logiciel libre et communs numériques : le code est partagé, financé par des contributeurs, des fondations ou des institutions publiques (apps.education.fr, la Forge)."],
+   s:["Assemblée nationale, réponse à la question écrite n° 971, JO du 15 novembre 2022"]},
+  {t:"Le cas de l'IA générative", p:[
+    "Entraîner et faire fonctionner un grand modèle exige une puissance de calcul, des données et un cloud que peu d'acteurs possèdent.",
+    "L'Autorité de la concurrence (avis du 28 juin 2024) alerte sur le risque que les géants du numérique consolident leur pouvoir de marché, notamment par leurs investissements dans les jeunes entreprises de l'IA.",
+    "Revenus de l'IA : abonnements grand public, accès payant pour les développeurs, intégration dans des suites existantes, et parfois publicité."],
+   s:["Autorité de la concurrence, avis n° 24-A-05 du 28 juin 2024 sur le secteur de l'IA générative"]},
+  {t:"Les mécanismes qui renforcent les géants", p:[
+    "Effets de réseau : plus un service a d'utilisateurs, plus il est utile, donc plus il en attire.",
+    "Verrouillage : formats, comptes et données qu'il est difficile d'emporter ailleurs.",
+    "Ces mécanismes expliquent le lien avec la souveraineté : dépendre d'un seul acteur, c'est lui laisser fixer les prix et les règles."]},
+  {t:"En classe : enquêter sur un outil", p:[
+    "Choisir une appli utilisée par les élèves. Qui la fabrique ? Combien coûte-t-elle ? Qui paie vraiment ?",
+    "Lire ses conditions et sa politique de confidentialité : quelles données, pour quoi faire, envoyées où ?",
+    "Comparer avec une alternative payante ou libre, puis débattre : « Si c'est gratuit, est-ce toi le produit ? »"]},
+  {fil:true}]},
+ souv:{titre:"La souveraineté numérique européenne", slides:[
+  {t:"De quoi parle-t-on ?", p:[
+    "La souveraineté numérique, c'est la capacité d'un pays, ou de l'Europe, à décider par lui-même de ses choix numériques.",
+    "Trois niveaux : maîtriser ses données (où elles sont, qui peut y accéder), ses infrastructures (centres de données, câbles, cloud) et ses technologies (logiciels, IA, puces).",
+    "La lettre du ministre du 2 novembre 2026 demande d'aborder « la question de la souveraineté numérique » dans le volet IA du nouveau programme de SNT."],
+   s:["Lettre de saisine du Conseil supérieur des programmes, 2 novembre 2026"]},
+  {t:"Pourquoi c'est un enjeu : le droit suit les serveurs", p:[
+    "Une donnée hébergée par une entreprise non européenne peut relever aussi du droit de son pays d'origine, comme le CLOUD Act américain de 2018, qui permet aux autorités américaines de demander l'accès à des données stockées à l'étranger.",
+    "En 2020, l'arrêt « Schrems II » de la Cour de justice de l'Union européenne a invalidé le cadre de transfert de données entre l'Union et les États-Unis (Privacy Shield), faute de protection suffisante.",
+    "Un nouveau cadre a été adopté par la Commission en juillet 2023 : la question reste juridiquement fragile."],
+   s:["CNIL, « Sur quoi porte l'arrêt Schrems II de la CJUE du 16 juillet 2020 ? »","CNIL, suites de l'arrêt et décision d'adéquation du 10 juillet 2023"]},
+  {t:"La réponse européenne : des règles communes", p:[
+    "RGPD (2018) : protéger les données personnelles, y compris quand elles sortent de l'Union.",
+    "DSA et DMA (2022) : rendre les grandes plateformes responsables des contenus et limiter leur domination.",
+    "Règlement européen sur l'IA (en vigueur depuis le 1er août 2024) : obligations de transparence depuis le 2 août 2026 ; règles pour les IA « à haut risque », dont l'éducation, reportées au 2 décembre 2027."],
+   s:["Règlement (UE) 2016/679 ; règlements (UE) 2022/2065 et 2022/1925 ; règlement (UE) 2024/1689 modifié par le règlement (UE) 2026/1744"]},
+  {t:"Et l'Europe veut aussi produire", p:[
+    "Le 18 novembre 2025, la France et l'Allemagne ont réuni à Berlin un sommet sur la souveraineté numérique européenne.",
+    "Objectif : réduire la dépendance à des acteurs extérieurs (calcul, IA, technologies quantiques) et soutenir des solutions européennes.",
+    "Parmi les engagements : des communs numériques européens et une identité numérique européenne."],
+   s:["Élysée et gouvernement fédéral allemand, communiqués du 18 novembre 2025"]},
+  {t:"À l'école : la souveraineté, c'est concret", p:[
+    "Le ministère exclut des écoles les offres gratuites de Microsoft 365 et Google Workspace : elles ne sont pas conformes à la doctrine « cloud au centre » de l'État (réponse ministérielle du 15 novembre 2022).",
+    "Une circulaire de février 2025 réaffirme l'exclusion des solutions non souveraines dans l'éducation.",
+    "Les alternatives existent : ENT, GAR, apps.education.fr, la Forge des communs numériques éducatifs."],
+   s:["Réponse à la question écrite n° 971, JO du 15 novembre 2022","Ministère de l'Éducation nationale, circulaire du 28 février 2025 sur les suites collaboratives"]},
+  {t:"En classe : des questions qui font réfléchir", p:[
+    "Où sont stockées les données de ton ENT ? Et celles de ton réseau social préféré ?",
+    "L'IA que tu utilises : qui l'a conçue, où sont ses serveurs, quelles lois s'y appliquent ?",
+    "Faut-il préférer un outil européen moins pratique à un outil américain plus performant ? Débat à six chapeaux."]},
+  {t:"Avec esprit critique", p:[
+    "La souveraineté n'est pas le repli : l'Europe coopère et commerce avec le monde entier.",
+    "Elle a un coût : des outils parfois moins pratiques, des investissements lourds, des choix politiques.",
+    "L'enjeu pour l'élève : comprendre qui décide, où vont ses données et quelles règles le protègent."]},
+  {fil:true}]},
  inter:{titre:"Un projet commun : chacun a sa place", slides:[
   {t:"Un projet transthématique", p:[
     "Le programme de SNT compte sept thèmes, souvent traités l'un après l'autre.",
@@ -233,7 +302,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["fil","inter"], rs:["rs","tel"], rgpd:["rgpd"], env:["env"], ia:["ia"], pause:["fil"], debat:["chapeaux","ia","tel"], seance:["inter","chapeaux"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil","souv"], tour:["fil","inter"], rs:["rs","eco","tel"], rgpd:["rgpd","eco","souv"], env:["env"], ia:["ia","eco","souv"], pause:["fil"], debat:["chapeaux","eco","ia","tel"], seance:["inter","chapeaux"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",
