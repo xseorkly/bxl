@@ -4,95 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diaporama · Faire vivre les sciences et la technologie, du CP au CM2</title>
-<style>
-:root{--g:#1f6f5c;--g2:#e3f1ec;--ink:#1d2a2a;--mu:#5d6b6b;--line:#dfe4e0;--fr:#3a5fa8;--ma:#a8453a;--ar:#7a4fa3;--au:#5b6b2f;--warm:#d9662b;--bg:#f6f7f4}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
-#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
-#stage{width:1280px;height:720px;position:relative;transform-origin:center center}
-.slide{position:absolute;inset:0;background:#fff;padding:56px 72px 64px;display:none;flex-direction:column;overflow:hidden}
-.slide.active{display:flex}
-.slide h1{font-size:54px;line-height:1.1;margin:0 0 18px;letter-spacing:-.5px}
-.slide h2{font-size:40px;line-height:1.15;margin:0 0 22px;color:var(--g)}
-.slide h3{font-size:26px;margin:0 0 10px}
-.slide p,.slide li{font-size:25px;line-height:1.42}
-.slide ul,.slide ol{margin:0;padding-left:30px}
-.slide li{margin:0 0 10px}
-.slide small,.src{font-size:16px;color:var(--mu)}
-.kicker{font-size:18px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--warm);margin-bottom:10px}
-.foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:14px;color:var(--mu)}
-/* types */
-.title{background:linear-gradient(135deg,#1f6f5c,#134a3d);color:#fff;justify-content:center}
-.title h1{font-size:64px;color:#fff}
-.title p{font-size:28px;opacity:.9}
-.title .kicker{color:#ffd3b8}
-.section{background:var(--g);color:#fff;justify-content:center}
-.section h2{color:#fff;font-size:60px}
-.section .num{font-size:120px;font-weight:800;opacity:.25;line-height:1}
-.section p{font-size:28px;opacity:.92;max-width:900px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.box{background:var(--bg);border-radius:16px;padding:20px 24px;border:1px solid var(--line)}
-.box h3{margin-top:0}
-.box p,.box li{font-size:21px}
-.box.fr{border-top:6px solid var(--fr)}.box.ma{border-top:6px solid var(--ma)}.box.ar{border-top:6px solid var(--ar)}.box.au{border-top:6px solid var(--au)}.box.g{border-top:6px solid var(--g)}
-.box.no{background:#fbeee3;border-color:#f1d2bb}.box.yes{background:var(--g2);border-color:#bfe0d4}
-.big{font-size:84px;font-weight:800;color:var(--g);line-height:1}
-.big.w{color:var(--warm)}
-.quote{font-size:32px;line-height:1.35;border-left:8px solid var(--warm);padding:8px 0 8px 28px;margin:12px 0 18px;font-style:italic}
-table{border-collapse:collapse;width:100%;font-size:19px}
-th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
-th{background:var(--g2)}
-.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
-.timeline .t{border-radius:14px;padding:18px;background:var(--bg);border-top:8px solid var(--g)}
-.timeline .t b{display:block;font-size:22px;margin:6px 0}
-.timeline .t span{font-size:17px;color:var(--mu)}
-.timeline .t .min{font-size:30px;font-weight:800;color:var(--g)}
-.chain{display:flex;gap:10px;align-items:stretch;margin:14px 0}
-.chain div{flex:1;background:var(--bg);border-radius:12px;padding:14px;text-align:center;font-size:19px;border:1px solid var(--line)}
-.chain div b{display:block;font-size:22px;color:var(--g)}
-.chain .ar{align-self:center;flex:0;border:0;background:none;font-size:28px;color:var(--mu);padding:0}
-.video{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cols .video{flex:none;aspect-ratio:16/9;align-self:center;width:100%}
-.video .ph{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;text-align:center;padding:20px}
-.btnlink{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 20px;font-size:21px;margin:6px 10px 0 0}
-.btnlink.sec{background:var(--g2);color:var(--g)}
-.tag{display:inline-block;font-size:16px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--g2);color:var(--g);margin-right:6px}
-.menu{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.menu .box{text-align:left}
-.menu .box .L{font-size:48px;font-weight:800;color:var(--g);line-height:1}
-.center{text-align:center}
-.mt{margin-top:18px}
-/* UI */
-#bar{position:fixed;left:0;right:0;bottom:0;height:4px;background:#333;z-index:20}
-#bar i{display:block;height:100%;background:var(--warm);width:0;transition:width .2s}
-#ctrl{position:fixed;right:14px;top:14px;z-index:21;display:flex;gap:6px;opacity:.15;transition:opacity .2s}
-#ctrl:hover,#ctrl:focus-within{opacity:1}
-#ctrl button,#ctrl a{background:#222;color:#fff;border:1px solid #444;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
-#notes{position:fixed;left:0;right:0;bottom:4px;max-height:34vh;overflow:auto;background:#fffbe9;color:#222;padding:14px 20px;font-size:17px;line-height:1.5;z-index:19;border-top:3px solid var(--warm);display:none}
-#notes.on{display:block}
-#notes b{color:var(--warm)}
-#overview{position:fixed;inset:0;background:#111;z-index:30;overflow:auto;padding:24px;display:none}
-#overview.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;align-content:start}
-#overview button{background:#fff;border:3px solid transparent;border-radius:10px;padding:12px;text-align:left;font:inherit;cursor:pointer;min-height:90px}
-#overview button.cur{border-color:var(--warm)}
-#overview button small{display:block;color:var(--mu);font-size:12px}
-#help{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:40;display:none;place-items:center}
-#help.on{display:grid}
-#help div{background:#fff;border-radius:14px;padding:24px 30px;font-size:17px;max-width:520px}
-@media print{
-  html,body{background:#fff}
-  #viewport{position:static;display:block}
-  #stage{transform:none!important;width:auto;height:auto}
-  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;border:1px solid #ccc;margin:0 auto 10px}
-  #ctrl,#bar,#notes,#overview,#help{display:none!important}
-  .video iframe{display:none}
-}
-</style>
+<link rel="stylesheet" href="assets/deck.css">
 </head>
-<body>
+<body data-deck="Séance · sciences et technologie C2-C3">
 <div id="viewport"><div id="stage">
 
 <!-- 1 -->
@@ -100,7 +14,7 @@ th{background:var(--g2)}
   <div class="kicker">Atelier de formation · 2 heures</div>
   <h1>Faire vivre les sciences et la technologie,<br>du CP au CM2</h1>
   <p>Construire des projets qui relient sciences, français, mathématiques et arts</p>
-  <p class="mt" style="font-size:20px">EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE · d'après les ressources de François Monnier (EMFE)</p>
+  <p class="mt" style="font-size:20px">EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p>
   <p style="font-size:20px">Site de l'atelier : <b>xseorkly.github.io/bxl/c2c3</b></p>
 </section>
 
@@ -135,7 +49,7 @@ th{background:var(--g2)}
     <div class="box g center"><div class="big w">47 h</div><p>de sciences par an déclarées en CM1<br><b>pour 72 h recommandées</b></p></div>
     <div class="box g center"><div class="big">80 %</div><p>des enseignants de CM1<br><b>sans formation continue en sciences</b></p></div>
   </div>
-  <p class="src mt">Source : DEPP, NI n° 24.47 et document de travail n° 2024-E21 ; IEA-TIMSS 2023 (repris dans les ressources de François Monnier).</p>
+  <p class="src mt">Source : DEPP, NI n° 24.47 et document de travail n° 2024-E21 ; IEA-TIMSS 2023.</p>
 </section>
 
 <!-- 5 -->
@@ -174,7 +88,7 @@ th{background:var(--g2)}
 </section>
 
 <!-- 8 -->
-<section class="slide" data-notes="Le miroir : le message central des webinaires de François. Proposer à chacun de passer une activité récente au crible des 4 questions (diapositive suivante).">
+<section class="slide" data-notes="Le miroir : le message central des documents de référence. Proposer à chacun de passer une activité récente au crible des 4 questions (diapositive suivante).">
   <div class="kicker">Le miroir</div>
   <h2>Activité scientifique ou situation d'apprentissage ?</h2>
   <div class="cols">
@@ -277,14 +191,14 @@ th{background:var(--g2)}
 </section>
 
 <!-- 17 -->
-<section class="slide" data-notes="Pour aller plus loin : la vidéo Regards sur les programmes (Éduscol) et les diaporamas complets de François (cycle 2 : 104 diapositives ; cycle 3 : 118), avec des séquences de classe détaillées. Liens dans la médiathèque du site.">
+<section class="slide" data-notes="Pour aller plus loin : la vidéo Regards sur les programmes (Éduscol) et les diaporamas de chaque partie, sur le site. Le vademecum Éduscol propose des exemples de séquences détaillés.">
   <div class="kicker">Pour aller plus loin</div>
-  <h2>Les ressources officielles et celles de François</h2>
+  <h2>Les ressources pour aller plus loin</h2>
   <div class="cols">
     <div class="box"><h3>Éduscol</h3><p>« Regards sur les programmes » : émission vidéo sur les programmes de sciences et technologie des cycles 2 et 3.</p>
       <a class="btnlink" href="https://eduscol.education.gouv.fr/6878/enseigner-les-sciences-et-la-technologie-du-cycle-1-au-cycle-3" target="_blank" rel="noopener">Ouvrir Éduscol</a></div>
-    <div class="box"><h3>Diaporamas de François Monnier</h3><p>Programme cycle 2 et cycle 3 : principes, domaines, exemples de séquences du CP au CM2.</p>
-      <a class="btnlink sec" href="mediatheque.html#diaporamas" target="_blank">Voir la médiathèque</a></div>
+    <div class="box"><h3>Les diaporamas de chaque partie</h3><p>Synthèse et programmes, ponts, Le Monstre, ateliers, NIRD et Nuit du Code, micro:bit : un diaporama par partie.</p>
+      <a class="btnlink sec" href="mediatheque.html#diaporamas" target="_blank">Voir les diaporamas</a></div>
   </div>
 </section>
 
@@ -323,7 +237,7 @@ th{background:var(--g2)}
 </section>
 
 <!-- 21 -->
-<section class="slide" data-notes="Les arts plastiques et l'éducation musicale ne sont pas cités dans les programmes de sciences. C'est donc le pont à construire par l'équipe. Le théâtre d'ombres (CM1) est l'exemple choisi par François pour son lien naturel aux arts.">
+<section class="slide" data-notes="Les arts plastiques et l'éducation musicale ne sont pas cités dans les programmes de sciences. C'est donc le pont à construire par l'équipe. Le théâtre d'ombres (CM1) est choisi dans les documents de référence pour son lien naturel aux arts.">
   <div class="kicker" style="color:var(--ar)">Arts et autres enseignements</div>
   <h2 style="color:var(--ar)">Les arts : le pont à construire ensemble</h2>
   <div class="cols">
@@ -423,7 +337,7 @@ th{background:var(--g2)}
 </section>
 
 <!-- 30 -->
-<section class="slide" data-notes="Atelier B : la méthode d'équipe proposée par François. Production : une carte de l'année sur le site.">
+<section class="slide" data-notes="Atelier B : une méthode d'équipe en 4 étapes. Production : une carte de l'année sur le site.">
   <div class="kicker">Atelier B</div>
   <h2>Réfléchir en équipe : la méthode en 4 étapes</h2>
   <div class="cols4">
@@ -435,7 +349,7 @@ th{background:var(--g2)}
 </section>
 
 <!-- 31 -->
-<section class="slide" data-notes="Atelier C (20 min). Deux exemples vivants issus des diaporamas de François. Sablier : la couleur du sable est un test de robustesse. Sel : les écarts entre groupes ne sont pas un échec, ils deviennent l'objet d'apprentissage.">
+<section class="slide" data-notes="Atelier C (20 min). Deux exemples vivants issus des webinaires de formation. Sablier : la couleur du sable est un test de robustesse. Sel : les écarts entre groupes ne sont pas un échec, ils deviennent l'objet d'apprentissage.">
   <div class="kicker">Atelier C · le programme en classe</div>
   <h2>Deux exemples vivants</h2>
   <div class="cols">
@@ -517,7 +431,7 @@ th{background:var(--g2)}
 </section>
 
 <!-- 38 -->
-<section class="slide" data-notes="Projet Cytron n° 5 : voiture robot avec capteur à ultrasons, châssis dans une boîte alimentaire. Rejoint l'exemple CM2 des documents de François : « Comment le robot évite-t-il les obstacles ? ». Les projets EDU:BIT sont listés à droite.">
+<section class="slide" data-notes="Projet Cytron n° 5 : voiture robot avec capteur à ultrasons, châssis dans une boîte alimentaire. Rejoint l'exemple CM2 des documents de référence : « Comment le robot évite-t-il les obstacles ? ». Les projets EDU:BIT sont listés à droite.">
   <div class="kicker">Atelier E · et aussi</div>
   <h2>La voiture robot, et les projets EDU:BIT</h2>
   <div class="cols" style="grid-template-columns:1.3fr 1fr">
@@ -562,7 +476,7 @@ th{background:var(--g2)}
   <h1>Tout est en ligne</h1>
   <p>xseorkly.github.io/bxl/c2c3</p>
   <p style="font-size:22px">Diaporama · dossier complet · médiathèque · atelier collaboratif</p>
-  <p class="mt" style="font-size:18px">EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE · ressources : François Monnier (EMFE, Lycée français Anna de Noailles, Bucarest)</p>
+  <p class="mt" style="font-size:18px">EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p>
 </section>
 
 </div></div>
@@ -586,37 +500,6 @@ th{background:var(--g2)}
   <p>Les vidéos se chargent quand leur diapositive s'affiche. Pour imprimer le diaporama en PDF : Ctrl + P.</p>
   <p class="src">Cliquez pour fermer.</p></div></div>
 
-<script>
-const slides=[...document.querySelectorAll('.slide')];
-const stage=document.getElementById('stage');
-let cur=0;
-function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${s})`;}
-addEventListener('resize',fit);fit();
-slides.forEach((s,i)=>{const f=document.createElement('div');f.className='foot';f.innerHTML=`<span>Sciences et technologie C2-C3 · atelier</span><span>${i+1} / ${slides.length}</span>`;if(!s.classList.contains('title')&&!s.classList.contains('section'))s.appendChild(f);});
-function loadVideos(s,on){s.querySelectorAll('.video').forEach(v=>{
-  if(on&&!v.querySelector('iframe')){const id=v.dataset.yt;const f=document.createElement('iframe');
-    f.src=`https://www.youtube-nocookie.com/embed/${id}?rel=0`;f.title='Vidéo';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';v.innerHTML='';v.appendChild(f);
-    const a=document.createElement('a');a.href=`https://www.youtube.com/watch?v=${id}`;a.target='_blank';a.rel='noopener';a.textContent='Ouvrir sur YouTube ↗';a.style.cssText='position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;padding:4px 8px;border-radius:6px;text-decoration:none;z-index:2';v.appendChild(a);}
-  if(!on&&v.querySelector('iframe')){v.innerHTML='<div class="ph">Vidéo</div>';}
-});}
-function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(slides[cur]){slides[cur].classList.remove('active');loadVideos(slides[cur],false);}
-  cur=n;slides[cur].classList.add('active');loadVideos(slides[cur],true);
-  document.querySelector('#bar i').style.width=((cur+1)/slides.length*100)+'%';
-  const t=slides[cur].querySelector('h1,h2');document.getElementById('notes').innerHTML=`<b>Diapositive ${cur+1} · ${t?t.textContent:''}</b><br>`+(slides[cur].dataset.notes||'');
-  history.replaceState(null,'','#'+(cur+1));buildOverview();}
-function buildOverview(){const o=document.getElementById('overview');o.innerHTML='';slides.forEach((s,i)=>{const b=document.createElement('button');const k=s.querySelector('.kicker');const t=s.querySelector('h1,h2');b.innerHTML=`<small>${i+1}${k?' · '+k.textContent:''}</small>${t?t.textContent:''}`;if(i===cur)b.className='cur';b.onclick=()=>{go(i);o.classList.remove('on');};o.appendChild(b);});}
-function toggle(id){document.getElementById(id).classList.toggle('on');}
-function full(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('iframe'))return;
-  const k=e.key;if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1);}else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1);}
-  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(k==='n'||k==='N')toggle('notes');else if(k==='o'||k==='O')toggle('overview');else if(k==='f'||k==='F')full();else if(k==='?')toggle('help');else if(k==='Escape'){document.getElementById('overview').classList.remove('on');document.getElementById('help').classList.remove('on');}});
-document.getElementById('viewport').addEventListener('click',e=>{if(e.target.closest('a,button,iframe,.video'))return;go(cur+(e.clientX<innerWidth*0.3?-1:1));});
-let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null;});
-document.getElementById('b-prev').onclick=()=>go(cur-1);document.getElementById('b-next').onclick=()=>go(cur+1);
-document.getElementById('b-notes').onclick=()=>toggle('notes');document.getElementById('b-over').onclick=()=>toggle('overview');
-document.getElementById('b-full').onclick=full;document.getElementById('b-help').onclick=()=>toggle('help');document.getElementById('help').onclick=()=>toggle('help');
-slides.forEach(s=>loadVideos(s,false));
-go((parseInt(location.hash.slice(1))||1)-1);
-</script>
+<script src="assets/deck.js"></script>
 </body>
 </html>
