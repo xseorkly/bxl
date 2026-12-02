@@ -26,24 +26,73 @@ const CHAPEAUX = {
   vert:{nom:"Chapeau vert", role:"La créativité : idées nouvelles et alternatives", c:"#2E7D4F"}
 };
 
-/* Six fils conducteurs pour construire une séance interdisciplinaire */
+/* Projets transthématiques : une question de société qui traverse plusieurs thèmes du programme de SNT */
+const THEMES_SNT = ["Internet","Le Web","Les réseaux sociaux","Les données structurées et leur traitement","Localisation, cartographie et mobilité","Informatique embarquée et objets connectés","La photographie numérique"];
 const FILS = [
-  {q:"Qui décide de ce que je vois ?", theme:"Algorithmes et réseaux sociaux", disc:"SNT (recommandation), mathématiques (statistiques, graphes), documentaliste (bulles d'information), EMC ou philosophie (liberté de choix)", moment:"Chaque élève prédit ce que l'algorithme lui proposera, puis vérifie.", deck:"rs"},
-  {q:"Que sait-on de moi ?", theme:"Données personnelles", disc:"SNT (données, métadonnées), mathématiques (croisement, réidentification), SES ou EMC (droit), documentaliste (identité numérique), référent et DPO", moment:"Mettre à l'épreuve « je n'ai rien à cacher ».", deck:"rgpd"},
-  {q:"Mon téléphone : outil ou maître ?", theme:"Smartphone et attention", disc:"SVT (sommeil, attention), mathématiques (statistiques de temps d'écran), CPE (règle du lycée), philosophie ou lettres (liberté, dépendance), EPS", moment:"Distinguer corrélation et causalité dans un article sur les écrans.", deck:"tel"},
-  {q:"L'IA pense-t-elle à ma place ?", theme:"Délestage cognitif", disc:"Lettres (écriture), mathématiques (raisonnement), langues (traduction automatique), SNT (apprentissage d'une IA), documentaliste (sources, hallucinations)", moment:"Faire seul d'abord, puis corriger les erreurs d'une réponse d'IA.", deck:"ia"},
-  {q:"Combien pèse un clic ?", theme:"Numérique et environnement", disc:"Physique-chimie (énergie, puissance), SVT ou géographie (métaux, extraction), mathématiques (calcul d'empreinte), éco-délégués", moment:"Vérifier un chiffre qui circule sur les réseaux.", deck:"env"},
-  {q:"Vrai ou faux ? Comment je le sais ?", theme:"Désinformation et images", disc:"Histoire (critique des sources), documentaliste (vérification), SNT (image numérique, métadonnées), arts plastiques (fabrication d'une image), langues (presse étrangère)", moment:"Ajuster sa confiance selon la source et les preuves.", deck:"infox"}
+  {q:"Qui décide de ce que je vois ?", theme:"Algorithmes, information et réseaux sociaux",
+   themes:["Les réseaux sociaux","Le Web","Les données structurées et leur traitement"],
+   sp:"Deux élèves tapent la même recherche et ouvrent le même réseau social : ils ne voient pas les mêmes contenus. Pourquoi ?",
+   objectif:"Comprendre comment les moteurs de recherche et les réseaux sociaux classent et recommandent l'information, et ce que cela produit : bulles, polarisation, économie de l'attention.",
+   pourquoi:"Pour que l'élève sache que son fil est construit pour lui, par un calcul et pour un intérêt économique, et qu'il puisse choisir plutôt que subir.",
+   comment:["Comparer les résultats de deux comptes ou de deux moteurs sur une même recherche (Web)","Simuler un algorithme de recommandation sur papier, avec un graphe d'abonnés (réseaux sociaux)","Repérer les données qui nourrissent le calcul : clics, likes, temps de visionnage (données)","Débattre : un algorithme peut-il être neutre ?"],
+   production:"Un guide « Reprendre la main sur son fil », présenté aux autres classes de seconde.",
+   moment:"Chaque élève prédit ce que l'algorithme lui proposera, puis vérifie.",
+   disc:"Mathématiques (graphes, statistiques), documentaliste (information), EMC ou philosophie (liberté de choix)", deck:"rs"},
+  {q:"Que sait-on de moi ?", theme:"Données personnelles et traces",
+   themes:["Les données structurées et leur traitement","La photographie numérique","Localisation, cartographie et mobilité","Le Web"],
+   sp:"Une application de retouche photo gratuite demande l'accès à ta position, tes contacts et ta galerie. Qu'apprend-on de toi en une seule journée ?",
+   objectif:"Identifier les traces numériques d'une journée (métadonnées des photos, géolocalisation, cookies, données d'usage) et comprendre comment leur croisement dessine un profil.",
+   pourquoi:"Pour que l'élève mesure ce qu'il livre sans le savoir, connaisse ses droits (RGPD) et décide en connaissance de cause, sans paranoïa ni naïveté.",
+   comment:["Lire les métadonnées d'une photo : lieu, date, appareil (photographie numérique)","Retracer sur une carte les déplacements d'une journée fictive (localisation)","Observer les cookies d'un site avec les outils du navigateur (Web)","Croiser des données anodines dans un tableau pour reconstituer un profil (données structurées)"],
+   production:"La carte des traces d'une journée fictive et une demande d'accès à ses données (article 15 du RGPD).",
+   moment:"Mettre à l'épreuve l'argument « je n'ai rien à cacher ».",
+   disc:"Mathématiques (croisement, réidentification), SES ou EMC (droit), documentaliste (identité numérique), référent et DPO", deck:"rgpd"},
+  {q:"Mon téléphone : outil ou maître ?", theme:"Smartphone, capteurs et attention",
+   themes:["Informatique embarquée et objets connectés","Localisation, cartographie et mobilité","Les réseaux sociaux","Internet"],
+   sp:"Ton téléphone sait combien de pas tu fais, où tu dors et combien de temps tu passes sur chaque application. Qui profite de ces mesures, et qui décide de ton temps ?",
+   objectif:"Comprendre ce que mesurent les capteurs d'un smartphone, où partent ces données, et quels mécanismes retiennent l'attention (notifications, défilement infini).",
+   pourquoi:"Pour que l'élève passe de l'usage subi à l'usage choisi : comprendre le système qui capte son attention, c'est pouvoir s'en libérer.",
+   comment:["Explorer les capteurs du téléphone et ce qu'ils mesurent (informatique embarquée)","Relever son temps d'écran pendant une semaine, de façon anonyme, et l'analyser (données)","Identifier les données de localisation partagées par les applications (localisation)","Analyser les mécanismes de captation de l'attention (réseaux sociaux)"],
+   production:"Un carnet de bord anonyme de la classe et une règle d'usage co-construite, présentée au CVL.",
+   moment:"Distinguer corrélation et causalité dans un article sur les écrans.",
+   disc:"SVT (sommeil, attention), mathématiques (statistiques), CPE (règle du lycée), philosophie ou lettres (liberté, dépendance)", deck:"tel"},
+  {q:"L'IA pense-t-elle à ma place ?", theme:"Intelligence artificielle et délestage cognitif",
+   themes:["Les données structurées et leur traitement","La photographie numérique","Le Web"],
+   sp:"Une IA rédige en dix secondes un exposé parfait. Un élève le rend. A-t-il appris quelque chose ? Et si l'IA s'était trompée ?",
+   objectif:"Comprendre qu'une IA apprend à partir de données et prédit sans comprendre, qu'elle peut se tromper et reproduire des biais, et ce qu'on perd quand on lui délègue l'effort de penser.",
+   pourquoi:"Pour que l'élève utilise l'IA comme un outil qu'il contrôle, et non comme une béquille qui pense à sa place : réfléchir d'abord, l'IA ensuite.",
+   comment:["Entraîner un modèle de reconnaissance d'images, puis déséquilibrer les données pour créer un biais (données, photographie)","Comparer sa propre réponse à celle d'une IA et chercher ses erreurs","Vérifier les sources citées par une IA sur le Web (« hallucinations »)","Débattre : quel effort ne doit jamais être délégué ?"],
+   production:"Un protocole « humain contre IA » et une charte d'usage de l'IA rédigée par la classe.",
+   moment:"Faire seul d'abord, puis corriger les erreurs d'une réponse d'IA.",
+   disc:"Lettres (écriture), mathématiques (raisonnement), langues (traduction automatique), documentaliste (sources)", deck:"ia"},
+  {q:"Combien pèse un clic ?", theme:"Numérique et environnement",
+   themes:["Internet","Le Web","La photographie numérique","Informatique embarquée et objets connectés"],
+   sp:"Une vidéo en haute définition regardée sur ton téléphone : quel chemin parcourt-elle, et que consomme-t-elle, de la mine au data center ?",
+   objectif:"Rendre visible la matérialité du numérique (terminaux, réseaux, centres de données) et savoir où se concentrent les impacts : surtout dans la fabrication.",
+   pourquoi:"Pour que l'élève fonde ses choix sur des faits mesurés plutôt que sur la culpabilité ou les idées reçues, et sache quels gestes comptent vraiment.",
+   comment:["Retracer le trajet d'une donnée : câbles sous-marins, routeurs, centres de données (Internet)","Mesurer le poids d'une page web et de ses images (Web, photographie numérique)","Retracer le cycle de vie d'un smartphone ou d'un objet connecté (informatique embarquée)","Débattre de l'effet rebond"],
+   production:"Un inventaire du matériel du lycée et une campagne de sobriété menée avec les éco-délégués.",
+   moment:"Vérifier un chiffre qui circule sur les réseaux.",
+   disc:"Physique-chimie (énergie), SVT ou géographie (ressources), mathématiques (calcul d'empreinte), éco-délégués", deck:"env"},
+  {q:"Vrai ou faux ? Comment je le sais ?", theme:"Désinformation et images",
+   themes:["La photographie numérique","Le Web","Les réseaux sociaux","Localisation, cartographie et mobilité"],
+   sp:"Une photo choc circule sur les réseaux sociaux. Est-elle vraie, retouchée, sortie de son contexte, ou générée par une IA ?",
+   objectif:"Savoir vérifier une image et une information : métadonnées, recherche d'image inversée, géolocalisation, source, contexte, mécanismes de viralité.",
+   pourquoi:"Pour que l'élève ajuste sa confiance à la qualité des preuves, et ne devienne ni crédule, ni complotiste.",
+   comment:["Analyser une image : pixels, retouche, métadonnées (photographie numérique)","Remonter à la source avec une recherche d'image inversée (Web)","Géolocaliser une photo à partir d'indices visuels (localisation)","Comprendre pourquoi le faux circule plus vite que le vrai (réseaux sociaux)"],
+   production:"Une enquête de vérification publiée au CDI ou sur le site du lycée.",
+   moment:"Ajuster sa confiance selon la source et les preuves.",
+   disc:"Histoire (critique des sources), documentaliste (vérification), arts plastiques (image), langues (presse étrangère)", deck:"infox"}
 ];
 const GRILLE = [
-  ["La question pour les élèves","Quelle question de société vont-ils se poser ?"],
-  ["Ce qu'ils pensent déjà","Qu'est-ce qu'ils croient savoir, et comment le faire émerger ?"],
-  ["Les notions","Quelle notion de SNT, quelle notion de chacune de nos disciplines ?"],
+  ["La situation-problème","Quelle situation concrète, tirée de la vie des élèves, déclenche le questionnement ?"],
+  ["L'objectif","Qu'est-ce que les élèves doivent avoir compris à la fin du projet ?"],
+  ["Le pourquoi","Qu'est-ce que ça change pour eux, comme utilisateurs et comme citoyens ?"],
+  ["Les thèmes traversés","Quels thèmes du programme de SNT le projet traverse-t-il, et quelle notion dans chacun ?"],
   ["Le temps sans outil","À quel moment l'élève réfléchit-il seul, avant tout écran ou toute IA ?"],
   ["Les preuves","Qu'est-ce que les élèves mesurent, observent, vérifient eux-mêmes ?"],
   ["Le débat","Sur quels faits débattent-ils, avec quelles règles (six chapeaux, débat mouvant) ?"],
-  ["Qui fait quoi","Qu'est-ce que chaque discipline apporte, et à quel moment ?"],
-  ["La trace","Quelle production, pour quel public ?"],
+  ["La production","Quoi, pour quel public, avec qui (CDI, vie scolaire, autres disciplines) ?"],
   ["La preuve de progrès","Comment saurons-nous que leur esprit critique a progressé ?"]
 ];
 
@@ -155,17 +204,17 @@ const SEANCE = [
     notes:"Synthèse du chapeau bleu : relire les réponses des chapeaux blanc, noir, jaune et vert, puis faire voter. Le résultat rejoint les décisions d'équipe du bilan."}
  ]},
 
- {id:"seance", titre:"Construire une séance", duree:50, items:[
-   {t:"fils", id:"C0", court:"Six fils conducteurs", titre:"Six fils conducteurs pour construire une séance interdisciplinaire",
-    notes:"Présenter les six fils en 3 minutes. Chaque fil part d'une question posée aux élèves et réserve un moment où l'élève réfléchit seul avant tout outil."},
-   {t:"q", id:"C1", kind:"choix", court:"Choisir son fil", texte:"Quel fil conducteur voulez-vous travailler ?", options:FILS.map(f=>f.q),
-    notes:"Former des groupes de 3 ou 4 professeurs de disciplines différentes autour des fils les plus choisis."},
-   {t:"grille", id:"C2", court:"La grille en 9 questions", titre:"Construire la séance : 9 questions", duree:35,
-    notes:"35 minutes. Passer dans les groupes. Insister sur la question 4 (le temps sans outil) et la question 9 (comment saurons-nous que l'esprit critique a progressé ?)."},
-   {t:"q", id:"C3", kind:"texte", court:"Votre séance en une phrase", texte:"Votre séance en une phrase : titre, question posée aux élèves, disciplines.", aide:"Une réponse par groupe."},
-   {t:"info", id:"C4", court:"Le test croisé", titre:"Le test croisé · 15 minutes",
-    lignes:[["5 min","Le groupe A présente sa séance au groupe B, qui joue les élèves pendant les premières minutes"],["5 min","On inverse les rôles"],["5 min","Chaque groupe note une force, une question, une idée pour l'autre groupe"]]},
-   {t:"q", id:"C5", kind:"texte", court:"Ce que nous modifions", texte:"Après le test croisé : qu'est-ce que votre groupe va modifier ?", aide:"Une réponse par groupe."}
+ {id:"seance", titre:"Construire un projet transthématique", duree:50, items:[
+   {t:"fils", id:"C0", court:"Six projets transthématiques", titre:"Six projets transthématiques",
+    notes:"Présenter le principe en 2 minutes : un projet transthématique traverse plusieurs thèmes du programme de SNT autour d'une même question de société, au lieu de les traiter l'un après l'autre. Cliquer sur « Voir le projet » pour détailler la situation-problème, l'objectif, le pourquoi et le comment."},
+   {t:"q", id:"C1", kind:"choix", court:"Choisir son projet", texte:"Quel projet transthématique voulez-vous construire ?", options:FILS.map(f=>f.q),
+    notes:"Former des groupes de 3 ou 4 autour des projets les plus choisis, en mêlant les profils (SNT, autres disciplines, documentaliste, référent)."},
+   {t:"grille", id:"C2", court:"La grille en 9 questions", titre:"Construire le projet : 9 questions", duree:35,
+    notes:"35 minutes. Passer dans les groupes. Insister sur la situation-problème (question 1), les thèmes traversés (question 4), le temps sans outil (question 5) et la preuve de progrès (question 9)."},
+   {t:"q", id:"C3", kind:"texte", court:"Votre projet en une phrase", texte:"Votre projet en une phrase : titre, situation-problème, thèmes traversés.", aide:"Une réponse par groupe."},
+   {t:"info", id:"C4", court:"Le regard croisé", titre:"Le regard croisé · 15 minutes",
+    lignes:[["5 min","Le groupe A présente sa situation-problème au groupe B, qui réagit comme des élèves de seconde"],["5 min","On inverse les rôles"],["5 min","Chaque groupe note une force, une question, une idée pour l'autre groupe"]]},
+   {t:"q", id:"C5", kind:"texte", court:"Ce que nous modifions", texte:"Après le regard croisé : qu'est-ce que votre groupe va modifier dans son projet ?", aide:"Une réponse par groupe."}
  ]},
 
  {id:"bilan", titre:"Bilan", duree:15, items:[
@@ -176,7 +225,7 @@ const SEANCE = [
       {txt:"Les quatre thèmes ont la même structure : un système technique (algorithme de recommandation, traitement de données, chaîne de fabrication, modèle d'IA), des effets sur la société, et des choix possibles. La SNT apprend à voir le système derrière l'usage.", src:"Programme de SNT, BO 2019 : notions transversales (données, algorithmes, langages, machines) et rubriques « impacts »"},
       {txt:"Trois gestes professionnels reviennent partout : partir de la technique, faire mesurer par les élèves, débattre sur des faits. Le professeur reste neutre sur les choix de société, pas sur les faits.", src:"Synthèse des cadres de la séance : programme, CNIL, ADEME-Arcep, cadre d'usage de l'IA, CSEN"},
       {txt:"L'éducation au numérique n'est pas l'affaire d'un seul professeur : l'éducation aux médias et à l'information, la culture et la citoyenneté numériques concernent toutes les disciplines.", src:"Éduscol, éducation à la culture et à la citoyenneté numériques ; CLEMI, Les essentiels de l'EMI, 2025"}],
-    idees:["Un trinôme SNT, documentaliste, référent numérique dans chaque établissement","Les décisions d'équipe et les séances construites aujourd'hui, à présenter en conseil pédagogique","Un point d'étape dans trois mois, avec ce que chacun a testé"],
+    idees:["Un trinôme SNT, documentaliste, référent numérique dans chaque établissement","Les décisions d'équipe et les projets transthématiques construits aujourd'hui, à présenter en conseil pédagogique","Un point d'étape dans trois mois, avec ce que chacun a testé"],
     question:"Quelle est la première chose que vous ferez différemment lundi ?"},
    {t:"q", id:"B2", kind:"texte", court:"Mon engagement", texte:"Qu'est-ce que vous ferez différemment, dès la semaine prochaine ?", aide:"Une action réaliste, dans votre discipline ou votre fonction."},
    {t:"info", id:"FIN", court:"Merci", titre:"Merci !", texte:"Les ressources, les éléments de réponse et les synthèses restent en ligne sur la page Ressources."}

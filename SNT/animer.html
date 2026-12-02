@@ -113,7 +113,7 @@ table.canv td:first-child{font-weight:700;width:28%;color:var(--acc2)}
 .fils{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
 .fils .f{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .fils .f h3{margin:0;font-size:1.25rem}.fils .f .th{color:var(--acc);font-weight:700;font-size:.85rem;text-transform:uppercase}
-.fils .f p{margin:0;font-size:.98rem}.fils .f p b{color:var(--acc2)}
+.fils .f p{margin:0;font-size:.98rem}.fils .f .chips span{display:inline-block;background:#EAF2F6;color:var(--acc2);border-radius:999px;padding:2px 9px;margin:2px 2px 0 0;font-size:.8rem;font-weight:600}.fils .f p b{color:var(--acc2)}
 .fils .f button{align-self:flex-start;margin-top:auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;color:var(--acc2);font-weight:600}
 ol.grille{counter-reset:g;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px}
 ol.grille li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 56px;position:relative;font-size:1.08rem}
@@ -275,7 +275,7 @@ function render(){
     h+=`<h1 class="q">Bienvenue ! Flashez le QR code</h1><div class="big-qr"><div class="qr" id="qrA"></div><div><p>Gardez la page ouverte pendant toute la formation : les questions arriveront sur votre téléphone, une par une.</p><p>Votre prénom est facultatif.</p><p class="url">${esc(PURL)}</p><p class="count" id="count" style="display:inline-block">0 connecté</p></div></div>`;
     main.innerHTML=h+notesHTML(S); try{ new QRCode(document.getElementById("qrA"),{text:PURL,width:340,height:340}); }catch(e){}
   } else if(S.t==="fils"){
-    h+=`<h1 class="q" style="font-size:clamp(24px,2.6vw,38px)">${esc(S.titre)}</h1><div class="fils">${FILS.map((f,k)=>`<div class="f"><span class="th">${k+1} · ${esc(f.theme)}</span><h3>« ${esc(f.q)} »</h3><p><b>Disciplines :</b> ${esc(f.disc)}</p><p><b>Moment d'esprit critique :</b> ${esc(f.moment)}</p><button onclick="openDrawer('${f.deck}')">Aller plus loin</button></div>`).join("")}</div>`;
+    h+=`<h1 class="q" style="font-size:clamp(24px,2.6vw,38px)">${esc(S.titre)}</h1><p class="aide">Une question de société qui traverse plusieurs thèmes du programme de SNT, au lieu de les traiter l'un après l'autre. Chaque projet part d'une situation-problème tirée de la vie des élèves.</p><div class="fils">${FILS.map((f,k)=>`<div class="f"><span class="th">${k+1} · ${esc(f.theme)}</span><h3>« ${esc(f.q)} »</h3><p><b>Situation-problème :</b> ${esc(f.sp)}</p><p class="chips">${f.themes.map(t=>`<span>${esc(t)}</span>`).join("")}</p><button onclick="openDrawer('p${k}')">Voir le projet : objectif, pourquoi, comment</button></div>`).join("")}</div>`;
     main.innerHTML=h+filHTML(S)+notesHTML(S);
   } else if(S.t==="grille"){
     h+=`<h1 class="q" style="font-size:clamp(24px,2.6vw,38px)">${esc(S.titre)}</h1><div class="chosen" id="chosen"></div><ol class="grille">${GRILLE.map(g=>`<li><b>${esc(g[0])}</b>${esc(g[1])}</li>`).join("")}</ol>`;
@@ -364,6 +364,14 @@ async function refresh(){
 }
 setInterval(refresh, 4000);
 
+/* ---------- diaporamas générés pour chaque projet transthématique ---------- */
+FILS.forEach((f,k)=>{ DECKS["p"+k]={titre:"Projet : « "+f.q+" »", slides:[
+  {t:"La situation-problème", p:[f.sp, "La question de société : « "+f.q+" »"]},
+  {t:"L'objectif et le pourquoi", p:["Objectif : "+f.objectif, "Pour les élèves : "+f.pourquoi]},
+  {t:"Le comment", p:f.comment},
+  {t:"Les thèmes du programme traversés", p:[f.themes.join(" · "), "Qui peut contribuer : "+f.disc, "La SNT reste le cœur du projet ; les autres disciplines l'enrichissent."], s:["Programme de SNT, BO spécial n° 1 du 22 janvier 2019"]},
+  {t:"Production et esprit critique", p:["Production : "+f.production, "Moment d'esprit critique : "+f.moment, "Réfléchir d'abord, l'outil ensuite."]},
+  {fil:true}]}; });
 /* ---------- panneau « Aller plus loin » ---------- */
 const DR={open:false,deck:null,i:0}; const drawer=document.getElementById("drawer");
 function openRes(){ DR.mode="res"; DR.open=true; drawer.classList.add("on"); drawRes(); }
@@ -379,8 +387,9 @@ function drawRes(q){
 function drawResList(q){ const f=q.toLowerCase(); const cats=RESSOURCES.map(c=>({...c,items:c.items.filter(i=>!f||(i.n+" "+i.d+" "+i.s+" "+c.cat).toLowerCase().includes(f))})).filter(c=>c.items.length);
   document.getElementById("rl").innerHTML=cats.map(c=>`<div class="rcat"><h3>${esc(c.cat)}</h3>${c.items.map(i=>`<div class="ri">${i.s?`<small>${esc(i.s)}</small><br>`:""}<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.n)}</a><p>${esc(i.d)}</p></div>`).join("")}</div>`).join("")||"<p>Aucun résultat.</p>"; }
 document.getElementById("resbtn").onclick=()=>(DR.open&&DR.mode==="res")?closeDrawer():openRes();
-function decksHere(){ const ks=PLUS_PAR_TEMPS[STEPS[cur].temps.id]||["fil"]; return (DR.deck&&!ks.includes(DR.deck)&&DR.mode==="deck"&&DECKS[DR.deck])?[DR.deck,...ks]:ks; }
-function openDrawer(key){ DR.mode="deck"; const ks=decksHere(); DR.deck=key||(ks.includes(DR.deck)?DR.deck:ks[0]); DR.i=0; DR.open=true; drawer.classList.add("on"); drawD(); }
+function decksHere(){ if(DR.mode==="deck" && /^p\d$/.test(DR.deck||"")) return [DR.deck, FILS[+DR.deck.slice(1)].deck, "inter"];
+  const ks=PLUS_PAR_TEMPS[STEPS[cur].temps.id]||["fil"]; return (DR.deck&&!ks.includes(DR.deck)&&DR.mode==="deck"&&DECKS[DR.deck])?[DR.deck,...ks]:ks; }
+function openDrawer(key){ DR.mode="deck"; if(key) DR.deck=key; else if(/^p\d$/.test(DR.deck||"")) DR.deck=null; const ks=decksHere(); DR.deck=key||(ks.includes(DR.deck)?DR.deck:ks[0]); DR.i=0; DR.open=true; drawer.classList.add("on"); drawD(); }
 function closeDrawer(){ DR.open=false; drawer.classList.remove("on","wide"); document.getElementById("dwide").textContent="Projeter en grand"; }
 function dGo(i){ if(DR.mode==="res") return; const n=DECKS[DR.deck].slides.length; DR.i=Math.max(0,Math.min(n-1,i)); drawD(); }
 function drawD(){

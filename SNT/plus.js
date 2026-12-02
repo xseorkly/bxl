@@ -206,7 +206,12 @@ const DECKS = {
     "SNT : image numérique, métadonnées, diffusion sur les réseaux. Arts plastiques : fabriquer et retoucher une image.",
     "Langues : comparer la presse de plusieurs pays sur un même événement."]},
   {fil:true}]},
- inter:{titre:"Un projet interdisciplinaire : chacun a sa place", slides:[
+ inter:{titre:"Un projet commun : chacun a sa place", slides:[
+  {t:"Un projet transthématique", p:[
+    "Le programme de SNT compte sept thèmes, souvent traités l'un après l'autre.",
+    "Un projet transthématique les traverse autour d'une même question de société : par exemple, « Que sait-on de moi ? » mobilise les données, la photographie numérique, la localisation et le Web.",
+    "Chaque thème garde ses notions, mais l'élève comprend qu'elles décrivent un même monde numérique, avec ses effets sur la société."],
+   s:["Programme de SNT, BO spécial n° 1 du 22 janvier 2019 : sept thèmes, chacun avec ses « impacts sur les pratiques humaines »"]},
   {t:"La SNT n'appartient à personne", p:[
     "La SNT est souvent enseignée par des professeurs de mathématiques, mais plusieurs disciplines peuvent y intervenir.",
     "Le vademecum SNT-NSI consacre une partie aux liens entre la SNT et les autres disciplines.",
@@ -228,7 +233,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["fil","inter"], rs:["rs","tel"], rgpd:["rgpd"], env:["env"], ia:["ia"], pause:["fil"], debat:["chapeaux","ia","tel"], seance:["inter","rs","rgpd","tel","ia","env","infox"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["fil","inter"], rs:["rs","tel"], rgpd:["rgpd"], env:["env"], ia:["ia"], pause:["fil"], debat:["chapeaux","ia","tel"], seance:["inter","chapeaux"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",
@@ -237,6 +242,6 @@ const FIL_PAR_TEMPS = {
   env:"Mesurer avant de culpabiliser : des faits, puis des choix.",
   ia:"Réfléchir d'abord, l'IA ensuite : l'effort de pensée ne se délègue pas.",
   debat:"Séparer les faits, les émotions, les risques et les idées : c'est déjà de l'esprit critique.",
-  seance:"Chaque discipline apporte sa façon de penser : c'est ensemble qu'on forme l'esprit critique.",
+  seance:"Une question de société qui traverse le programme : l'élève relie les thèmes et réfléchit au lieu d'empiler des notions.",
   bilan:"Maître de l'outil, pas son esclave."
 };
