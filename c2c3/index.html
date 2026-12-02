@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Sciences et technologie C2-C3</title>
+<meta name="description" content="Atelier collaboratif : concevoir des projets interdisciplinaires en sciences et technologie aux cycles 2 et 3 (français, mathématiques, arts).">
+<style>
+  :root{
+    --bg:#f6f7f4; --card:#ffffff; --ink:#1d2a2a; --muted:#5d6b6b; --line:#dfe4e0;
+    --accent:#1f6f5c; --accent-soft:#e3f1ec; --warn:#a4561a; --warn-soft:#fbeee3;
+    --fr:#3a5fa8; --ma:#a8453a; --ar:#7a4fa3; --au:#5b6b2f;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{background:var(--accent);color:#fff;padding:14px 18px}
+  header h1{margin:0;font-size:1.15rem;font-weight:650}
+  header p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:2px;padding:0 8px}
+  nav button{flex:0 0 auto;border:0;background:none;padding:12px 12px;font:inherit;font-size:.9rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+  nav button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+  main{max-width:880px;margin:0 auto;padding:18px 14px 80px}
+  section[hidden]{display:none}
+  h2{font-size:1.25rem;margin:4px 0 4px}
+  h3{font-size:1.05rem;margin:22px 0 6px}
+  .lead{color:var(--muted);margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}
+  label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input[type=text],textarea,select{width:100%;font:inherit;padding:9px 10px;border:1px solid #c9d1cc;border-radius:8px;background:#fff;color:var(--ink)}
+  textarea{min-height:76px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:620px){.row{grid-template-columns:1fr}}
+  .btn{display:inline-block;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+  .btn.sec{background:var(--accent-soft);color:var(--accent)}
+  .btn.ghost{background:none;color:var(--accent);padding:6px 8px}
+  .btn:disabled{opacity:.5;cursor:default}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+  .status{font-size:.88rem;color:var(--muted)}
+  .banner{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:.88rem;margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{border:1px solid var(--line);background:#fafbf9;border-radius:999px;padding:4px 10px;font-size:.8rem;cursor:pointer;color:var(--ink)}
+  .chip:hover{border-color:var(--accent)}
+  .pont{border-left:4px solid var(--line);padding-left:12px;margin-top:6px}
+  .pont.fr{border-color:var(--fr)} .pont.ma{border-color:var(--ma)} .pont.ar{border-color:var(--ar)} .pont.au{border-color:var(--au)}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .step{counter-increment:s;position:relative;padding-left:40px}
+  .step::before{content:counter(s);position:absolute;left:0;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+  .checks label{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+  .grid-equipe{width:100%;border-collapse:collapse;font-size:.85rem}
+  .grid-equipe th,.grid-equipe td{border:1px solid var(--line);padding:4px;vertical-align:top}
+  .grid-equipe th{background:#f0f3f1;text-align:left}
+  .grid-equipe textarea{min-height:56px;font-size:.82rem;padding:5px;border-color:#e0e5e1}
+  .tablewrap{overflow-x:auto}
+  .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .post{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.92rem}
+  .post .who{font-size:.78rem;color:var(--muted);margin-bottom:4px}
+  .post p{margin:4px 0}
+  .tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+  .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .fiche{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 14px}
+  .fiche h3{margin:0 0 2px;font-size:1.15rem}
+  .fiche .meta{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+  .fiche dl{margin:0}
+  .fiche dt{font-weight:700;font-size:.85rem;margin-top:10px}
+  .fiche dd{margin:2px 0 0;white-space:pre-wrap}
+  .fiche .ponts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  @media (max-width:620px){.fiche .ponts{grid-template-columns:1fr}}
+  .fiche .ponts div{border-radius:8px;padding:8px 10px;background:#f7f8f6;white-space:pre-wrap;font-size:.9rem}
+  .fiche .ponts b{display:block;font-size:.8rem}
+  .crible{font-size:.85rem;margin-top:10px}
+  .retours{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px;font-size:.88rem}
+  .retours p{margin:4px 0}
+  .bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .bank .post button{margin-top:6px}
+  details summary{cursor:pointer;font-weight:600;color:var(--accent)}
+  footer{max-width:880px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:.8rem}
+  @media print{
+    header,nav,footer,.no-print,.banner,.filters,.actions,form,.retour-form{display:none!important}
+    body{background:#fff}
+    main{max-width:none;padding:0}
+    section{display:block!important}
+    section:not(#mur){display:none!important}
+    body.print-one .fiche:not(.to-print),body.print-one .post:not(.fiche){display:none!important}
+    .fiche{break-inside:avoid;border:1px solid #999}
+    .wall{display:block}
+    .post{break-inside:avoid;margin-bottom:8px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Faire vivre les sciences et la technologie, du CP au CM2</h1>
+  <p>Atelier collaboratif · projets interdisciplinaires sciences, français, mathématiques, arts</p>
+</header>
+
+<nav role="tablist" aria-label="Étapes de l'atelier" id="tabs"></nav>
+
+<main>
+  <div class="banner" id="mode-banner" hidden></div>
+
+  <!-- ACCUEIL -->
+  <section id="accueil" role="tabpanel">
+    <h2>Bienvenue</h2>
+    <p class="lead">Ce site accompagne les 2 heures d'atelier. Tout ce que vous écrivez s'affiche sur le mur commun, visible par tout le groupe.</p>
+    <div class="card">
+      <label for="groupe">Votre nom ou celui de votre groupe <span class="hint">(un prénom, une école, un nom d'équipe : pas d'adresse ni de donnée personnelle)</span></label>
+      <input type="text" id="groupe" maxlength="80" placeholder="Ex. : Équipe CE1 – Les Tilleuls">
+      <div class="actions"><button class="btn" id="go-start">Commencer</button><span class="status" id="groupe-status"></span></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Le déroulé</h3>
+      <ol>
+        <li><b>État des lieux</b> : ce que vous faites aujourd'hui (15 min)</li>
+        <li><b>Représentations</b> : c'est quoi, faire des sciences ? (20 min)</li>
+        <li><b>Besoins et envies</b> : vos lieux, votre matériel, vos idées (15 min)</li>
+        <li><b>Ateliers au choix</b> : concevoir un projet, réfléchir en équipe, ou s'informer (45 min)</li>
+        <li><b>Mur des projets</b> : partager, réagir, s'engager (25 min)</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1 PRATIQUES -->
+  <section id="pratiques" role="tabpanel" hidden>
+    <h2>1 · État des lieux</h2>
+    <p class="lead">Notez une activité de sciences ou de technologie menée récemment, et ce qui vous a freiné.</p>
+    <form class="card" id="f-pratique">
+      <label for="p-niveau">Niveau</label>
+      <select id="p-niveau"><option>CP</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option><option>Plusieurs niveaux</option></select>
+      <label for="p-activite">Une activité menée ce trimestre</label>
+      <textarea id="p-activite" required maxlength="600" placeholder="Ex. : plantations de haricots, observation de la germination"></textarea>
+      <label for="p-frein">Ce qui vous a freiné, ou vous freine pour en faire plus</label>
+      <textarea id="p-frein" maxlength="600" placeholder="Le temps, le matériel, la confiance, l'effectif…"></textarea>
+      <div class="actions"><button class="btn" type="submit">Envoyer sur le mur</button><span class="status"></span></div>
+    </form>
+  </section>
+
+  <!-- 2 REPRÉSENTATIONS -->
+  <section id="representations" role="tabpanel" hidden>
+    <h2>2 · Représentations</h2>
+    <p class="lead">Une phrase d'abord, puis votre position sur trois affirmations pour le débat mouvant.</p>
+    <form class="card" id="f-representation">
+      <label for="r-phrase">« Pour moi, faire des sciences à l'école, c'est… »</label>
+      <textarea id="r-phrase" required maxlength="400"></textarea>
+      <div id="r-affirmations"></div>
+      <div class="actions"><button class="btn" type="submit">Envoyer</button><span class="status"></span></div>
+    </form>
+    <div class="card" id="r-synthese"><h3 style="margin-top:0">Ce que pense le groupe</h3><div id="r-resultats" class="status">Les réponses s'afficheront ici.</div></div>
+    <details class="card"><summary>Le miroir : activité scientifique ou situation d'apprentissage ?</summary>
+      <p>Quatre questions pour vérifier qu'une activité fait apprendre (documents de François Monnier, d'après le programme 2026) :</p>
+      <ol><li>Quel problème les élèves cherchent-ils à résoudre ?</li><li>Quel savoir précis vise-t-on ?</li><li>À quel moment les élèves pensent-ils, et pas seulement font ?</li><li>Que retiendront-ils, et sous quelle forme ?</li></ol>
+      <p class="status">Réussir la manipulation n'est pas acquérir la connaissance : l'évaluation porte sur l'explication et la prévision.</p>
+    </details>
+  </section>
+
+  <!-- 3 BESOINS -->
+  <section id="besoins" role="tabpanel" hidden>
+    <h2>3 · Besoins et envies</h2>
+    <p class="lead">De quoi disposez-vous, et de quoi avez-vous envie ? Ces réponses aident à former les groupes.</p>
+    <form class="card" id="f-besoin">
+      <div class="row">
+        <div><label for="b-lieux">Lieux</label><textarea id="b-lieux" maxlength="500" placeholder="Cour, jardin, salle, couloir, quartier, sortie, particularités du pays d'accueil"></textarea></div>
+        <div><label for="b-materiel">Matériel</label><textarea id="b-materiel" maxlength="500" placeholder="Balances, piles, loupes, robots, micro:bit, imprimante 3D, élevage…"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label for="b-niveaux">Niveaux</label><textarea id="b-niveaux" maxlength="300" placeholder="Classe, double niveau, travail possible avec une autre classe"></textarea></div>
+        <div><label for="b-envies">Envies</label><textarea id="b-envies" maxlength="500" placeholder="Un thème, un objet, une question d'élève, un événement de l'année"></textarea></div>
+      </div>
+      <label for="b-contraintes">Contraintes</label>
+      <textarea id="b-contraintes" maxlength="400" placeholder="Temps, effectif, sécurité, budget"></textarea>
+      <div class="actions"><button class="btn" type="submit">Envoyer</button><span class="status"></span></div>
+    </form>
+  </section>
+
+  <!-- 4 ATELIERS -->
+  <section id="ateliers" role="tabpanel" hidden>
+    <h2>4 · Ateliers au choix</h2>
+    <p class="lead">Choisissez votre atelier. Les ateliers A et B se font en autonomie sur cette page.</p>
+    <div class="filters" id="atelier-choix">
+      <button type="button" data-at="A" aria-pressed="true">A · Concevoir un projet</button>
+      <button type="button" data-at="B" aria-pressed="false">B · Réfléchir en équipe</button>
+      <button type="button" data-at="N" aria-pressed="false">C · D · E · Notes</button>
+    </div>
+
+    <!-- A -->
+    <form id="f-projet" data-atelier="A">
+      <div class="card">
+        <div class="row">
+          <div><label for="pj-titre">Titre du projet</label><input type="text" id="pj-titre" required maxlength="120" placeholder="Ex. : Le robot jardinier"></div>
+          <div><label for="pj-niveau">Niveau visé</label><select id="pj-niveau"><option>CP</option><option>CE1</option><option>CE2</option><option selected>CM1</option><option>CM2</option><option>Cycle 2</option><option>Cycle 3</option></select></div>
+        </div>
+        <p class="status">Besoin d'une idée ? Ouvrez l'onglet <b>Banque</b> et cliquez sur « Utiliser ».</p>
+      </div>
+      <ol class="steps">
+        <li class="step card">
+          <h3 style="margin-top:0">Situation déclenchante</h3>
+          <label for="pj-situation">Ce qui va surprendre ou intriguer les élèves <span class="hint">(un objet, un défi, une question, une observation)</span></label>
+          <textarea id="pj-situation" required maxlength="800"></textarea>
+        </li>
+        <li class="step card">
+          <h3 style="margin-top:0">Problème et savoir</h3>
+          <label for="pj-probleme">La question que les élèves vont chercher à résoudre</label>
+          <textarea id="pj-probleme" required maxlength="500"></textarea>
+          <div class="row">
+            <div><label for="pj-domaine">Domaine du programme 2026</label>
+              <select id="pj-domaine">
+                <option>La matière (mesures, électricité, mouvements, signaux)</option>
+                <option>Les êtres vivants dans leur environnement</option>
+                <option>Le corps humain et la santé</option>
+                <option>Les objets techniques au cœur de la société</option>
+              </select></div>
+            <div><label for="pj-objectif">Objectif d'apprentissage visé</label><textarea id="pj-objectif" maxlength="500" placeholder="Ce que les élèves sauront à la fin et ne savaient pas avant"></textarea></div>
+          </div>
+        </li>
+        <li class="step card">
+          <h3 style="margin-top:0">Les ponts</h3>
+          <p class="status">Cliquez sur une suggestion pour l'ajouter, puis précisez.</p>
+          <div class="pont fr"><label for="pj-fr">Français <span class="hint">(oral, écrit, lexique, grammaire, lecture)</span></label><textarea id="pj-fr" maxlength="900"></textarea><div class="chips" data-for="pj-fr"></div></div>
+          <div class="pont ma"><label for="pj-ma">Mathématiques <span class="hint">(grandeurs et mesures, géométrie, données, nombres)</span></label><textarea id="pj-ma" maxlength="900"></textarea><div class="chips" data-for="pj-ma"></div></div>
+          <div class="pont ar"><label for="pj-ar">Arts <span class="hint">(arts plastiques, éducation musicale)</span></label><textarea id="pj-ar" maxlength="900"></textarea><div class="chips" data-for="pj-ar"></div></div>
+          <div class="pont au"><label for="pj-au">Autres <span class="hint">(EPS, histoire-géographie, EMC, numérique)</span></label><textarea id="pj-au" maxlength="700"></textarea><div class="chips" data-for="pj-au"></div></div>
+        </li>
+        <li class="step card">
+          <h3 style="margin-top:0">Déroulé et trace</h3>
+          <div class="row">
+            <div><label for="pj-seances">Nombre de séances</label><input type="text" id="pj-seances" maxlength="20" placeholder="Ex. : 6"></div>
+            <div><label for="pj-materiel">Matériel</label><input type="text" id="pj-materiel" maxlength="300"></div>
+          </div>
+          <label for="pj-deroule">Les grandes étapes</label>
+          <textarea id="pj-deroule" maxlength="1200" placeholder="1. … 2. … 3. …"></textarea>
+          <label for="pj-trace">Ce que les élèves garderont, et comment on vérifie qu'ils ont appris</label>
+          <textarea id="pj-trace" maxlength="700"></textarea>
+        </li>
+        <li class="step card">
+          <h3 style="margin-top:0">Le crible des 4 questions</h3>
+          <div class="checks" id="pj-crible">
+            <label><input type="checkbox" value="probleme"> Les élèves ont un vrai problème à résoudre.</label>
+            <label><input type="checkbox" value="savoir"> Le savoir visé est précis et identifié.</label>
+            <label><input type="checkbox" value="pensent"> On sait à quel moment les élèves pensent, et pas seulement font.</label>
+            <label><input type="checkbox" value="trace"> On sait ce qu'ils retiendront, et sous quelle forme.</label>
+          </div>
+        </li>
+      </ol>
+      <div class="card actions">
+        <button class="btn sec" type="button" id="pj-apercu">Voir la fiche</button>
+        <button class="btn" type="submit">Enregistrer sur le mur</button>
+        <button class="btn ghost" type="button" id="pj-nouveau">Nouveau projet</button>
+        <span class="status" id="pj-status"></span>
+      </div>
+      <div id="pj-preview"></div>
+    </form>
+
+    <!-- B -->
+    <form id="f-equipe" data-atelier="B" hidden>
+      <div class="card">
+        <p class="lead" style="margin:0">La méthode en 4 étapes : <b>cartographier</b> les domaines, <b>répartir</b> sur les 5 périodes, <b>articuler</b> avec le français et les maths, <b>programmer</b> les temps forts.</p>
+        <div class="row">
+          <div><label for="eq-ecole">École ou équipe</label><input type="text" id="eq-ecole" maxlength="100"></div>
+          <div><label for="eq-cycle">Cycle et niveau</label><input type="text" id="eq-cycle" maxlength="60" placeholder="Ex. : Cycle 2, CE1"></div>
+        </div>
+      </div>
+      <div class="card tablewrap">
+        <h3 style="margin-top:0">Cartographier et répartir</h3>
+        <table class="grid-equipe" id="eq-grille"></table>
+      </div>
+      <div class="card">
+        <label for="eq-articuler">Articuler : les rencontres avec les progressions de français et de maths</label>
+        <textarea id="eq-articuler" maxlength="900" placeholder="Ex. : P2 masses en maths et en sciences ; P3 écrit documentaire sur les oiseaux"></textarea>
+        <label for="eq-temps">Programmer : un ou deux temps forts communs, le matériel à mutualiser</label>
+        <textarea id="eq-temps" maxlength="700"></textarea>
+        <div class="actions"><button class="btn" type="submit">Enregistrer sur le mur</button><span class="status"></span></div>
+      </div>
+    </form>
+
+    <!-- C D E -->
+    <form id="f-note" class="card" data-atelier="N" hidden>
+      <label for="n-atelier">Atelier suivi</label>
+      <select id="n-atelier">
+        <option>C · Comprendre les programmes 2026</option>
+        <option>D · NIRD et Nuit du Code</option>
+        <option>E · micro:bit, REKA:BIT, EDU:BIT</option>
+        <option>Présentation du projet « Le Monstre »</option>
+      </select>
+      <label for="n-repere">Ce que je retiens</label>
+      <textarea id="n-repere" required maxlength="900"></textarea>
+      <label for="n-intention">Ce que j'aimerais essayer dans ma classe</label>
+      <textarea id="n-intention" maxlength="600"></textarea>
+      <div class="actions"><button class="btn" type="submit">Envoyer</button><span class="status"></span></div>
+    </form>
+  </section>
+
+  <!-- 5 MUR -->
+  <section id="mur" role="tabpanel" hidden>
+    <h2>5 · Le mur commun</h2>
+    <p class="lead no-print">Toutes les contributions du groupe. Le mur se met à jour automatiquement.</p>
+    <div class="filters" id="mur-filtres"></div>
+    <div class="actions no-print" style="margin-top:0">
+      <button class="btn sec" type="button" id="mur-refresh">Actualiser</button>
+      <button class="btn sec" type="button" id="mur-print">Imprimer ou exporter en PDF</button>
+      <span class="status" id="mur-status"></span>
+    </div>
+    <div id="mur-contenu" style="margin-top:14px"></div>
+  </section>
+
+  <!-- BANQUE -->
+  <section id="banque" role="tabpanel" hidden>
+    <h2>Banque de situations déclenchantes</h2>
+    <p class="lead">Tirées des séquences présentées par François Monnier (programme 2026), des projets micro:bit et du projet « Le Monstre ». Cliquez sur « Utiliser » pour démarrer une fiche.</p>
+    <div class="filters" id="banque-filtres">
+      <button type="button" data-c="C2" aria-pressed="true">Cycle 2</button>
+      <button type="button" data-c="C3" aria-pressed="false">Cycle 3</button>
+    </div>
+    <div class="bank" id="banque-liste"></div>
+  </section>
+</main>
+
+<footer>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE · Ressources : programmes de sciences et technologie (BO n° 24 du 11 juin 2026), webinaires de François Monnier (EMFE). Aucune donnée personnelle n'est demandée.</footer>
+
+<script>
+/* ====== CONFIGURATION ======
+   Collez ici l'URL de l'application Web Apps Script (voir README).
+   Laissée vide, la page fonctionne en mode local (cet appareil seulement). */
+const SCRIPT_URL = '';
+const REFRESH_MS = 20000;
+
+/* ====== DONNÉES DE RÉFÉRENCE ====== */
+const ONGLETS = [
+  ['accueil','Accueil'],['pratiques','1 · Pratiques'],['representations','2 · Représentations'],
+  ['besoins','3 · Besoins'],['ateliers','4 · Ateliers'],['mur','5 · Mur'],['banque','Banque']
+];
+const AFFIRMATIONS = [
+  'Si les élèves manipulent, ils apprennent.',
+  'La technologie, c’est fabriquer des objets.',
+  'Les sciences prennent du temps au français et aux maths.'
+];
+const SUGGESTIONS = {
+  'pj-fr': ['Débat oral : prévoir avant d’essayer','Carnet d’expériences daté','Écrire un protocole','Notice de fabrication','Portrait ou description précise','Lexique : langue courante / langue scientifique','Connecteurs : parce que, donc, si… alors','Lettre argumentée','Lecture documentaire','Présentation orale aux autres classes'],
+  'pj-ma': ['Mesurer des longueurs (mm, cm, m)','Masses : comparer, peser, convertir g/kg','Durées : chronométrer, instant / durée','Tableau de mesures','Diagramme en barres ou graphique','Figures planes et solides','Patron d’un cube ou d’un pavé','Repérage sur un plan ou un quadrillage','Proportionnalité (coût, quantités)','Grands nombres, frise à l’échelle'],
+  'pj-ar': ['Dessin d’observation légendé','Maquette ou volume','Photographie de l’expérience','Théâtre d’ombres','Affiche scientifique','Sculpture ou automate','Instrument de musique fabriqué','Mise en couleur, choix des matériaux','Exposition et cartels','Œuvre d’artiste en référence'],
+  'pj-au': ['EPS : mesurer une course, un saut, le pouls','Histoire : histoire des sciences, frise','Géographie : plan, climat, risque local','EMC : règles, sécurité, agir pour l’environnement','Numérique : programmer un robot ou une micro:bit','Sciences participatives (Vigie-Nature École)']
+};
+const DOMAINES_EQUIPE = ['La matière (mesures, électricité, mouvements, signaux)','Les êtres vivants dans leur environnement','Le corps humain et la santé','Les objets techniques au cœur de la société'];
+const BANQUE = [
+  // Cycle 2
+  {c:'C2',n:'CP',d:'La matière',t:'Le plus gros est-il toujours le plus lourd ?',s:'Comparer des objets volumineux mais légers (polystyrène) et petits mais lourds (bille en verre). Voter avant de peser.',p:'Comparatifs plus lourd que, plus léger que · Ranger des masses à la balance'},
+  {c:'C2',n:'CP',d:'Les êtres vivants',t:'Vivant, non vivant… ou fabriqué par un vivant ?',s:'Trier un nid, du lait, des œufs, de la laine, une plume, un caillou.',p:'Justifier un tri à l’oral · Trier et catégoriser'},
+  {c:'C2',n:'CP',d:'Les objets techniques',t:'D’où vient mon pull ?',s:'Retrouver le chemin de la laine de mouton jusqu’au pull ; bois brut et cuillère ; argile et tuile.',p:'Chaîne en images légendée · Ordonner des étapes · Tissage'},
+  {c:'C2',n:'CE1',d:'La matière',t:'Que devient l’eau quand elle gèle ?',s:'Une bouteille d’eau oubliée au congélateur est déformée. Le volume a-t-il changé ? Et la masse ?',p:'Peser avant et après · Marquer un niveau · Protocole dicté'},
+  {c:'C2',n:'CE1',d:'Les êtres vivants',t:'De quoi une plante a-t-elle besoin pour grandir ?',s:'Cultiver des plants avec ou sans eau, avec ou sans lumière, et un témoin.',p:'Carnet d’observation daté · Mesurer, tableau · Dessin d’observation'},
+  {c:'C2',n:'CE1',d:'Les êtres vivants',t:'Quels oiseaux vivent près de l’école, et comment les aider ?',s:'Observer et compter les oiseaux, puis installer une mangeoire ou un nichoir (projet Piafs de ma rue).',p:'Fiche d’identité · Plan de l’école · Dire ses émotions face à la nature'},
+  {c:'C2',n:'CE1',d:'Les objets techniques',t:'Comment éclairer la rue de notre maquette ?',s:'Construire un circuit avec interrupteur dans une maquette de lampadaire.',p:'Notice de montage · Maquette de rue en arts plastiques'},
+  {c:'C2',n:'CE1',d:'Les objets techniques',t:'Comment guider le robot jusqu’à l’école ?',s:'Un robot de plancher doit rejoindre l’école sur un quadrillage.',p:'Consignes précises, gauche/droite · Quadrillage et déplacements'},
+  {c:'C2',n:'CE2',d:'La matière',t:'Notre sablier mesure-t-il toujours la même durée ?',s:'Fabriquer des sabliers avec deux bouteilles, faire varier un paramètre à la fois.',p:'Formuler une loi · Durées en secondes · Minuteurs pour l’EPS · Clepsydre'},
+  {c:'C2',n:'CE2',d:'Les êtres vivants',t:'La chenille grandit-elle comme nous ?',s:'Élever des chenilles et les mesurer chaque jour.',p:'Carnet d’élevage · Graphique en bâtons · Dessins datés de la métamorphose'},
+  {c:'C2',n:'CE2',d:'Les êtres vivants',t:'Le sol de l’école est-il vivant ?',s:'Prélever de la litière et la placer sous une lampe (appareil de Berlèse).',p:'Fiches d’identité · Compter, classer · Vigie-Nature École'},
+  {c:'C2',n:'CE2',d:'Les objets techniques',t:'Que cache une lampe de poche ?',s:'Démonter puis remonter une lampe de poche, chercher une panne.',p:'Notice photo de remontage · Ordonner des étapes · Comparer des lampes'},
+  {c:'C2',n:'CP-CE2',d:'Les objets techniques',t:'Le Monstre (version cycle 2)',s:'Décrire un monstre (dicté à l’adulte au CP), le dessiner, puis le fabriquer en pâte à modeler ou en assemblant des solides.',p:'Portrait, adjectifs de forme et de couleur · Carré, rectangle, triangle, rond ; cube, boule, pavé · Volume et couleur'},
+  // Cycle 3
+  {c:'C3',n:'CM1',d:'La matière',t:'Peut-on dissoudre autant de sel qu’on veut ?',s:'Ajouter du sel dans 100 mL d’eau, cuillère après cuillère. Les résultats des groupes diffèrent.',p:'Fondre ≠ dissoudre · Mesures, écarts entre groupes, protocole commun'},
+  {c:'C3',n:'CM1',d:'La matière',t:'De quoi dépend la taille de l’ombre ?',s:'Défi : faire apparaître un dragon géant avec une petite figurine.',p:'« Plus… plus… » · Mesurer des longueurs · Théâtre d’ombres'},
+  {c:'C3',n:'CM1',d:'La matière',t:'Comment mesurer le trajet de notre voiture ?',s:'Deux petites voitures descendent une rampe : laquelle va le plus loin, le plus longtemps ?',p:'Instant / durée · Mesure et variabilité · EPS : course et saut'},
+  {c:'C3',n:'CM1',d:'Les objets techniques',t:'Pourquoi tant d’objets pour boire ?',s:'Verre, gourde, poche à eau, perfusion : chaque groupe défend un objet dans un contexte.',p:'Défendre un choix à l’oral · Frise chronologique · Design d’une gourde'},
+  {c:'C3',n:'CM1',d:'Les objets techniques',t:'Pourquoi le bouchon du stylo est-il percé ?',s:'Observer un stylo à bille démonté et chercher la fonction de chaque partie.',p:'Croquis légendé · Recherche documentaire · Transfert au casque de vélo'},
+  {c:'C3',n:'CM1',d:'Les êtres vivants',t:'La chauve-souris : cousine du moineau ou du chat ?',s:'Voter, puis classer six animaux selon ce qu’ils ont, et non ce qu’ils font.',p:'Ensembles emboîtés · Dessin d’observation de squelettes'},
+  {c:'C3',n:'CM1',d:'Le corps humain',t:'Peut-on croire tout ce que l’on voit ?',s:'Une illusion d’optique : quel segment est le plus long ? Voter, puis mesurer.',p:'Décrire ce qu’on ressent · Mesurer pour vérifier · Art optique'},
+  {c:'C3',n:'CM1',d:'Les êtres vivants',t:'Fait-il vraiment plus froid aujourd’hui qu’hier ?',s:'Comparer deux thermomètres, l’un au soleil, l’autre à l’ombre.',p:'Bulletin météo · Relevés et graphiques · Climat local · micro:bit station météo'},
+  {c:'C3',n:'CM2',d:'Les êtres vivants',t:'Les humains ont-ils connu les dinosaures ?',s:'Une affiche de film montre des humains préhistoriques fuyant un tyrannosaure.',p:'Lettre au réalisateur · Grands nombres, frise de 46 m · Histoire'},
+  {c:'C3',n:'CM2',d:'Les objets techniques',t:'Notre pont en papier peut-il porter 2 kg ?',s:'Franchir 50 cm avec un nombre limité de feuilles.',p:'Analyse critique écrite · Masse, charge par feuille · Ponts célèbres'},
+  {c:'C3',n:'CM2',d:'Les êtres vivants',t:'Notre cour peut-elle accueillir plus de vivant ?',s:'Poser des planches dans la cour et compter les escargots (Opération escargots).',p:'Vérifier les sources, podcast · Données et comparaison de zones · Exposition'},
+  {c:'C3',n:'CM2',d:'Les êtres vivants',t:'La Terre tremble : peut-on s’en protéger ?',s:'Images sobres d’un séisme proche du pays d’accueil ; maquette planches et élastique.',p:'Consignes de sécurité · Géographie : risque local · Table vibrante'},
+  {c:'C3',n:'CM2',d:'Les objets techniques',t:'Comment le robot évite-t-il les obstacles ?',s:'Observer un robot à capteurs en mode explorateur, puis écrire sa règle.',p:'Si… alors… · Journal de tests · Repérage'},
+  {c:'C3',n:'CM1-CM2',d:'Les objets techniques',t:'Le Monstre (texte → objet 3D)',s:'Écrire le portrait d’un monstre, le dessiner, repérer figures et solides, le modéliser sur Tinkercad et l’imprimer en 3D (moins de 4 × 4 × 6 cm, moins de 5 g).',p:'Décrire, expansions du nom, accords · Figures planes, solides, mm/cm, g, coût · Ressemblance, volume, couleur, exposition'},
+  {c:'C3',n:'CM1',d:'Le corps humain',t:'Le moniteur de bruit de la classe (EDU:BIT)',s:'Pourquoi a-t-on du mal à se concentrer après la récréation ? Mesurer le bruit avec le capteur de son.',p:'Règles de vie (EMC) · Relevés, seuils, graphique · Intensité sonore'},
+  {c:'C3',n:'CM1',d:'Les objets techniques',t:'Le feu tricolore et le bouton piéton (EDU:BIT)',s:'Comment traverser la rue devant l’école en sécurité ?',p:'Notice · Durées · Maquette de carrefour · Sécurité routière'},
+  {c:'C3',n:'CM1-CM2',d:'Les êtres vivants',t:'Le robot jardinier (REKA:BIT)',s:'Qui arrose nos plantations pendant les vacances ? Capteur d’humidité et pompe.',p:'Carnet d’observation · Mesures et graphique · Personnage en carton'},
+  {c:'C3',n:'CM2',d:'Les objets techniques',t:'La barrière de parking (REKA:BIT)',s:'Comment le parking sait-il quand ouvrir ? Servomoteur et LED.',p:'Cahier des charges · Angles, mesures · Maquette et design'}
+];
+
+/* ====== OUTILS ====== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2));
+function store(k, v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+const groupe = () => ($('#groupe').value.trim() || store('atelier-groupe') || 'Anonyme');
+function setStatus(form, msg){ const s = form.querySelector('.status'); if(s) s.textContent = msg; }
+
+/* ====== STOCKAGE : Google Sheet ou local ====== */
+const api = {
+  async list(){
+    if(!SCRIPT_URL){ return store('atelier-contribs') || []; }
+    const r = await fetch(SCRIPT_URL, {cache:'no-store'});
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.erreur || 'lecture impossible');
+    return j.contributions;
+  },
+  async save(type, donnees, id){
+    const c = {id: id || uid(), type, groupe: groupe(), donnees};
+    if(!SCRIPT_URL){
+      const all = store('atelier-contribs') || [];
+      const i = all.findIndex(x => x.id === c.id);
+      const row = {...c, date: new Date().toISOString()};
+      if(i >= 0) all[i] = row; else all.push(row);
+      store('atelier-contribs', all);
+      return c.id;
+    }
+    const r = await fetch(SCRIPT_URL, {method:'POST', body: JSON.stringify(c)}); // text/plain : pas de pré-requête CORS
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.erreur || 'enregistrement impossible');
+    mesIds.add(j.id); store('atelier-mes-ids', [...mesIds]);
+    return j.id;
+  }
+};
+const mesIds = new Set(store('atelier-mes-ids') || []);
+
+/* ====== NAVIGATION ====== */
+function buildTabs(){
+  const nav = $('#tabs');
+  ONGLETS.forEach(([id, nom]) => {
+    const b = document.createElement('button');
+    b.textContent = nom; b.setAttribute('role','tab'); b.dataset.tab = id;
+    b.addEventListener('click', () => showTab(id));
+    nav.appendChild(b);
+  });
+}
+function showTab(id){
+  $$('main > section').forEach(s => s.hidden = s.id !== id);
+  $$('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+  location.hash = id;
+  if(id === 'mur' || id === 'representations') refresh();
+  window.scrollTo({top:0});
+}
+
+/* ====== FORMULAIRES SIMPLES ====== */
+async function submitSimple(form, type, data){
+  const btn = form.querySelector('button[type=submit]');
+  btn.disabled = true; setStatus(form, 'Envoi…');
+  try{ await api.save(type, data); form.reset(); setStatus(form, 'Merci, c’est sur le mur.'); }
+  catch(e){ setStatus(form, 'Échec de l’envoi : ' + e.message); }
+  finally{ btn.disabled = false; }
+}
+function wireSimpleForms(){
+  $('#f-pratique').addEventListener('submit', e => { e.preventDefault();
+    submitSimple(e.target, 'pratique', {niveau: $('#p-niveau').value, activite: $('#p-activite').value.trim(), frein: $('#p-frein').value.trim()}); });
+  $('#f-representation').addEventListener('submit', e => { e.preventDefault();
+    const votes = AFFIRMATIONS.map((_, i) => (e.target.querySelector(`input[name=aff${i}]:checked`) || {}).value || '');
+    submitSimple(e.target, 'representation', {phrase: $('#r-phrase').value.trim(), votes}); });
+  $('#f-besoin').addEventListener('submit', e => { e.preventDefault();
+    const d = {}; ['lieux','materiel','niveaux','envies','contraintes'].forEach(k => d[k] = $('#b-'+k).value.trim());
+    submitSimple(e.target, 'besoin', d); });
+  $('#f-note').addEventListener('submit', e => { e.preventDefault();
+    submitSimple(e.target, 'note', {atelier: $('#n-atelier').value, repere: $('#n-repere').value.trim(), intention: $('#n-intention').value.trim()}); });
+  $('#f-equipe').addEventListener('submit', e => { e.preventDefault();
+    const grille = DOMAINES_EQUIPE.map((_, i) => [1,2,3,4,5].map(p => $(`#eq-${i}-${p}`).value.trim()));
+    submitSimple(e.target, 'equipe', {ecole: $('#eq-ecole').value.trim(), cycle: $('#eq-cycle').value.trim(), grille, articuler: $('#eq-articuler').value.trim(), temps: $('#eq-temps').value.trim()}); });
+}
+function buildAffirmations(){
+  $('#r-affirmations').innerHTML = AFFIRMATIONS.map((a, i) => `
+    <label>${esc(a)}</label>
+    <div class="checks" style="display:flex;gap:16px">
+      <label><input type="radio" name="aff${i}" value="accord"> D'accord</label>
+      <label><input type="radio" name="aff${i}" value="desaccord"> Pas d'accord</label>
+      <label><input type="radio" name="aff${i}" value="nuance"> Ça dépend</label>
+    </div>`).join('');
+}
+function buildEquipeGrid(){
+  const head = '<tr><th>Domaine</th>' + [1,2,3,4,5].map(p => `<th>P${p}</th>`).join('') + '</tr>';
+  const rows = DOMAINES_EQUIPE.map((d, i) => `<tr><th>${esc(d)}</th>` + [1,2,3,4,5].map(p => `<td><textarea id="eq-${i}-${p}" maxlength="200" aria-label="${esc(d)}, période ${p}"></textarea></td>`).join('') + '</tr>').join('');
+  $('#eq-grille').innerHTML = head + rows;
+}
+
+/* ====== ATELIER A : FICHE PROJET ====== */
+let projetId = null;
+const CHAMPS = ['titre','niveau','situation','probleme','domaine','objectif','fr','ma','ar','au','seances','materiel','deroule','trace'];
+function lireProjet(){
+  const d = {}; CHAMPS.forEach(k => d[k] = $('#pj-'+k).value.trim());
+  d.crible = $$('#pj-crible input:checked').map(i => i.value);
+  return d;
+}
+function remplirProjet(d, id){
+  CHAMPS.forEach(k => { if(d[k] !== undefined) $('#pj-'+k).value = d[k]; });
+  $$('#pj-crible input').forEach(i => i.checked = (d.crible || []).includes(i.value));
+  projetId = id || null;
+  $('#pj-status').textContent = id ? 'Vous modifiez un projet déjà enregistré.' : '';
+}
+function ficheHTML(d, meta){
+  const cr = ['probleme','savoir','pensent','trace'];
+  const libel = {probleme:'Un vrai problème',savoir:'Un savoir précis',pensent:'Les élèves pensent',trace:'Une trace'};
+  return `<article class="fiche" data-id="${esc(meta.id||'')}">
+    <h3>${esc(d.titre || 'Projet sans titre')}</h3>
+    <div class="meta">${esc(d.niveau)} · ${esc(d.domaine)} · ${esc(meta.groupe || groupe())}${d.seances ? ' · ' + esc(d.seances) + ' séances' : ''}</div>
+    <dl>
+      <dt>Situation déclenchante</dt><dd>${esc(d.situation)}</dd>
+      <dt>Problème</dt><dd>${esc(d.probleme)}</dd>
+      ${d.objectif ? `<dt>Objectif d'apprentissage</dt><dd>${esc(d.objectif)}</dd>` : ''}
+    </dl>
+    <div class="ponts">
+      <div style="border-left:4px solid var(--fr)"><b>Français</b>${esc(d.fr) || '—'}</div>
+      <div style="border-left:4px solid var(--ma)"><b>Mathématiques</b>${esc(d.ma) || '—'}</div>
+      <div style="border-left:4px solid var(--ar)"><b>Arts</b>${esc(d.ar) || '—'}</div>
+      <div style="border-left:4px solid var(--au)"><b>Autres</b>${esc(d.au) || '—'}</div>
+    </div>
+    <dl>
+      ${d.materiel ? `<dt>Matériel</dt><dd>${esc(d.materiel)}</dd>` : ''}
+      ${d.deroule ? `<dt>Déroulé</dt><dd>${esc(d.deroule)}</dd>` : ''}
+      ${d.trace ? `<dt>Trace et évaluation</dt><dd>${esc(d.trace)}</dd>` : ''}
+    </dl>
+    <div class="crible">Crible : ${cr.map(c => (d.crible||[]).includes(c) ? '✔ ' + libel[c] : '○ ' + libel[c]).join(' · ')}</div>
+    ${meta.footer || ''}
+  </article>`;
+}
+function wireProjet(){
+  $$('#f-projet .chips').forEach(box => {
+    const cible = box.dataset.for;
+    (SUGGESTIONS[cible] || []).forEach(s => {
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = s;
+      c.addEventListener('click', () => { const t = $('#'+cible); t.value = (t.value ? t.value.replace(/\s*$/, '') + '\n' : '') + '• ' + s + ' : '; t.focus(); });
+      box.appendChild(c);
+    });
+  });
+  $('#pj-apercu').addEventListener('click', () => { $('#pj-preview').innerHTML = ficheHTML(lireProjet(), {}); $('#pj-preview').scrollIntoView({behavior:'smooth'}); });
+  $('#pj-nouveau').addEventListener('click', () => { $('#f-projet').reset(); remplirProjet({}, null); $('#pj-preview').innerHTML = ''; store('atelier-brouillon', null); });
+  $('#f-projet').addEventListener('input', () => store('atelier-brouillon', {d: lireProjet(), id: projetId}));
+  $('#f-projet').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; $('#pj-status').textContent = 'Enregistrement…';
+    try{
+      projetId = await api.save('projet', lireProjet(), projetId);
+      mesIds.add(projetId); store('atelier-mes-ids', [...mesIds]);
+      store('atelier-brouillon', {d: lireProjet(), id: projetId});
+      $('#pj-status').textContent = 'Projet enregistré sur le mur. Vous pouvez encore le modifier.';
+      $('#pj-preview').innerHTML = ficheHTML(lireProjet(), {id: projetId});
+    }catch(err){ $('#pj-status').textContent = 'Échec : ' + err.message; }
+    finally{ btn.disabled = false; }
+  });
+  $$('#atelier-choix button').forEach(b => b.addEventListener('click', () => {
+    $$('#atelier-choix button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('#ateliers form').forEach(f => f.hidden = f.dataset.atelier !== b.dataset.at);
+  }));
+  const br = store('atelier-brouillon'); if(br && br.d) remplirProjet(br.d, br.id);
+}
+
+/* ====== BANQUE ====== */
+function renderBanque(cycle){
+  $('#banque-liste').innerHTML = BANQUE.filter(b => b.c === cycle).map((b, i) => `
+    <div class="post">
+      <span class="tag">${esc(b.n)} · ${esc(b.d)}</span>
+      <p><b>${esc(b.t)}</b></p>
+      <p>${esc(b.s)}</p>
+      <p class="status">Ponts : ${esc(b.p)}</p>
+      <button class="btn sec" type="button" data-b="${BANQUE.indexOf(b)}">Utiliser</button>
+    </div>`).join('');
+  $$('#banque-liste button').forEach(btn => btn.addEventListener('click', () => {
+    const b = BANQUE[+btn.dataset.b];
+    $('#f-projet').reset(); remplirProjet({titre: b.t, situation: b.s, probleme: b.t}, null);
+    const niv = [...$('#pj-niveau').options].find(o => b.n.startsWith(o.value)); if(niv) $('#pj-niveau').value = niv.value; else $('#pj-niveau').value = b.c === 'C2' ? 'Cycle 2' : 'Cycle 3';
+    const dom = [...$('#pj-domaine').options].find(o => o.value.toLowerCase().includes(b.d.replace('Les ','').replace('La ','').replace('Le ','').toLowerCase().split(' ')[0])); if(dom) $('#pj-domaine').value = dom.value;
+    $('#pj-status').textContent = 'Situation reprise de la banque : précisez le problème et les ponts.';
+    showTab('ateliers'); $$('#atelier-choix button')[0].click();
+  }));
+}
+function wireBanque(){
+  $$('#banque-filtres button').forEach(b => b.addEventListener('click', () => {
+    $$('#banque-filtres button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderBanque(b.dataset.c);
+  }));
+  renderBanque('C2');
+}
+
+/* ====== MUR ====== */
+const FILTRES = [['tout','Tout'],['projet','Projets'],['equipe','Équipes'],['pratique','Pratiques'],['representation','Représentations'],['besoin','Besoins'],['note','Notes']];
+let filtre = 'tout', donnees = [];
+function buildFiltres(){
+  $('#mur-filtres').innerHTML = FILTRES.map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === filtre}">${n}</button>`).join('');
+  $$('#mur-filtres button').forEach(b => b.addEventListener('click', () => { filtre = b.dataset.f; buildFiltres(); renderMur(); }));
+}
+function carte(c){
+  const d = c.donnees || {}, who = `<div class="who">${esc(c.groupe)}</div>`;
+  switch(c.type){
+    case 'pratique': return `<div class="post">${who}<span class="tag">${esc(d.niveau)}</span><p><b>Activité :</b> ${esc(d.activite)}</p>${d.frein ? `<p><b>Frein :</b> ${esc(d.frein)}</p>` : ''}</div>`;
+    case 'representation': return `<div class="post">${who}<p>« ${esc(d.phrase)} »</p></div>`;
+    case 'besoin': return `<div class="post">${who}${['lieux','materiel','niveaux','envies','contraintes'].filter(k => d[k]).map(k => `<p><b>${k[0].toUpperCase()+k.slice(1)} :</b> ${esc(d[k])}</p>`).join('')}</div>`;
+    case 'note': return `<div class="post">${who}<span class="tag">${esc(d.atelier)}</span><p>${esc(d.repere)}</p>${d.intention ? `<p><b>À essayer :</b> ${esc(d.intention)}</p>` : ''}</div>`;
+    case 'equipe': {
+      const g = (d.grille || []).map((r, i) => `<p><b>${esc(DOMAINES_EQUIPE[i])}</b> : ${r.map((v, p) => v ? `P${p+1} ${esc(v)}` : '').filter(Boolean).join(' · ') || '—'}</p>`).join('');
+      return `<div class="post fiche" style="grid-column:1/-1">${who}<h3>${esc(d.ecole || 'Équipe')} <span class="tag">${esc(d.cycle)}</span></h3>${g}${d.articuler ? `<p><b>Articuler :</b> ${esc(d.articuler)}</p>` : ''}${d.temps ? `<p><b>Temps forts :</b> ${esc(d.temps)}</p>` : ''}</div>`;
+    }
+    default: return '';
+  }
+}
+function retoursPour(id){
+  const r = donnees.filter(x => x.type === 'retour' && x.donnees && x.donnees.cible === id);
+  const liste = r.map(x => `<p><b>${esc(x.groupe)}</b> — ✚ ${esc(x.donnees.fort)}${x.donnees.question ? ` · ? ${esc(x.donnees.question)}` : ''}</p>`).join('');
+  return `<div class="retours">${liste || '<p class="status">Pas encore de retour.</p>'}
+    <form class="retour-form no-print" data-cible="${esc(id)}">
+      <div class="row"><input type="text" name="fort" maxlength="200" placeholder="Un point fort" required><input type="text" name="question" maxlength="200" placeholder="Une question"></div>
+      <div class="actions" style="margin-top:6px"><button class="btn sec" type="submit">Laisser un retour</button>
+      <button class="btn ghost" type="button" data-print="${esc(id)}">Imprimer cette fiche</button>
+      ${mesIds.has(id) ? `<button class="btn ghost" type="button" data-edit="${esc(id)}">Modifier</button>` : ''}</div>
+    </form></div>`;
+}
+function renderMur(){
+  const liste = donnees.filter(c => c.type !== 'retour' && (filtre === 'tout' || c.type === filtre)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const projets = liste.filter(c => c.type === 'projet');
+  const autres = liste.filter(c => c.type !== 'projet');
+  let html = '';
+  if(projets.length) html += '<h3>Projets</h3>' + projets.map(c => ficheHTML(c.donnees || {}, {id: c.id, groupe: c.groupe, footer: retoursPour(c.id)})).join('');
+  if(autres.length) html += (projets.length ? '<h3>Autres contributions</h3>' : '') + '<div class="wall">' + autres.map(carte).join('') + '</div>';
+  $('#mur-contenu').innerHTML = html || '<p class="status">Rien pour l’instant. Les contributions apparaîtront ici.</p>';
+  $$('#mur-contenu .retour-form').forEach(f => f.addEventListener('submit', async e => {
+    e.preventDefault();
+    try{ await api.save('retour', {cible: f.dataset.cible, fort: f.fort.value.trim(), question: f.question.value.trim()}); f.reset(); refresh(); }
+    catch(err){ alert('Échec : ' + err.message); }
+  }));
+  $$('#mur-contenu [data-print]').forEach(b => b.addEventListener('click', () => imprimer(b.dataset.print)));
+  $$('#mur-contenu [data-edit]').forEach(b => b.addEventListener('click', () => {
+    const c = donnees.find(x => x.id === b.dataset.edit); if(!c) return;
+    remplirProjet(c.donnees, c.id); showTab('ateliers'); $$('#atelier-choix button')[0].click();
+  }));
+  renderRepresentations();
+}
+function renderRepresentations(){
+  const reps = donnees.filter(c => c.type === 'representation');
+  if(!reps.length){ $('#r-resultats').textContent = 'Les réponses s’afficheront ici.'; return; }
+  const comptes = AFFIRMATIONS.map((a, i) => {
+    const n = {accord:0, desaccord:0, nuance:0};
+    reps.forEach(r => { const v = (r.donnees.votes || [])[i]; if(n[v] !== undefined) n[v]++; });
+    return `<p><b>${esc(a)}</b><br>D'accord : ${n.accord} · Pas d'accord : ${n.desaccord} · Ça dépend : ${n.nuance}</p>`;
+  }).join('');
+  $('#r-resultats').innerHTML = `<p class="status">${reps.length} réponse(s)</p>` + comptes;
+}
+function imprimer(id){
+  $$('.fiche').forEach(f => f.classList.toggle('to-print', f.dataset.id === id));
+  document.body.classList.add('print-one'); window.print();
+  setTimeout(() => document.body.classList.remove('print-one'), 500);
+}
+let enCours = false;
+async function refresh(){
+  if(enCours) return; enCours = true;
+  $('#mur-status').textContent = 'Chargement…';
+  try{ donnees = await api.list(); renderMur(); $('#mur-status').textContent = `${donnees.filter(c => c.type !== 'retour').length} contribution(s) · mis à jour à ${new Date().toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})}`; }
+  catch(e){ $('#mur-status').textContent = 'Mur indisponible : ' + e.message; }
+  finally{ enCours = false; }
+}
+
+/* ====== DÉMARRAGE ====== */
+function init(){
+  buildTabs(); buildAffirmations(); buildEquipeGrid(); buildFiltres();
+  wireSimpleForms(); wireProjet(); wireBanque();
+  const g = store('atelier-groupe'); if(g) $('#groupe').value = g;
+  $('#go-start').addEventListener('click', () => {
+    const v = $('#groupe').value.trim(); if(!v){ $('#groupe-status').textContent = 'Indiquez un nom pour signer vos contributions.'; return; }
+    store('atelier-groupe', v); showTab('pratiques');
+  });
+  $('#groupe').addEventListener('change', () => store('atelier-groupe', $('#groupe').value.trim()));
+  $('#mur-refresh').addEventListener('click', refresh);
+  $('#mur-print').addEventListener('click', () => { document.body.classList.remove('print-one'); window.print(); });
+  if(!SCRIPT_URL){
+    const b = $('#mode-banner'); b.hidden = false;
+    b.textContent = 'Mode local : les contributions restent sur cet appareil. Pour un mur partagé, collez l’URL Apps Script dans le code (voir README).';
+  }
+  const start = (location.hash || '#accueil').slice(1);
+  showTab(ONGLETS.some(o => o[0] === start) ? start : 'accueil');
+  setInterval(() => { if(!$('#mur').hidden || !$('#representations').hidden) refresh(); }, REFRESH_MS);
+}
+init();
+</script>
+</body>
+</html>
