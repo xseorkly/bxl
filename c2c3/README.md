@@ -1,6 +1,6 @@
 # Atelier « Faire vivre les sciences et la technologie, du CP au CM2 »
 
-Site de formation : diaporama du formateur, dossier complet, médiathèque, et site collaboratif pour l'atelier de 2 h : mur des pratiques, représentations, besoins, grille de conception de projets interdisciplinaires (sciences, français, mathématiques, arts), atelier d'équipe, notes des ateliers C-D-E, mur commun avec retours croisés et export PDF, banque de situations déclenchantes C2 et C3.
+Site de formation : diaporama du formateur, dossier complet, médiathèque, et site collaboratif pour la formation de 3 h : accroche (nuage de mots), mur des pratiques, débat mouvant (début et fin de séance), tableau des compétences du Monstre, réponses aux 4 stations, grille de conception en 5 étapes, grille projet d’école, engagements, mur commun avec retours croisés et export PDF, banque de situations déclenchantes C2 et C3.
 
 EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE
 
@@ -9,10 +9,11 @@ EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE
 | Fichier | Rôle |
 | --- | --- |
 | `index.html` | Accueil du site |
-| `diaporama.html` | Diaporama du formateur (42 diapositives, notes, vidéos) |
-| `dossier/*.html` | Le dossier complet en 6 pages |
+| `diaporama.html` | Diaporama de la formation de 3 h (41 diapositives, notes, vidéos, QR code) |
+| `affiches.html` | Les 4 affiches des stations du temps 4, à imprimer en A3 |
+| `dossier/*.html` | Le dossier complet en 7 pages, dont le déroulé des 3 h et le guide de l'animateur |
 | `mediatheque.html` | Vidéos et diaporamas de référence |
-| `atelier.html` | Le site collaboratif de l'atelier (une seule page, aucune dépendance) |
+| `atelier.html` | Le site collaboratif de la formation, un onglet par temps (une seule page, aucune dépendance) |
 | `Code.gs` | Le script Google qui enregistre les contributions dans un Google Sheet |
 
 Sans configuration, le site fonctionne en **mode local** (chaque appareil garde ses propres contributions). Pour un mur partagé, suivre les étapes 1 et 2.

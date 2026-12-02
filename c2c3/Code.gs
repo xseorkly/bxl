@@ -10,7 +10,7 @@
  */
 
 const SHEET_NAME = 'contributions';
-const TYPES_AUTORISES = ['pratique', 'representation', 'besoin', 'projet', 'equipe', 'note', 'retour'];
+const TYPES_AUTORISES = ['pratique', 'representation', 'besoin', 'projet', 'equipe', 'note', 'retour', 'mot', 'competence', 'station', 'engagement'];
 const TAILLE_MAX = 20000; // caractères par contribution
 
 function feuille_() {
