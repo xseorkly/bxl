@@ -29,7 +29,7 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}
   label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
   .hint{font-weight:400;color:var(--muted);font-size:.85rem}
-  input[type=text],textarea,select{width:100%;font:inherit;padding:9px 10px;border:1px solid #c9d1cc;border-radius:8px;background:#fff;color:var(--ink)}
+  input[type=text],input[type=number],textarea,select{width:100%;font:inherit;padding:9px 10px;border:1px solid #c9d1cc;border-radius:8px;background:#fff;color:var(--ink)}
   textarea{min-height:76px;resize:vertical}
   input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -117,9 +117,8 @@
     <div class="card">
       <h3 style="margin-top:0">Le déroulé (3 heures)</h3>
       <ol>
-        <li><b>Accroche</b> : le Monstre connecté (10 min)</li>
+        <li><b>Le défi de la chute</b> : énigme, défi vécu (fabricants et observateurs), concepts, bilan (45 min)</li>
         <li><b>Où en est-on ?</b> : vos pratiques et le débat mouvant (20 min)</li>
-        <li><b>Le Monstre, en posture d'élève</b> : écrire, fabriquer, confronter (35 min)</li>
         <li><i>Pause (10 min)</i></li>
         <li><b>Montée en compétences</b> : les ponts disciplinaires et 4 stations de projets (45 min)</li>
         <li><b>Concevoir, en posture d'enseignant</b> : la grille en 5 étapes (40 min)</li>
@@ -128,22 +127,81 @@
     </div>
   </section>
 
-  <!-- 1 ACCROCHE -->
+  <!-- 1 LE DÉFI -->
   <section id="accroche" role="tabpanel" hidden>
-    <h2>1 · Accroche : le Monstre connecté</h2>
-    <p class="lead">Le Monstre dort. Tapez dans vos mains, secouez-le… puis répondez.</p>
-    <form class="card" id="f-mot">
-      <label for="m-texte">Qu'est-ce que des élèves ont dû apprendre pour fabriquer ce Monstre ? <span class="hint">(un mot ou une courte expression ; vous pouvez en envoyer plusieurs)</span></label>
-      <input type="text" id="m-texte" required maxlength="60" placeholder="Ex. : décrire, mesurer, programmer, capteur…">
-      <div class="actions"><button class="btn" type="submit">Envoyer</button><span class="status"></span></div>
+    <h2>1 · Le défi de la chute</h2>
+    <p class="lead">Comment faire chuter une construction LEGO d'une hauteur de 2 mètres sans qu'elle se casse à l'arrivée ?</p>
+
+    <form class="card" id="f-vote">
+      <h3 style="margin-top:0">L'énigme</h3>
+      <label>La vidéo s'arrête juste avant l'impact. Selon vous ?</label>
+      <div class="checks" style="display:flex;gap:16px;flex-wrap:wrap">
+        <label><input type="radio" name="vote" value="tient" required> Ça tient</label>
+        <label><input type="radio" name="vote" value="casse"> Ça casse</label>
+      </div>
+      <label for="v-pourquoi">Parce que… <span class="hint">(facultatif)</span></label>
+      <input type="text" id="v-pourquoi" maxlength="200">
+      <div class="actions"><button class="btn" type="submit">Voter</button><span class="status"></span></div>
+      <div id="vote-res" class="status"></div>
     </form>
-    <div class="card"><h3 style="margin-top:0">Le nuage du groupe</h3><div id="mots-nuage" class="status">Les mots s'afficheront ici.</div></div>
-    <details class="card"><summary>Les questions du formateur</summary>
-      <ol><li>Comment sait-il que j'ai tapé dans les mains ? <span class="hint">(capteur, grandeur : sciences)</span></li>
-      <li>À partir de quand se réveille-t-il ? <span class="hint">(seuil, nombre entre 0 et 255 : maths)</span></li>
-      <li>Qui lui a dit quoi faire ? <span class="hint">(programme, consignes ordonnées : français)</span></li>
-      <li>Et le Monstre lui-même, d'où vient-il ? <span class="hint">(un texte descriptif d'élève : français, arts plastiques)</span></li></ol>
+
+    <details class="card" open><summary>Le défi et les rôles</summary>
+      <ul>
+        <li><b>La construction</b> : la même pour toutes les équipes ; briques emboîtées, ni collées, ni scotchées, ni ficelées.</li>
+        <li><b>Le lâcher</b> : à 2 m, lâchée et non lancée, au-dessus d'une cible de 30 × 30 cm. Aucun amorti au sol.</li>
+        <li><b>Le matériel</b> : le kit de l'équipe, et rien d'autre.</li>
+        <li><b>Réussi</b> si la construction atteint la cible, y reste, et ne perd aucune brique.</li>
+      </ul>
+      <p><b>Fabricants</b> : vous concevez et fabriquez la protection, vous prédisez, vous lâchez.<br>
+      <b>Observateurs</b> : vous suivez une équipe et notez, ci-dessous, tous les concepts que vous voyez mobilisés.</p>
     </details>
+
+    <div class="card">
+      <h3 style="margin-top:0">Fabricants : prédire, puis lâcher</h3>
+      <form id="f-prediction">
+        <label>Avant le lâcher, notre prédiction</label>
+        <div class="checks" style="display:flex;gap:16px;flex-wrap:wrap">
+          <label><input type="radio" name="pred" value="tient" required> Ça tiendra</label>
+          <label><input type="radio" name="pred" value="casse"> Ça cassera</label>
+        </div>
+        <label for="pr-pourquoi">Parce que…</label>
+        <input type="text" id="pr-pourquoi" required maxlength="250" placeholder="Ex. : le sac ralentit la chute, l'éponge amortit le choc">
+        <div class="actions"><button class="btn" type="submit">Enregistrer la prédiction</button><span class="status"></span></div>
+      </form>
+      <form id="f-essai" style="margin-top:14px">
+        <label>Après le lâcher, le résultat</label>
+        <div class="row">
+          <div><label for="es-briques">Briques détachées</label><input type="number" id="es-briques" min="0" max="200" required></div>
+          <div><label for="es-duree">Durée de chute (s) <span class="hint">(facultatif)</span></label><input type="number" id="es-duree" min="0" max="30" step="0.01"></div>
+        </div>
+        <div class="checks"><label><input type="checkbox" id="es-cible"> La construction est restée dans la cible.</label></div>
+        <div class="actions"><button class="btn" type="submit">Enregistrer l'essai</button><span class="status"></span></div>
+      </form>
+      <div id="essais-board" class="tablewrap" style="margin-top:12px"></div>
+    </div>
+
+    <form class="card" id="f-competence">
+      <h3 style="margin-top:0">Tous : lister les concepts mobilisés</h3>
+      <div class="row">
+        <div><label for="c-discipline">Domaine</label>
+          <select id="c-discipline"><option>Sciences</option><option>Technologie</option><option>Mathématiques</option><option>Français</option></select></div>
+        <div><label for="c-texte">Le concept, la notion ou la compétence</label><input type="text" id="c-texte" required maxlength="200" placeholder="Ex. : résistance de l'air, amortir un choc, mesurer une durée"></div>
+      </div>
+      <div class="row">
+        <div><label for="c-niveau">Niveau</label><select id="c-niveau"><option value="">À préciser</option><option>Cycle 2</option><option>Cycle 3</option><option>Cycles 2 et 3</option></select></div>
+        <div><label for="c-role">Je suis</label><select id="c-role"><option value="fabricant">Fabricant</option><option value="observateur">Observateur</option></select></div>
+      </div>
+      <div class="checks"><label><input type="checkbox" id="c-necessaire"> <b>Appris</b> par les élèves pendant le défi, et pas seulement utilisé.</label></div>
+      <div class="actions"><button class="btn" type="submit">Ajouter au tableau</button><span class="status"></span></div>
+    </form>
+
+    <form class="card" id="f-obstacle">
+      <label for="o-texte">Une idée fausse que les élèves risquent d'avoir</label>
+      <input type="text" id="o-texte" required maxlength="200" placeholder="Ex. : un objet lourd tombe toujours plus vite">
+      <div class="actions"><button class="btn" type="submit">Ajouter</button><span class="status"></span></div>
+    </form>
+
+    <div class="card tablewrap"><h3 style="margin-top:0">Le tableau du groupe</h3><div id="comp-board" class="status">Le tableau se remplira ici.</div><div id="obstacles-board"></div></div>
   </section>
 
   <!-- 2 PRATIQUES -->
@@ -186,32 +244,9 @@
     </details>
   </section>
 
-  <!-- 3 LE MONSTRE -->
-  <section id="monstre" role="tabpanel" hidden>
-    <h2>3 · Le Monstre, en posture d'élève</h2>
-    <p class="lead">Croquis secret, texte sans dessin, fabrication par une autre équipe, confrontation. Notez ensuite ce qui a manqué dans les textes : chaque élément rejoint le tableau des compétences.</p>
-    <details class="card"><summary>Les consignes</summary>
-      <ol><li><b>Croquis secret (2 min)</b> : dessinez votre monstre, retournez la feuille.</li>
-      <li><b>Écriture (10 min)</b> : décrivez-le par écrit, sans dessin.</li>
-      <li><b>Fabrication (10 min)</b> : échangez les textes ; dessinez ou modelez le monstre reçu, à la lettre, sans poser de questions.</li>
-      <li><b>Confrontation (10 min)</b> : posez côte à côte le croquis secret et le monstre fabriqué.</li></ol>
-      <p><b>Où sont les écarts ? Qu'a-t-il manqué dans le texte ? Dans quel ordre fallait-il décrire ? Que changeriez-vous en réécrivant ?</b></p>
-    </details>
-    <form class="card" id="f-competence">
-      <div class="row">
-        <div><label for="c-discipline">Discipline</label>
-          <select id="c-discipline"><option>Français</option><option>Mathématiques</option><option>Arts plastiques</option><option>Sciences et technologie</option></select></div>
-        <div><label for="c-texte">Ce qui a manqué, ou la compétence en jeu</label><input type="text" id="c-texte" required maxlength="200" placeholder="Ex. : situer les parties (au-dessus, à gauche de)"></div>
-      </div>
-      <div class="checks"><label><input type="checkbox" id="c-necessaire"> Cette compétence était <b>nécessaire</b> au projet, pas seulement possible.</label></div>
-      <div class="actions"><button class="btn" type="submit">Ajouter au tableau</button><span class="status"></span></div>
-    </form>
-    <div class="card tablewrap"><h3 style="margin-top:0">Le tableau des compétences</h3><div id="comp-board" class="status">Le tableau se remplira ici.</div></div>
-  </section>
-
   <!-- 4 STATIONS -->
   <section id="stations" role="tabpanel" hidden>
-    <h2>4 · Montée en compétences : les stations</h2>
+    <h2>3 · Montée en compétences : les stations</h2>
     <p class="lead">Quatre stations de 7 minutes. À chaque station, répondez à la question posée : votre réponse rejoint l'affiche commune.</p>
     <form class="card" id="f-station">
       <label for="st-num">Station</label>
@@ -227,7 +262,7 @@
 
   <!-- 4 ATELIERS -->
   <section id="ateliers" role="tabpanel" hidden>
-    <h2>5 · Concevoir, en posture d'enseignant</h2>
+    <h2>4 · Concevoir, en posture d'enseignant</h2>
     <p class="lead">Partez d'un projet vu en station, d'une situation de la banque ou d'un projet que vous menez déjà. Remplissez la grille en 5 étapes, puis faites le test des trois questions.</p>
     <div class="filters" id="atelier-choix">
       <button type="button" data-at="A" aria-pressed="true">Un projet de classe : la grille en 5 étapes</button>
@@ -339,7 +374,7 @@
 
   <!-- 5 MUR -->
   <section id="mur" role="tabpanel" hidden>
-    <h2>6 · Partage et clôture</h2>
+    <h2>5 · Partage et clôture</h2>
     <p class="lead no-print">Laissez au moins deux retours sur les projets des autres : « ce que je reprends pour ma classe » et « une question pour aller plus loin ». Puis écrivez votre engagement.</p>
     <form class="card no-print" id="f-engagement">
       <label for="e-texte">Ce que je teste dans ma classe avant les vacances :</label>
@@ -379,8 +414,8 @@ const REFRESH_MS = 20000;
 
 /* ====== DONNÉES DE RÉFÉRENCE ====== */
 const ONGLETS = [
-  ['accueil','Accueil'],['accroche','1 · Accroche'],['pratiques','2 · Pratiques'],['representations','2 · Débat'],
-  ['monstre','3 · Le Monstre'],['stations','4 · Stations'],['ateliers','5 · Concevoir'],['mur','6 · Partage'],['banque','Banque']
+  ['accueil','Accueil'],['accroche','1 · Le défi'],['pratiques','2 · Pratiques'],['representations','2 · Débat'],
+  ['stations','3 · Stations'],['ateliers','4 · Concevoir'],['mur','5 · Partage'],['banque','Banque']
 ];
 const AFFIRMATIONS = [
   'Faire des sciences, c’est d’abord manipuler.',
@@ -399,7 +434,7 @@ const STATIONS = [
   ['3 · NIRD, le numérique responsable','Qu’est-ce qu’un objet durable ? Comment en débattre avec des élèves de 8 ans ?'],
   ['4 · La Nuit du Code','Programmer, est-ce écrire ? Qu’est-ce qui change entre un texte et un programme ?']
 ];
-const DISCIPLINES = ['Français','Mathématiques','Arts plastiques','Sciences et technologie'];
+const DISCIPLINES = ['Sciences','Technologie','Mathématiques','Français'];
 const DOMAINES_EQUIPE = ['La matière (mesures, électricité, mouvements, signaux)','Les êtres vivants dans leur environnement','Le corps humain et la santé','Les objets techniques au cœur de la société'];
 const BANQUE = [
   // Cycle 2
@@ -488,7 +523,7 @@ function showTab(id){
   $$('main > section').forEach(s => s.hidden = s.id !== id);
   $$('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
   location.hash = id;
-  if(['mur','representations','accroche','monstre','stations'].includes(id)) refresh();
+  if(['mur','representations','accroche','stations'].includes(id)) refresh();
   window.scrollTo({top:0});
 }
 
@@ -503,10 +538,20 @@ async function submitSimple(form, type, data){
 function wireSimpleForms(){
   $('#f-pratique').addEventListener('submit', e => { e.preventDefault();
     submitSimple(e.target, 'pratique', {niveau: $('#p-niveau').value, activite: $('#p-activite').value.trim(), lien: $('#p-lien').value.trim(), frein: $('#p-frein').value.trim()}); });
-  $('#f-mot').addEventListener('submit', async e => { e.preventDefault();
-    await submitSimple(e.target, 'mot', {mot: $('#m-texte').value.trim()}); refresh(); });
+  const radio = (f, n) => (f.querySelector(`input[name=${n}]:checked`) || {}).value;
+  $('#f-vote').addEventListener('submit', async e => { e.preventDefault();
+    await submitSimple(e.target, 'note', {kind: 'vote', vote: radio(e.target, 'vote'), pourquoi: $('#v-pourquoi').value.trim()}); refresh(); });
+  $('#f-prediction').addEventListener('submit', async e => { e.preventDefault();
+    await submitSimple(e.target, 'note', {kind: 'prediction', prediction: radio(e.target, 'pred'), pourquoi: $('#pr-pourquoi').value.trim()}); refresh(); });
+  $('#f-essai').addEventListener('submit', async e => { e.preventDefault();
+    const du = $('#es-duree').value;
+    await submitSimple(e.target, 'note', {kind: 'essai', briques: +$('#es-briques').value, duree: du === '' ? null : +du, cible: $('#es-cible').checked}); refresh(); });
   $('#f-competence').addEventListener('submit', async e => { e.preventDefault();
-    await submitSimple(e.target, 'competence', {discipline: $('#c-discipline').value, texte: $('#c-texte').value.trim(), necessaire: $('#c-necessaire').checked}); refresh(); });
+    const role = $('#c-role').value, dis = $('#c-discipline').value, niv = $('#c-niveau').value;
+    await submitSimple(e.target, 'competence', {discipline: dis, texte: $('#c-texte').value.trim(), necessaire: $('#c-necessaire').checked, niveau: niv, role});
+    $('#c-role').value = role; $('#c-discipline').value = dis; $('#c-niveau').value = niv; refresh(); });
+  $('#f-obstacle').addEventListener('submit', async e => { e.preventDefault();
+    await submitSimple(e.target, 'note', {kind: 'obstacle', texte: $('#o-texte').value.trim()}); refresh(); });
   $('#f-station').addEventListener('submit', async e => { e.preventDefault();
     const n = $('#st-num').value; await submitSimple(e.target, 'station', {station: +n, texte: $('#st-texte').value.trim()}); $('#st-num').value = n; refresh(); });
   $('#f-engagement').addEventListener('submit', async e => { e.preventDefault();
@@ -633,7 +678,7 @@ function wireBanque(){
 }
 
 /* ====== MUR ====== */
-const FILTRES = [['tout','Tout'],['projet','Projets'],['equipe','Projets d’école'],['engagement','Engagements'],['mot','Accroche'],['pratique','Pratiques'],['representation','Débat'],['competence','Compétences'],['station','Stations']];
+const FILTRES = [['tout','Tout'],['projet','Projets'],['equipe','Projets d’école'],['engagement','Engagements'],['note','Le défi'],['competence','Concepts'],['pratique','Pratiques'],['representation','Débat'],['station','Stations']];
 let filtre = 'tout', donnees = [];
 function buildFiltres(){
   $('#mur-filtres').innerHTML = FILTRES.map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === filtre}">${n}</button>`).join('');
@@ -645,11 +690,16 @@ function carte(c){
     case 'pratique': return `<div class="post">${who}<span class="tag">${esc(d.niveau)}</span><p><b>Projet :</b> ${esc(d.activite)}</p>${d.lien ? `<p><b>Relié à :</b> ${esc(d.lien)}</p>` : ''}${d.frein ? `<p><b>Frein :</b> ${esc(d.frein)}</p>` : ''}</div>`;
     case 'representation': return d.phrase ? `<div class="post">${who}<span class="tag">${d.moment === 'fin' ? 'Fin de séance' : 'Début de séance'}</span><p>« ${esc(d.phrase)} »</p></div>` : '';
     case 'mot': return `<div class="post">${who}<span class="tag">Accroche</span><p><b>${esc(d.mot)}</b></p></div>`;
-    case 'competence': return `<div class="post">${who}<span class="tag">${esc(d.discipline)}</span><p>${d.necessaire ? '◉ ' : ''}${esc(d.texte)}</p></div>`;
+    case 'competence': return `<div class="post">${who}<span class="tag">${esc(d.discipline)}</span>${d.niveau ? `<span class="tag">${esc(d.niveau)}</span>` : ''}<p>${d.necessaire ? '◉ ' : ''}${esc(d.texte)}</p></div>`;
     case 'station': return `<div class="post">${who}<span class="tag">${esc((STATIONS[(d.station||1)-1]||[''])[0])}</span><p>${esc(d.texte)}</p></div>`;
     case 'engagement': return `<div class="post" style="border-color:var(--accent)">${who}<span class="tag">Engagement</span><p>${esc(d.texte)}</p></div>`;
     case 'besoin': return `<div class="post">${who}${['lieux','materiel','niveaux','envies','contraintes'].filter(k => d[k]).map(k => `<p><b>${k[0].toUpperCase()+k.slice(1)} :</b> ${esc(d[k])}</p>`).join('')}</div>`;
-    case 'note': return `<div class="post">${who}<span class="tag">${esc(d.atelier)}</span><p>${esc(d.repere)}</p>${d.intention ? `<p><b>À essayer :</b> ${esc(d.intention)}</p>` : ''}</div>`;
+    case 'note':
+      if(d.kind === 'vote') return `<div class="post">${who}<span class="tag">Énigme</span><p><b>${d.vote === 'tient' ? 'Ça tient' : 'Ça casse'}</b>${d.pourquoi ? ' · ' + esc(d.pourquoi) : ''}</p></div>`;
+      if(d.kind === 'prediction') return `<div class="post">${who}<span class="tag">Prédiction</span><p><b>${d.prediction === 'tient' ? 'Ça tiendra' : 'Ça cassera'}</b> · ${esc(d.pourquoi)}</p></div>`;
+      if(d.kind === 'essai') return `<div class="post">${who}<span class="tag">Essai</span><p>${esc(d.briques)} brique(s) détachée(s)${d.duree != null ? ' · ' + esc(d.duree) + ' s' : ''}${d.cible ? ' · dans la cible' : ''}</p></div>`;
+      if(d.kind === 'obstacle') return `<div class="post">${who}<span class="tag">Idée fausse</span><p>${esc(d.texte)}</p></div>`;
+      return `<div class="post">${who}<span class="tag">${esc(d.atelier)}</span><p>${esc(d.repere)}</p>${d.intention ? `<p><b>À essayer :</b> ${esc(d.intention)}</p>` : ''}</div>`;
     case 'equipe': {
       const g = (d.grille || []).map((r, i) => `<p><b>${esc(DOMAINES_EQUIPE[i])}</b> : ${r.map((v, p) => v ? `P${p+1} ${esc(v)}` : '').filter(Boolean).join(' · ') || '—'}</p>`).join('');
       return `<div class="post fiche" style="grid-column:1/-1">${who}<h3>${esc(d.ecole || 'Équipe')} <span class="tag">${esc(d.cycle)}</span></h3>${g}${d.articuler ? `<p><b>Articuler :</b> ${esc(d.articuler)}</p>` : ''}${d.temps ? `<p><b>Temps forts :</b> ${esc(d.temps)}</p>` : ''}</div>`;
@@ -686,21 +736,30 @@ function renderMur(){
     const c = donnees.find(x => x.id === b.dataset.edit); if(!c) return;
     remplirProjet(c.donnees, c.id); showTab('ateliers'); $$('#atelier-choix button')[0].click();
   }));
-  renderRepresentations(); renderMots(); renderCompetences(); renderStations();
+  renderRepresentations(); renderDefi(); renderCompetences(); renderStations();
 }
-function renderMots(){
-  const mots = donnees.filter(c => c.type === 'mot').map(c => (c.donnees.mot || '').toLowerCase().trim()).filter(Boolean);
-  if(!mots.length){ $('#mots-nuage').textContent = 'Les mots s’afficheront ici.'; return; }
-  const n = {}; mots.forEach(m => n[m] = (n[m] || 0) + 1);
-  const max = Math.max(...Object.values(n));
-  $('#mots-nuage').innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline">' + Object.entries(n).sort((a, b) => b[1] - a[1]).map(([m, k]) => `<span style="font-size:${(0.95 + 1.4 * k / max).toFixed(2)}rem;color:var(--accent);font-weight:${k > 1 ? 700 : 500}">${esc(m)}</span>`).join('') + '</div>';
+const notes = k => donnees.filter(c => c.type === 'note' && c.donnees.kind === k);
+function renderDefi(){
+  const v = notes('vote'), t = v.filter(c => c.donnees.vote === 'tient').length;
+  $('#vote-res').textContent = v.length ? `Le groupe : ${t} « ça tient », ${v.length - t} « ça casse ».` : '';
+  const equipes = [...new Set([...notes('prediction'), ...notes('essai')].map(c => c.groupe))];
+  if(!equipes.length){ $('#essais-board').innerHTML = '<p class="status">Les prédictions et les essais des équipes s’afficheront ici.</p>'; }
+  else {
+    $('#essais-board').innerHTML = '<table class="grid-equipe"><tr><th>Équipe</th><th>Prédiction</th><th>Essais (briques détachées · durée)</th><th>Moyenne briques</th></tr>' + equipes.map(g => {
+      const p = notes('prediction').filter(c => c.groupe === g).pop(), es = notes('essai').filter(c => c.groupe === g);
+      const moy = es.length ? (es.reduce((s, c) => s + (+c.donnees.briques || 0), 0) / es.length).toFixed(1).replace('.', ',') : '—';
+      return `<tr><td>${esc(g)}</td><td>${p ? (p.donnees.prediction === 'tient' ? 'Ça tiendra' : 'Ça cassera') + '<br><small>' + esc(p.donnees.pourquoi) + '</small>' : '—'}</td><td>${es.map(c => esc(c.donnees.briques) + (c.donnees.duree != null ? ' · ' + esc(String(c.donnees.duree).replace('.', ',')) + ' s' : '') + (c.donnees.cible ? ' ✓' : '')).join('<br>') || '—'}</td><td>${moy}</td></tr>`;
+    }).join('') + '</table>';
+  }
+  const o = notes('obstacle');
+  $('#obstacles-board').innerHTML = o.length ? '<h4>Les idées fausses des élèves</h4><ul>' + o.map(c => `<li>${esc(c.donnees.texte)}</li>`).join('') + '</ul>' : '';
 }
 function renderCompetences(){
   const cs = donnees.filter(c => c.type === 'competence');
   if(!cs.length){ $('#comp-board').textContent = 'Le tableau se remplira ici.'; return; }
-  const cols = ['fr','ma','ar','au'];
+  const cols = ['au','ar','ma','fr'];
   $('#comp-board').innerHTML = '<table class="grid-equipe"><tr>' + DISCIPLINES.map((d, i) => `<th style="border-top:4px solid var(--${cols[i]})">${esc(d)}</th>`).join('') + '</tr><tr>' +
-    DISCIPLINES.map(d => '<td>' + cs.filter(c => c.donnees.discipline === d).sort((a, b) => (b.donnees.necessaire ? 1 : 0) - (a.donnees.necessaire ? 1 : 0)).map(c => `<p style="margin:4px 0">${c.donnees.necessaire ? '<b>◉ ' + esc(c.donnees.texte) + '</b>' : esc(c.donnees.texte)}</p>`).join('') + '</td>').join('') + '</tr></table><p class="status">◉ = nécessaire au projet</p>';
+    DISCIPLINES.map(d => '<td>' + cs.filter(c => c.donnees.discipline === d).sort((a, b) => (b.donnees.necessaire ? 1 : 0) - (a.donnees.necessaire ? 1 : 0)).map(c => `<p style="margin:4px 0">${c.donnees.necessaire ? '<b>◉ ' + esc(c.donnees.texte) + '</b>' : esc(c.donnees.texte)}${c.donnees.niveau ? ' <small>(' + esc(c.donnees.niveau) + ')</small>' : ''}</p>`).join('') + '</td>').join('') + '</tr></table><p class="status">◉ = appris pendant le défi, pas seulement utilisé</p>';
 }
 function renderStations(){
   $('#stations-board').innerHTML = STATIONS.map(([nom, q], i) => {
@@ -760,7 +819,7 @@ function init(){
     const id = location.hash.slice(1);
     if(ONGLETS.some(o => o[0] === id) && $('#' + id).hidden) showTab(id);
   });
-  setInterval(() => { if(['mur','representations','accroche','monstre','stations'].some(id => !$('#' + id).hidden)) refresh(); }, REFRESH_MS);
+  setInterval(() => { if(['mur','representations','accroche','stations'].some(id => !$('#' + id).hidden)) refresh(); }, REFRESH_MS);
 }
 init();
 </script>

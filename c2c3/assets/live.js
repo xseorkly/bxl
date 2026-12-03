@@ -4,8 +4,8 @@
 (function () {
   const URL_SCRIPT = window.ATELIER_SCRIPT_URL || '';
   const PERIODE = 8000;
-  const DISC = ['Français', 'Mathématiques', 'Arts plastiques', 'Sciences et technologie'];
-  const COUL = ['var(--fr,#3a5fa8)', 'var(--ma,#a8453a)', 'var(--ar,#7a4fa3)', 'var(--g,#1f6f5c)'];
+  const DISC = ['Sciences', 'Technologie', 'Mathématiques', 'Français'];
+  const COUL = ['#1f6f5c', '#7a4fa3', '#a8453a', '#3a5fa8'];
   const STATIONS = ['1 · Le Monstre', '2 · micro:bit', '3 · NIRD', '4 · Nuit du Code'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let donnees = [], derniere = 0, actifPrec = null, enCours = false, erreur = '';
@@ -18,6 +18,8 @@
     return j.contributions;
   }
   const de = t => donnees.filter(c => c.type === t);
+  const notes = k => donnees.filter(c => c.type === 'note' && c.donnees && c.donnees.kind === k);
+  const virg = x => String(x).replace('.', ',');
   const vide = m => `<p class="lv-vide">${m}</p>`;
 
   const RENDUS = {
@@ -49,7 +51,29 @@
       if (!cs.length) return [0, vide('Le tableau se remplira avec les réponses des équipes.')];
       return [cs.length, '<div class="lv-cols">' + DISC.map((d, k) => `<div style="border-top:6px solid ${COUL[k]}"><h4>${d}</h4>` +
         cs.filter(c => c.donnees.discipline === d).sort((a, b) => (b.donnees.necessaire ? 1 : 0) - (a.donnees.necessaire ? 1 : 0))
-          .map(c => `<p class="${c.donnees.necessaire ? 'nec' : ''}">${c.donnees.necessaire ? '◉ ' : ''}${esc(c.donnees.texte)}</p>`).join('') + '</div>').join('') + '</div>'];
+          .map(c => `<p class="${c.donnees.necessaire ? 'nec' : ''}">${c.donnees.necessaire ? '◉ ' : ''}${esc(c.donnees.texte)}${c.donnees.niveau ? ' <small>(' + esc(c.donnees.niveau.replace('Cycles 2 et 3', 'C2-C3').replace('Cycle ', 'C')) + ')</small>' : ''}</p>`).join('') + '</div>').join('') + '</div>'];
+    },
+    vote() {
+      const v = notes('vote'); if (!v.length) return [0, vide('Votez sur le site : ça tient ou ça casse ?')];
+      const t = v.filter(c => c.donnees.vote === 'tient').length, pa = Math.round(100 * t / v.length);
+      return [v.length, `<div class="lv-ligne"><div class="lv-barre" style="height:56px;font-size:20px"><div class="a" style="width:${pa}%">${t ? 'Ça tient · ' + t : ''}</div><div class="d" style="width:${100 - pa}%">${v.length - t ? 'Ça casse · ' + (v.length - t) : ''}</div></div></div>` +
+        '<div class="lv-cartes" style="margin-top:8px">' + v.filter(c => c.donnees.pourquoi).map(c => `<div class="lv-carte"><b>${c.donnees.vote === 'tient' ? 'Tient' : 'Casse'}</b><small>${esc(c.donnees.pourquoi)}</small></div>`).join('') + '</div>'];
+    },
+    essais() {
+      const pr = notes('prediction'), es = notes('essai');
+      const eq = [...new Set([...pr, ...es].map(c => c.groupe))];
+      if (!eq.length) return [0, vide('Les prédictions et les essais des équipes s’afficheront ici.')];
+      const toutes = es.map(c => +c.donnees.briques || 0), durees = es.filter(c => c.donnees.duree != null).map(c => +c.donnees.duree);
+      const moy = a => a.length ? virg((a.reduce((x, y) => x + y, 0) / a.length).toFixed(2)) : '—';
+      return [es.length, '<table class="lv-table"><tr><th>Équipe</th><th>Prédiction</th><th>Briques détachées</th><th>Durée (s)</th><th>Cible</th></tr>' + eq.map(g => {
+        const p = pr.filter(c => c.groupe === g).pop(), e = es.filter(c => c.groupe === g);
+        const ok = e.length && p ? ((p.donnees.prediction === 'tient') === (e[e.length - 1].donnees.briques == 0) ? ' ✓' : ' ✗') : '';
+        return `<tr><td><b>${esc(g)}</b></td><td>${p ? (p.donnees.prediction === 'tient' ? 'Tiendra' : 'Cassera') + ok + '<br><small>' + esc(p.donnees.pourquoi) + '</small>' : '—'}</td><td>${e.map(c => esc(c.donnees.briques)).join(' · ') || '—'}</td><td>${e.filter(c => c.donnees.duree != null).map(c => virg(c.donnees.duree)).join(' · ') || '—'}</td><td>${e.map(c => c.donnees.cible ? '✓' : '✗').join(' ') || '—'}</td></tr>`;
+      }).join('') + `<tr class="tot"><td colspan="2">Moyennes du groupe</td><td>${moy(toutes)}</td><td>${moy(durees)}</td><td></td></tr></table>`];
+    },
+    obstacles() {
+      const o = notes('obstacle'); if (!o.length) return [0, vide('Les idées fausses des élèves repérées par le groupe s’afficheront ici.')];
+      return [o.length, '<div class="lv-cartes">' + o.map(c => `<div class="lv-carte"><b>${esc(c.donnees.texte)}</b><small>${esc(c.groupe)}</small></div>`).join('') + '</div>'];
     },
     stations() {
       const s = de('station');

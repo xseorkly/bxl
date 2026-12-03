@@ -3,8 +3,8 @@
    Le panneau affiche le site de l'atelier et change d'onglet en même temps que les diapositives.
    Touche A ou bouton « Vue stagiaire » pour l'ouvrir ou le fermer. */
 (function () {
-  const NOMS = { accueil: 'Accueil', accroche: '1 · Accroche', pratiques: '2 · Pratiques', representations: '2 · Débat',
-    monstre: '3 · Le Monstre', stations: '4 · Stations', ateliers: '5 · Concevoir', mur: '6 · Partage', banque: 'Banque' };
+  const NOMS = { accueil: 'Accueil', accroche: '1 · Le défi', pratiques: '2 · Pratiques', representations: '2 · Débat',
+    stations: '3 · Stations', ateliers: '4 · Concevoir', mur: '5 · Partage', banque: 'Banque' };
   const LARGEURS = ['36vw', '50vw'];
   const lire = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
   const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
