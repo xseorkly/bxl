@@ -239,6 +239,18 @@ ol.grille li::before{background:var(--t)}ol.grille li b{color:var(--t)}
 #drawer .df .nx{background:var(--ink);border-color:var(--ink)}
 .res a{background:#fff;border-color:var(--line)}
 @media(max-width:900px){.band{grid-template-columns:1fr}.band .art{display:none}#drawer .slide .lead{grid-template-columns:1fr}}
+
+#vue{grid-area:vue;display:none;background:#fff;border-left:1px solid var(--line);padding:14px 16px;overflow:auto;flex-direction:column;align-items:center}
+body.vue{grid-template-columns:270px 1fr 330px;grid-template-areas:"top top top" "side main vue" "side nav vue"}
+body.vue.noside{grid-template-columns:0 1fr 330px}
+body.vue #vue{display:flex}
+#vue .vh{align-self:stretch;margin-bottom:12px}#vue .vh b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.1rem;color:var(--t)}#vue .vh span{color:var(--muted);font-size:.85rem}
+#vue .phone{position:relative;width:290px;height:min(600px,calc(100vh - 190px));border-radius:40px;background:#1B2540;padding:12px;box-shadow:0 18px 40px rgba(27,37,64,.25)}
+#vue .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:20px;background:#1B2540;border-radius:0 0 14px 14px;z-index:2}
+#vue iframe{width:100%;height:100%;border:0;border-radius:29px;background:#F6F8FC}
+#vue .vn{color:var(--muted);font-size:.8rem;text-align:center;margin:10px 0 0}
+#top #vuebtn.on{background:var(--t);color:#fff;border-color:var(--t)}
+@media(max-width:1200px){body.vue{grid-template-columns:0 1fr 330px}body.vue #side{display:none}}
 </style>
 </head>
 <body>
@@ -252,6 +264,7 @@ ol.grille li::before{background:var(--t)}ol.grille li b{color:var(--t)}
   <button id="sidebtn">Sommaire</button>
   <button id="full">Plein écran</button>
   <button id="resbtn">Ressources</button>
+  <button id="vuebtn" title="Afficher ce que voient les stagiaires (V)">Vue stagiaire</button>
 </header>
 <nav id="side" aria-label="Sommaire de la séance"></nav>
 <main id="main"></main>
@@ -261,6 +274,7 @@ ol.grille li::before{background:var(--t)}ol.grille li b{color:var(--t)}
   <button id="prev">← Précédent</button>
   <button class="next" id="next">Suivant →</button>
 </footer>
+<aside id="vue" aria-label="Vue stagiaire"><div class="vh"><b>Vue stagiaire</b><span>ce que voient les téléphones</span></div><div class="phone"><div class="notch"></div><iframe id="vueframe" title="Aperçu du téléphone d'un stagiaire"></iframe></div><p class="vn">Aperçu seulement : rien n'est envoyé.</p></aside>
 <aside id="drawer" aria-label="Aller plus loin">
   <div class="dh"><span id="dtabs"></span><span class="sp"><button id="dwide">Projeter en grand</button><button id="dclose">Fermer ✕</button></span></div>
   <div class="slide" id="dslide"></div>
@@ -314,8 +328,16 @@ function go(k){
   const S=STEPS[cur]; if(curTemps!==S.temps){ curTemps=S.temps; setTimer(S.temps); }
   history.replaceState(null,"","#"+S.id);
   publish(S.id+(S.t==="quiz"&&revealed[S.id]?"!":""));
-  drawSide(); render(); main.scrollTop=0;
+  drawSide(); render(); main.scrollTop=0; vueSync();
 }
+/* ---------- vue stagiaire ---------- */
+const vf=document.getElementById("vueframe"); let vueLoaded=false;
+function vueStep(){ const S=STEPS[cur]; return S.id+(S.t==="quiz"&&revealed[S.id]?"!":""); }
+function vueSync(){ if(!document.body.classList.contains("vue")) return;
+  if(!vueLoaded){ const u=new URL("participer.html",location.href); u.searchParams.set("session",SESSION); u.searchParams.set("apercu","1"); u.searchParams.set("step",vueStep()); vf.src=u.toString(); vueLoaded=true; }
+  else vf.contentWindow&&vf.contentWindow.postMessage({snt:"step",step:vueStep()},location.origin); }
+function toggleVue(on){ on=on??!document.body.classList.contains("vue"); document.body.classList.toggle("vue",on); document.getElementById("vuebtn").classList.toggle("on",on); try{localStorage.setItem("snt_vue",on?"1":"0");}catch(e){} vueSync(); }
+document.getElementById("vuebtn").onclick=()=>toggleVue();
 function publish(v){ if(v!==lastSent){ lastSent=v; send([{participant:"formateur",profil:"Formateur",prenom:"",question:"CURRENT",reponse:v}]); } }
 document.getElementById("next").onclick=()=>go(cur+1);
 document.getElementById("prev").onclick=()=>go(cur-1);
@@ -327,7 +349,8 @@ document.addEventListener("keydown",e=>{ if(e.target.closest("textarea,input")) 
   if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(cur-1);}
   if(e.key==="m"||e.key==="M") toggleHide();
   if(e.key==="r"||e.key==="R") reveal();
-  if(e.key==="f"||e.key==="F") document.getElementById("full").click(); });
+  if(e.key==="f"||e.key==="F") document.getElementById("full").click();
+  if(e.key==="v"||e.key==="V") toggleVue(); });
 document.getElementById("full").onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
 document.getElementById("sidebtn").onclick=()=>{ if(innerWidth<=900) document.body.classList.toggle("side"); else document.body.classList.toggle("noside"); };
 const ov=document.getElementById("qrov");
@@ -401,7 +424,7 @@ function debatChoisi(){ const rs=rowsFor("H0"); const c=countChoice(rs,DEBATS.le
 function filHTML(S){ const f=FIL_PAR_TEMPS[S.temps.id]; const d=(PLUS_PAR_TEMPS[S.temps.id]||[]).length;
   return f?`<div class="fil"><b>Fil rouge</b><span>${esc(f)}</span>${d?`<button onclick="openDrawer()">Aller plus loin (P)</button>`:""}</div>`:""; }
 function toggleHide(){ hidden=!hidden; const a=document.getElementById("ans"); if(a) a.classList.toggle("hide",hidden); const b=document.getElementById("hide"); if(b) b.textContent=hidden?"Afficher les réponses (M)":"Masquer les réponses (M)"; }
-function reveal(){ const S=STEPS[cur]; if(S.t!=="quiz") return; revealed[S.id]=true; publish(S.id+"!"); render(); }
+function reveal(){ const S=STEPS[cur]; if(S.t!=="quiz") return; revealed[S.id]=true; publish(S.id+"!"); render(); vueSync(); }
 
 /* ---------- visualisations ---------- */
 function bars(labels, counts, total, good){
@@ -522,6 +545,8 @@ function openSesCount(){ const n=ROWS.filter(r=>r.participant!=="formateur"&&r.q
 
 /* ---------- démarrage ---------- */
 const start=STEPS.findIndex(s=>"#"+s.id===location.hash);
+vf.onload=()=>vf.contentWindow.postMessage({snt:"step",step:vueStep()},location.origin);
+try{ if(localStorage.getItem("snt_vue")==="1"){ document.body.classList.add("vue"); document.getElementById("vuebtn").classList.add("on"); } }catch(e){}
 go(start>=0?start:0); refresh();
 </script>
 </body>

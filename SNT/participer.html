@@ -61,6 +61,7 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:650}
 .dot{background:var(--t)}
 .loin{background:linear-gradient(120deg,var(--tl),#fff);color:var(--ink);border-left:5px solid var(--t);border-radius:14px}
 input[type=text],textarea{border-radius:14px}
+html.apercu header{padding:26px 14px 10px}html.apercu header b{font-size:1rem}html.apercu header span{display:none}html.apercu main{padding:10px}
 </style>
 </head>
 <body>
@@ -72,7 +73,9 @@ input[type=text],textarea{border-radius:14px}
 <script>
 const app=document.getElementById("app");
 const K=n=>"snt_"+n+"_"+SESSION;
-const store={get:(n,d)=>{try{return JSON.parse(localStorage.getItem(K(n)))??d}catch(e){return d}}, set:(n,v)=>{try{localStorage.setItem(K(n),JSON.stringify(v))}catch(e){}}};
+const APERCU=QS.get("apercu")==="1";
+if(APERCU){ send=async()=>{}; document.documentElement.classList.add("apercu"); }
+const store=APERCU?{get:(n,d)=>n==="me"?{prenom:"",profil:"Aperçu"}:d,set:()=>{}}:{get:(n,d)=>{try{return JSON.parse(localStorage.getItem(K(n)))??d}catch(e){return d}}, set:(n,v)=>{try{localStorage.setItem(K(n),JSON.stringify(v))}catch(e){}}};
 const pid=store.get("pid",null)||(()=>{const v=Math.random().toString(36).slice(2,10); store.set("pid",v); return v;})();
 let me=store.get("me",null);               // {prenom, profil}
 let answers=store.get("ans",{});            // id -> valeur envoyée
@@ -126,8 +129,9 @@ function view(){
 }
 function draw(){
   if(!me) return join();
-  app.innerHTML=view()+`<p class="who">${me.prenom?esc(me.prenom)+" · ":""}${esc(me.profil)} · <button class="ghost" id="chg">changer</button></p>`;
-  document.getElementById("chg").onclick=()=>{ me=null; store.set("me",null); join(); };
+  if(APERCU){ app.innerHTML=view(); }
+  else app.innerHTML=view()+`<p class="who">${me.prenom?esc(me.prenom)+" · ":""}${esc(me.profil)} · <button class="ghost" id="chg">changer</button></p>`;
+  const chg=document.getElementById("chg"); if(chg) chg.onclick=()=>{ me=null; store.set("me",null); join(); };
   const id=(current||"").replace(/!$/,""); const S=stepById(id); if(!S) return;
   const submit=async v=>{ answers[id]=v; store.set("ans",answers); editing[id]=false; await send([row(id,String(v))]); draw(); };
   app.querySelectorAll("[data-send]").forEach(b=>b.onclick=()=>submit(b.dataset.send));
@@ -146,7 +150,10 @@ async function poll(){
     if(c!==current){ current=c; draw(); } }
   catch(e){} busy=false;
 }
-draw(); if(me){ poll(); } setInterval(poll, 3000);
+if(APERCU){
+  current=QS.get("step")||null; draw();
+  addEventListener("message",e=>{ if(e.origin!==location.origin||!e.data||e.data.snt!=="step") return; current=e.data.step; draw(); });
+} else { draw(); if(me){ poll(); } setInterval(poll, 3000); }
 </script>
 </body>
 </html>
