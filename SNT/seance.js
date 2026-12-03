@@ -226,6 +226,10 @@ const SEANCE = [
  ]},
 
  {id:"seance", titre:"Construire un projet transthématique", duree:50, items:[
+   {t:"vie", id:"V0", court:"Partir de la vie des élèves", titre:"Partir de la vie quotidienne des élèves",
+    notes:"2 minutes. Poser l'objectif : les projets partent de ce que les élèves vivent avec leur téléphone, les réseaux sociaux, l'appareil photo et l'IA. Une bonne situation-problème dérange un peu."},
+   {t:"banque", id:"V1", court:"Banque de situations-problèmes", titre:"Banque de situations-problèmes",
+    notes:"5 minutes. Filtrer par catégorie, cliquer sur une carte pour l'agrandir. Les participants voient la banque sur leur téléphone et peuvent s'en inspirer pour leur projet."},
    {t:"fils", id:"C0", court:"Six projets transthématiques", titre:"Six projets transthématiques",
     notes:"Présenter le principe en 2 minutes : un projet transthématique traverse plusieurs thèmes du programme de SNT autour d'une même question de société, au lieu de les traiter l'un après l'autre. Cliquer sur « Voir le projet » pour détailler la situation-problème, l'objectif, le pourquoi et le comment."},
    {t:"q", id:"C1", kind:"choix", court:"Choisir son projet", texte:"Quel projet transthématique voulez-vous construire ?", options:FILS.map(f=>f.q),

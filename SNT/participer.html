@@ -69,6 +69,7 @@ html.apercu header{padding:26px 14px 10px}html.apercu header b{font-size:1rem}ht
 <main id="app"></main>
 <script src="illus.js"></script>
 <script src="seance.js"></script>
+<script src="banque.js"></script>
 <script src="live.js"></script>
 <script>
 const app=document.getElementById("app");
@@ -105,6 +106,8 @@ function view(){
   const head=`<div class="pband"><div class="step">${esc(S.temps.titre)}</div>${ill(S.t==="prog"?"prog":S.temps.id)}</div>`+(H?`<div class="hat" style="background:${H.c};color:${H.ink||"#fff"}"><b>${esc(H.nom)}</b>${esc(H.role)}</div>`:"");
   if(S.t==="accueil"||S.t==="info") return `<div class="card wait">${head}<p><b>${esc(S.titre||"Bienvenue !")}</b></p><p>Gardez cette page ouverte : la prochaine question arrivera ici.</p></div>`;
   if(S.t==="prog") return `<div class="card">${head}<h1>Où en est le programme de SNT ?</h1><p class="aide">${esc(PROGRAMME.cle)}</p>${PROGRAMME.dates.map(d=>`<div class="fl"><b>${esc(d[0])}</b>${esc(d[1])}</div>`).join("")}<p class="aide" style="margin-top:10px">Regardez l'écran.</p></div>`;
+  if(S.t==="vie") return `<div class="card">${head}<h1>${esc(VIE_QUOTIDIENNE.titre)}</h1><p>${esc(VIE_QUOTIDIENNE.objectif)}</p>${VIE_QUOTIDIENNE.comment.map((c,k)=>`<div class="fl"><b>${k+1}.</b> ${esc(c)}</div>`).join("")}<p class="aide" style="margin-top:10px">Regardez l'écran.</p></div>`;
+  if(S.t==="banque") return `<div class="card">${head}<h1>Banque de situations-problèmes</h1><p class="aide">${BANQUE.length} situations. Touchez une situation pour la lire en entier.</p>${BANQUE_CATS.map(c=>`<div class="fl"><b style="color:var(--t)">${esc(c)}</b>${BANQUE.filter(b=>b.cat===c).map(b=>`<details style="margin:6px 0"><summary>« ${esc(b.q)} »${b.reel?" <small>(cas réel)</small>":""}</summary><p style="margin:6px 0">${esc(b.sp)}</p><p style="margin:6px 0"><b>En classe :</b> ${esc(b.classe)}</p></details>`).join("")}</div>`).join("")}</div>`;
   if(S.t==="fils") return `<div class="card">${head}<h1>Six projets transthématiques</h1>${FILS.map((f,k)=>`<div class="fl"><b>${k+1}. « ${esc(f.q)} »</b>${esc(f.sp)}<br><small style="color:var(--acc2)">${f.themes.map(esc).join(" · ")}</small></div>`).join("")}<p class="aide" style="margin-top:10px">Regardez l'écran : vous choisirez votre projet juste après.</p></div>`;
   if(S.t==="grille") return `<div class="card">${head}<h1>Construire le projet : 9 questions</h1><ol class="g">${GRILLE.map(g=>`<li><b>${esc(g[0])}</b>${esc(g[1])}</li>`).join("")}</ol><p class="aide">Gardez cette grille sous les yeux pendant le travail de groupe.</p></div>`;
   if(S.t==="synthese") return `<div class="card">${head}<h1>Synthèse du formateur</h1><p class="aide">Regardez l'écran : ${esc(S.titre)}.</p><div class="loin"><b>Pour aller plus loin</b><br>${esc(S.question)}</div></div>`;
