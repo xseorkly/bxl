@@ -1,7 +1,28 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Formations · Bruxelles</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:60px auto;padding:0 20px;color:#14213D;background:#F7F5EF}a{color:#D9662B;font-weight:600}</style></head>
-<body><h1>Formations · Bruxelles</h1>
-<ul><li><a href="SNT/">Formation enseignante SNT · 10-11 décembre 2026</a></li><li><a href="c2c3/">Sciences et technologie C2-C3 · atelier projets interdisciplinaires</a></li></ul>
+<link rel="stylesheet" href="c2c3/assets/clair.css">
+<style>
+body{margin:0}
+.hero{padding:70px 22px 60px}
+.hero .in,.list{max-width:980px;margin:0 auto}
+.hero .k{text-transform:uppercase;letter-spacing:.08em;font-weight:800;font-size:.85rem}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;margin:10px 0 12px}
+.hero p{font-size:1.15rem;max-width:60ch;margin:0}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;padding:36px 22px 60px}
+.f{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--sh);text-decoration:none;color:var(--ink);transition:transform .15s}
+.f:hover{transform:translateY(-3px)}
+.f small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.f h2{margin:0;font-size:1.5rem;line-height:1.2}
+.f p{margin:0;color:var(--mu)}
+.f span{margin-top:auto;font-weight:700}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:0 20px 30px}
+</style></head>
+<body>
+<header class="hero"><div class="in"><div class="k">Formations · Bruxelles</div><h1>Formations enseignantes</h1><p>Les sites des formations animées à Bruxelles : diaporamas, sites des stagiaires, ressources.</p></div></header>
+<main class="list">
+<a class="f" href="SNT/"><small style="color:#2563EB">Lycée · 10-11 décembre 2026</small><h2>Formation enseignante SNT</h2><p>Impact sociétal, données, RGPD, intelligence artificielle, projet transthématique.</p><span style="color:#2563EB">Ouvrir →</span></a>
+<a class="f" href="c2c3/"><small style="color:var(--g)">Premier degré · 3 heures</small><h2>Sciences et technologie C2-C3</h2><p>Atelier projets interdisciplinaires : vivre, comprendre, concevoir.</p><span style="color:var(--g)">Ouvrir →</span></a>
+</main>
+<footer>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</footer>
 </body></html>
