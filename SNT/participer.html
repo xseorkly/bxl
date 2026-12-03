@@ -40,11 +40,33 @@ textarea{min-height:110px}
 .hat{border-radius:12px;padding:10px 12px;margin-bottom:10px;color:#fff}.hat b{display:block}
 ol.g{padding-left:22px}ol.g li{margin:8px 0}ol.g li b{display:block;color:var(--acc2)}
 .fl{border-top:1px solid var(--line);padding:8px 0}.fl b{display:block}
+
+@font-face{font-family:"Jakarta";src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#1B2540;--paper:#F6F8FC;--line:#E5E9F2;--muted:#5F6B85;--acc:#F0643A;--acc2:#2563EB;--t:#2563EB;--tl:#E8F0FF}
+body{font-family:Jakarta,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper)}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+header::before{content:"";width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2563EB,#7C3AED 55%,#F0643A);flex:none}
+header b{font-family:Fraunces,Georgia,serif;font-size:1.15rem}header span{color:var(--muted);opacity:1}
+h1{font-family:Fraunces,Georgia,serif;font-weight:650}
+.card{border-radius:22px;border-color:var(--line);box-shadow:0 1px 2px rgba(27,37,64,.05),0 10px 30px rgba(27,37,64,.07);overflow:hidden}
+.pband{margin:-18px -18px 14px;padding:14px 18px 6px;background:linear-gradient(120deg,var(--tl),#fff 90%);display:grid;grid-template-columns:1fr 120px;align-items:center;gap:10px}
+.pband svg{width:100%;height:auto;display:block}
+.card.wait .pband,.card.big .pband{grid-template-columns:1fr}.card.wait .pband svg,.card.big .pband svg{max-width:300px;margin:0 auto}
+.step{color:var(--t)}
+.opt{border-radius:14px}.opt.sel{border-color:var(--t);background:var(--tl)}
+.scale button{border-radius:14px}.scale button.sel{border-color:var(--t);background:var(--tl)}
+.go{background:var(--t);border-radius:999px}
+.ghost{color:var(--t)}
+.dot{background:var(--t)}
+.loin{background:linear-gradient(120deg,var(--tl),#fff);color:var(--ink);border-left:5px solid var(--t);border-radius:14px}
+input[type=text],textarea{border-radius:14px}
 </style>
 </head>
 <body>
 <header><b>Formation enseignante SNT</b><span>Bruxelles · une question à la fois</span></header>
 <main id="app"></main>
+<script src="illus.js"></script>
 <script src="seance.js"></script>
 <script src="live.js"></script>
 <script>
@@ -59,7 +81,7 @@ const row=(q,v)=>({participant:pid, profil:me.profil, prenom:me.prenom||"", ques
 
 function join(){
   let sel=null;
-  app.innerHTML=`<div class="card"><div class="step">Bienvenue</div><h1>Rejoindre la formation</h1>
+  app.innerHTML=`<div class="card big"><div class="pband">${ill("accueil")}</div><div class="step">Bienvenue</div><h1>Rejoindre la formation</h1>
     <p class="aide">Une seule fois : ensuite, gardez cette page ouverte. Les questions arriveront ici.</p>
     <label for="pn"><b>Prénom</b> (facultatif)</label><input type="text" id="pn" maxlength="40" placeholder="Laisser vide pour rester anonyme" style="margin:6px 0 14px">
     <b>Vous êtes…</b>${PROFILS.map((p,k)=>`<button class="opt" data-k="${k}">${esc(p)}</button>`).join("")}
@@ -72,11 +94,12 @@ function join(){
 }
 
 function view(){
-  if(!current) return `<div class="card wait"><span class="dot"></span><p>Vous êtes connecté. La prochaine question arrive ici.</p><p>Regardez l'écran.</p></div>`;
+  if(!current) return `<div class="card wait"><div class="pband">${ill("fil")}</div><span class="dot"></span><p>Vous êtes connecté. La prochaine question arrive ici.</p><p>Regardez l'écran.</p></div>`;
   const revealed=current.endsWith("!"); const id=current.replace(/!$/,""); const S=stepById(id);
   if(!S) return `<div class="card wait"><span class="dot"></span><p>Regardez l'écran.</p></div>`;
   const H=S.hat?CHAPEAUX[S.hat]:null;
-  const head=`<div class="step">${esc(S.temps.titre)}</div>`+(H?`<div class="hat" style="background:${H.c};color:${H.ink||"#fff"}"><b>${esc(H.nom)}</b>${esc(H.role)}</div>`:"");
+  const th=THEME[S.temps.id]||THEME.accueil; document.body.style.setProperty("--t",th.c); document.body.style.setProperty("--tl",th.l);
+  const head=`<div class="pband"><div class="step">${esc(S.temps.titre)}</div>${ill(S.t==="prog"?"prog":S.temps.id)}</div>`+(H?`<div class="hat" style="background:${H.c};color:${H.ink||"#fff"}"><b>${esc(H.nom)}</b>${esc(H.role)}</div>`:"");
   if(S.t==="accueil"||S.t==="info") return `<div class="card wait">${head}<p><b>${esc(S.titre||"Bienvenue !")}</b></p><p>Gardez cette page ouverte : la prochaine question arrivera ici.</p></div>`;
   if(S.t==="prog") return `<div class="card">${head}<h1>Où en est le programme de SNT ?</h1><p class="aide">${esc(PROGRAMME.cle)}</p>${PROGRAMME.dates.map(d=>`<div class="fl"><b>${esc(d[0])}</b>${esc(d[1])}</div>`).join("")}<p class="aide" style="margin-top:10px">Regardez l'écran.</p></div>`;
   if(S.t==="fils") return `<div class="card">${head}<h1>Six projets transthématiques</h1>${FILS.map((f,k)=>`<div class="fl"><b>${k+1}. « ${esc(f.q)} »</b>${esc(f.sp)}<br><small style="color:var(--acc2)">${f.themes.map(esc).join(" · ")}</small></div>`).join("")}<p class="aide" style="margin-top:10px">Regardez l'écran : vous choisirez votre projet juste après.</p></div>`;
