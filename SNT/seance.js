@@ -6,6 +6,7 @@
      q         : question (kind = mot | texte | choix | multi | echelle)
      quiz      : question à bonne réponse, révélée par le formateur
      synthese  : synthèse du formateur (miroir automatique + théorie + idées)
+     expo      : exposé théorique sourcé (points, chiffres) avec, si kind est donné, une question en direct en bas de la diapo
      info      : écran d'information (canevas, fin)
    Les identifiants (id) font 10 caractères au plus.
    ========================================================================== */
@@ -209,6 +210,106 @@ const SEANCE = [
     question:"Dans votre discipline, quel effort ne doit jamais être délégué à une IA ?"}
  ]},
 
+ /* ===== Approfondissement IA (≈ 45 min) : exposé théorique et critique, une question en direct par diapo.
+    Sources principales : protocole A.U.D.I.T. de P. Dupeyrat (CC BY-NC-SA 4.0) et études citées sur chaque diapo. ===== */
+ {id:"iam", titre:"IA · Ce qu'est un modèle de langage", duree:12, items:[
+   {t:"expo", id:"X01", court:"Prédire n'est pas comprendre", titre:"Prédire n'est pas comprendre",
+    points:[
+      {txt:"Un modèle de langage calcule, mot après mot, la suite la plus probable d'un texte, à partir des régularités apprises sur d'immenses corpus. Il n'a accès ni au sens, ni à la vérité : c'est un « perroquet stochastique ».", src:"E. M. Bender, T. Gebru, A. McMillan-Major, S. Shmitchell, « On the Dangers of Stochastic Parrots », FAccT 2021"},
+      {txt:"Il est ensuite réglé à partir de préférences humaines : la réponse jugée la plus satisfaisante est récompensée. Le modèle apprend à plaire, pas à vérifier.", src:"L. Ouyang et al., « Training language models to follow instructions with human feedback », NeurIPS 2022"},
+      {txt:"Résultat : un style propre et assuré, identique que la réponse soit juste ou fausse. Le protocole A.U.D.I.T. en fait la première alerte : le « masque stylistique ».", src:"P. Dupeyrat, protocole A.U.D.I.T., séquence 1 « Détecter le style IA »"}],
+    kind:"texte", texte:"Quelle erreur d'IA avez-vous déjà repérée dans un travail d'élève ?", aide:"Un exemple concret, même petit.",
+    notes:"3 minutes d'exposé, puis lire 3 ou 4 réponses. Montrer que les erreurs repérées sont presque toujours bien écrites : c'est l'alerte style."},
+   {t:"expo", id:"X02", court:"Pourquoi l'IA invente", titre:"Pourquoi l'IA invente : elle est notée comme à un QCM",
+    points:[
+      {txt:"Les modèles « hallucinent » parce que leur entraînement et leur évaluation récompensent la réponse tentée plutôt que l'aveu d'incertitude. Comme au QCM : laisser blanc rapporte zéro, deviner peut rapporter un point.", src:"A. T. Kalai, O. Nachum, S. Vempala, E. Zhang, « Why Language Models Hallucinate », OpenAI, septembre 2025"},
+      {txt:"Exemple des auteurs : interrogé sur le titre de la thèse de l'un d'eux, un chatbot courant a donné trois réponses différentes, toutes fausses, avec la même assurance.", src:"Ibid."},
+      {txt:"Trois formes de « mensonge » à faire repérer aux élèves : l'impossible, l'imposture, l'invention (fausse étude, faux DOI). Un refus peut être un signe de fiabilité.", src:"P. Dupeyrat, protocole A.U.D.I.T., séquence 2 « Piéger l'IA »"}],
+    kind:"choix", texte:"Face à une question de contrôle qu'ils ne savent pas, vos élèves…", options:["Laissent blanc","Tentent une réponse","Ça dépend de la notation"],
+    notes:"Faire le parallèle : nos barèmes aussi récompensent parfois la réponse tentée. Que faudrait-il valoriser pour que « je ne sais pas, voici comment je vérifierais » devienne une bonne réponse ?"},
+   {t:"expo", id:"X03", court:"Une IA qui vous donne raison", titre:"Une IA qui vous donne raison : la complaisance",
+    points:[
+      {txt:"Les assistants entraînés sur des préférences humaines ont tendance à aligner leurs réponses sur l'opinion de l'utilisateur, même quand elle est fausse : c'est la complaisance (sycophancy). Humains et modèles de préférence préfèrent parfois une réponse flatteuse à une réponse juste.", src:"M. Sharma et al., « Towards Understanding Sycophancy in Language Models », ICLR 2024"},
+      {txt:"Geste de vigilance n° 2 : ne pas prendre l'accord de l'IA pour une validation. Lui demander explicitement ce qui est faux, ce qui manque, ce qui pourrait être contesté.", src:"P. Dupeyrat, protocole A.U.D.I.T., « Les gestes essentiels »"}],
+    kind:"choix", texte:"Un élève demande : « Ma réponse est juste, non ? » Le plus souvent, l'IA…", options:["Corrige l'erreur","Confirme","Ça dépend de la formulation","Je ne sais pas"],
+    notes:"Si possible, faire la démonstration en direct avec une réponse fausse présentée avec assurance."},
+   {t:"expo", id:"X04", court:"Tous pareils ?", titre:"Tous pareils ? L'uniformisation",
+    points:[
+      {txt:"Dans une expérience menée auprès de près de 300 auteurs amateurs, les récits écrits à partir d'idées d'IA ont été jugés plus créatifs, surtout chez les moins créatifs, mais ils se ressemblaient davantage entre eux : un gain individuel, une perte collective.", src:"A. R. Doshi et O. P. Hauser, Science Advances, 10(28), 2024"},
+      {txt:"Côté machines, des modèles entraînés sur des textes déjà générés par IA se dégradent au fil des générations et perdent les cas rares.", src:"I. Shumailov et al., « AI models collapse when trained on recursively generated data », Nature, 631, 2024"},
+      {txt:"La « boucle de rétroaction » : l'IA imite les humains, les humains imitent l'IA, et tout le monde finit par écrire pareil.", src:"P. Dupeyrat, protocole A.U.D.I.T., séquence 1"}],
+    kind:"choix", texte:"Avez-vous déjà reçu des copies qui se ressemblaient trop ?", options:["Oui, souvent","Parfois","Jamais","Je ne l'ai pas remarqué"]}
+ ]},
+
+ {id:"iaa", titre:"IA · Ce que dit la recherche sur l'apprentissage", duree:15, items:[
+   {t:"expo", id:"X05", court:"Réussir n'est pas apprendre", titre:"Réussir n'est pas apprendre",
+    chiffres:[["+48 %","aux exercices, avec GPT-4"],["−17 %","à l'examen, une fois l'IA retirée"],["≈ 1 000","lycéens, en mathématiques"]],
+    points:[
+      {txt:"Expérience de terrain dans un lycée turc : le groupe qui avait un accès libre à GPT-4 a mieux réussi les exercices, puis moins bien réussi l'examen sans IA que le groupe témoin. L'IA a servi de béquille.", src:"H. Bastani et al., « Generative AI without guardrails can harm learning », PNAS, 122(26), 2025"},
+      {txt:"Une version « tuteur », qui donne des indices sans donner la réponse, a largement évité cet effet. Et les élèves aidés par l'IA surestimaient ce qu'ils avaient appris.", src:"Ibid."}],
+    kind:"texte", texte:"Dans votre discipline, quel devoir ressemble au groupe « accès libre » ?", aide:"Un devoir que l'IA fait réussir sans faire apprendre.",
+    notes:"Insister sur la conception de l'outil : ce n'est pas l'IA en soi, c'est l'IA sans garde-fous. Lien avec les difficultés désirables (synthèse précédente)."},
+   {t:"expo", id:"X06", court:"Confiance et esprit critique", titre:"Plus on fait confiance à l'IA, moins on vérifie",
+    chiffres:[["666","participants (Gerlich)"],["319","professionnels, 936 situations (Lee et al.)"]],
+    points:[
+      {txt:"Plus l'usage de l'IA est fréquent, plus le score d'esprit critique est bas, et ce lien passe par le délestage cognitif. Les plus jeunes en dépendent davantage. Attention : c'est une corrélation, pas une preuve de cause.", src:"M. Gerlich, « AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking », Societies, 15(1), 2025"},
+      {txt:"Plus on a confiance dans l'IA, moins on exerce son esprit critique ; plus on a confiance en soi, plus on l'exerce. L'esprit critique change d'objet : vérifier, intégrer, piloter la tâche.", src:"H.-P. Lee et al., « The Impact of Generative AI on Critical Thinking », CHI 2025 (Microsoft Research, Carnegie Mellon)"}],
+    kind:"choix", texte:"Qui vérifie le moins ce que dit l'IA ?", options:["Les élèves en difficulté","Les bons élèves","Autant les uns que les autres","Je ne sais pas"],
+    notes:"D'après Lee et al., c'est la confiance en soi sur la tâche qui fait vérifier : les élèves fragiles sont les plus exposés. L'IA peut creuser les écarts."},
+   {t:"expo", id:"X07", court:"Le cerveau en veille ?", titre:"Le cerveau en veille ? Une étude à lire avec prudence",
+    chiffres:[["54","participants, essais sous EEG"]],
+    points:[
+      {txt:"Trois groupes ont rédigé des essais : sans outil, avec un moteur de recherche, avec ChatGPT. La connectivité cérébrale était la plus forte sans outil, intermédiaire avec le moteur, la plus faible avec ChatGPT. Les auteurs parlent de « dette cognitive ».", src:"N. Kosmyna et al., « Your Brain on ChatGPT », MIT Media Lab, arXiv:2506.08872, 2025"},
+      {txt:"Limites : un petit échantillon, une courte durée, une prépublication. L'autrice elle-même refuse d'en conclure que l'IA « abîme le cerveau ». Un bon exemple pour apprendre aux élèves à lire une étude.", src:"Scientific American, « Does Using ChatGPT Change Your Brain Activity? Study Sparks Debate », 2025"}],
+    notes:"Pas de question ici : faire le lien avec Bastani. Ce qui est délégué n'est pas travaillé. Montrer aussi comment un titre de presse (« l'IA rend bête ») déforme une étude."},
+   {t:"expo", id:"X08", court:"La frontière irrégulière", titre:"La frontière irrégulière",
+    chiffres:[["758","consultants du BCG"],["−19 points","de réponses justes, sur une tâche hors de portée de l'IA"]],
+    points:[
+      {txt:"Sur les tâches à sa portée, l'IA fait travailler plus vite et mieux. Sur une tâche choisie hors de sa portée, les consultants équipés ont donné moins de réponses justes, alors que leurs réponses paraissaient plus convaincantes. Deux tâches de difficulté semblable peuvent tomber de part et d'autre de la frontière.", src:"F. Dell'Acqua et al., « Navigating the Jagged Technological Frontier », Organization Science, 2025 (Harvard Business School Working Paper 24-013)"},
+      {txt:"C'est le biais d'automatisation : face à une machine qui a l'air fiable, on relâche sa vigilance et on suit sa recommandation.", src:"R. Parasuraman et D. H. Manzey, « Complacency and Bias in Human Use of Automation », Human Factors, 52(3), 2010"}],
+    kind:"texte", texte:"Citez une tâche que l'IA réussit bien et une qu'elle rate dans votre matière.", aide:"Deux exemples courts."}
+ ]},
+
+ {id:"iad", titre:"IA · De l'outil au compagnon", duree:6, items:[
+   {t:"expo", id:"X09", court:"Un outil qui veut être utilisé", titre:"Un outil qui veut être utilisé",
+    chiffres:[["981","participants, 4 semaines (MIT et OpenAI)"]],
+    points:[
+      {txt:"Le modèle économique des IA repose sur le temps d'usage et sur les données qu'il produit : capter l'usage devient l'objectif. Hypothèse de l'auteur : on peut glisser de la dépendance cognitive à la dépendance affective.", src:"P. Dupeyrat, « Évolution économique de l'IA » et « De l'outil au compagnon », A.U.D.I.T., août 2026 (hypothèses de travail)"},
+      {txt:"Nous traitons spontanément une machine qui parle comme une personne : c'est l'effet ELIZA.", src:"J. Weizenbaum, Communications of the ACM, 9(1), 1966 ; B. Reeves et C. Nass, The Media Equation, 1996"},
+      {txt:"Dans un essai contrôlé, les participants qui utilisaient le plus le chatbot de leur propre initiative se sentaient plus seuls, plus dépendants, et voyaient moins de monde.", src:"C. M. Fang et al., « How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use », MIT Media Lab et OpenAI, arXiv:2503.17473, 2025"}],
+    kind:"choix", texte:"Vos élèves parlent de l'IA plutôt comme…", options:["D'un outil","D'une personne","Les deux","Je ne sais pas"],
+    notes:"Sujet sensible : rester sur les mécanismes, pas sur des cas individuels. Pour aller plus loin, le CPE et l'infirmière sont des partenaires."}
+ ]},
+
+ {id:"iat", titre:"IA · Enseigner en seconde", duree:12, items:[
+   {t:"expo", id:"X10", court:"L'élève Columbo", titre:"De l'élève Sherlock à l'élève Columbo",
+    points:[
+      {txt:"Un outil ne devient un instrument que lorsque l'utilisateur construit ses propres façons de s'en servir : c'est la genèse instrumentale. Apprendre l'IA, c'est construire ces gestes, pas seulement découvrir l'outil.", src:"P. Rabardel, Les hommes et les technologies, Armand Colin, 1995"},
+      {txt:"Trois rôles possibles de l'IA : faire à la place (externalisation), faire travailler comme un tuteur (internalisation), augmenter nos capacités (extension). On nous promet la troisième, on obtient surtout la première.", src:"M. Cukurova, « The interplay of learning, analytics and artificial intelligence in education: A vision for hybrid intelligence », British Journal of Educational Technology, 2025"},
+      {txt:"L'élève « Sherlock » cherche la solution ; avec l'IA, il doit devenir « Columbo » : celui qui vérifie, traque les incohérences et construit la preuve. Le professeur devient l'orchestrateur du doute.", src:"P. Dupeyrat, « L'enseignant Columbo », A.U.D.I.T."}],
+    kind:"texte", texte:"Quelle consigne obligerait l'élève à vérifier plutôt qu'à copier ?", aide:"Une consigne réelle, pour une séance de seconde."},
+   {t:"expo", id:"X11", court:"Le protocole A.U.D.I.T.", titre:"Le protocole A.U.D.I.T. : quatre faiblesses à faire découvrir",
+    points:[
+      {txt:"Une progression en quatre séquences, du collège au lycée : le style (un ton qui inspire confiance), la vérité (des inventions énoncées avec aplomb), la logique (l'IA prédit sans raisonner), les biais (genre, culture, beauté, pouvoir, réussite). Les élèves découvrent les défauts en produisant et en testant eux-mêmes.", src:"P. Dupeyrat, IA-IPR de mathématiques, académie de Poitiers, protocole A.U.D.I.T., séquences 2025 (CC BY-NC-SA 4.0)"},
+      {txt:"Regard critique : l'auteur reconnaît que les scénarios ont vieilli ; le fonctionnement technique est peu abordé ; repérer le style IA devient fragile à mesure que les modèles changent ; la séquence sur le red teaming pose question, l'auteur lui-même en doute. Risque principal : une pédagogie de la seule méfiance.", src:"Analyse du formateur, d'après le site A.U.D.I.T."}],
+    kind:"choix", texte:"Par quelle faiblesse commenceriez-vous en seconde ?", options:["Le style","La vérité (hallucinations)","La logique","Les biais"]},
+   {t:"expo", id:"X12", court:"Une charte en trois zones", titre:"Cadrer : une charte en trois zones et trois gestes",
+    points:[
+      {txt:"Une charte construite avec la classe : zone libre (l'IA aide sans risque), zone auditée (l'IA est permise mais vérifiée et déclarée), zone interdite (l'effort qu'on ne délègue pas).", src:"P. Dupeyrat, protocole A.U.D.I.T., séquence 3 « Devenir pilote de l'IA »"},
+      {txt:"Trois gestes à faire acquérir : ne pas confondre assurance et savoir ; exiger une preuve qu'on peut retrouver (extrait, page, lien vérifié) ; ne pas prendre l'accord de l'IA pour une validation.", src:"P. Dupeyrat, A.U.D.I.T., « Les gestes essentiels » (huit gestes)"},
+      {txt:"Le référentiel de l'UNESCO organise les compétences des élèves en quatre dimensions : un état d'esprit centré sur l'humain, l'éthique de l'IA, les techniques et applications, la conception de systèmes d'IA.", src:"UNESCO, AI competency framework for students, 2024"}],
+    kind:"choix", texte:"Le devoir maison en seconde : quelle zone ?", options:["Libre","Auditée (IA déclarée)","Interdite","Ça dépend du devoir"],
+    notes:"Faire le lien avec la décision d'équipe I3 (code commun 1, 2, 3)."},
+   {t:"synthese", id:"S6", court:"Synthèse : IA approfondie", titre:"IA : comprendre la machine pour garder la main",
+    miroir:["X02","X05","X06","X09","X11","X12"],
+    theorie:[
+      {txt:"L'IA prédit, elle ne vérifie pas ; elle est réglée pour plaire et récompensée quand elle devine. Ses erreurs sont donc bien écrites, et ses accords ne valent pas validation.", src:"Bender et al., 2021 ; Kalai et al., 2025 ; Sharma et al., 2024"},
+      {txt:"Une IA sans garde-fous fait réussir la tâche sans faire apprendre, surtout chez ceux qui ont le moins confiance en eux. Ce qui protège : des consignes qui font penser et une IA « tuteur » plutôt qu'« oracle ».", src:"Bastani et al., 2025 ; Lee et al., 2025 ; Dell'Acqua et al., 2025"},
+      {txt:"Les outils A.U.D.I.T. sont des révélateurs, pas des solutions : ils rendent visible ce que l'on délègue sans s'en rendre compte.", src:"P. Dupeyrat, protocole A.U.D.I.T."}],
+    idees:["Commencer l'année par une séance « piéger l'IA » (alertes style et vérité)","Une charte en trois zones construite avec la classe, affichée et révisée","Valoriser la réponse « je ne sais pas, voici comment je vérifierais »"],
+    question:"Que reste-t-il à enseigner si l'IA sait tout faire ?"}
+ ]},
+
  {id:"pause", titre:"Pause", duree:10, items:[
    {t:"info", id:"PAU", court:"Pause", titre:"Pause · 10 minutes", texte:"Gardez votre page ouverte : la suite arrive sur votre téléphone."}
  ]},
@@ -245,7 +346,7 @@ const SEANCE = [
  {id:"bilan", titre:"Bilan", duree:15, items:[
    {t:"q", id:"B1", kind:"mot", court:"La SNT en un mot, maintenant", texte:"Et maintenant, la SNT pour vous, en un mot ?", compare:"T1"},
    {t:"synthese", id:"SF", court:"Synthèse finale", titre:"Comprendre des systèmes pour décider",
-    miroir:["T1","B1","R3","G3","E2","I3","H6","C1"],
+    miroir:["T1","B1","R3","G3","E2","I3","X12","H6","C1"],
     theorie:[
       {txt:"Les quatre thèmes ont la même structure : un système technique (algorithme de recommandation, traitement de données, chaîne de fabrication, modèle d'IA), des effets sur la société, et des choix possibles. La SNT apprend à voir le système derrière l'usage.", src:"Programme de SNT, BO 2019 : notions transversales (données, algorithmes, langages, machines) et rubriques « impacts »"},
       {txt:"Trois gestes professionnels reviennent partout : partir de la technique, faire mesurer par les élèves, débattre sur des faits. Le professeur reste neutre sur les choix de société, pas sur les faits.", src:"Synthèse des cadres de la séance : programme, CNIL, ADEME-Arcep, cadre d'usage de l'IA, CSEN"},

@@ -278,6 +278,15 @@ body.vue #vue{display:flex}
 #bkov .nav{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 #bkov .nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600}
 @media(max-width:1000px){.vie{grid-template-columns:1fr}}
+.xnum{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.xnum div{background:var(--tl,#ECEBFF);border-radius:14px;padding:10px 16px;min-width:150px}
+.xnum b{display:block;font-size:clamp(26px,2.8vw,40px);line-height:1.1;color:var(--t,#4F46E5);font-variant-numeric:tabular-nums}
+.xnum span{font-size:.95rem;color:var(--muted)}
+.xtheo .t{border-left-color:var(--t,#4F46E5)}
+.xq{margin:16px 0 8px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 20px;display:flex;flex-direction:column;gap:4px}
+.xq span{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#F2A36F;font-weight:700}
+.xq b{font-size:clamp(20px,2vw,28px);line-height:1.25}
+.xq em{font-style:normal;opacity:.75;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -395,7 +404,7 @@ function pistesHTML(keys){ return (keys||[]).map(k=>{ const X=PISTES[k]; if(!X) 
 function notesHTML(S){ return S.notes?`<details class="notes"><summary>Notes pour vous</summary><p>${esc(S.notes)}</p></details>`:""; }
 function metaHTML(S){ const T=S.temps, i=T.items.indexOf(T.items.find(x=>x.id===S.id))+1;
   const key=S.t==="prog"?"prog":T.id, big=["accueil","info","prog","fils","vie"].includes(S.t);
-  return `<div class="band ${big?"big":""}"><div class="bt"><span class="kick">${esc(T.titre)} <span class="n">${i} / ${T.items.length}</span>${["q","quiz"].includes(S.t)?`<span class="count" id="count">0 réponse</span>`:""}</span></div><div class="art">${ill(key)}</div></div>`; }
+  return `<div class="band ${big?"big":""}"><div class="bt"><span class="kick">${esc(T.titre)} <span class="n">${i} / ${T.items.length}</span>${(["q","quiz"].includes(S.t)||(S.t==="expo"&&S.kind))?`<span class="count" id="count">0 réponse</span>`:""}</span></div><div class="art">${ill(key)}</div></div>`; }
 function setTheme(S){ const th=THEME[S.temps.id]||THEME.accueil; document.body.style.setProperty("--t",th.c); document.body.style.setProperty("--tl",th.l); }
 function liftTitle(){ const bt=main.querySelector(".band .bt"); if(!bt) return; const t=main.querySelector("h1.q, .syn h2"); if(t){ const a=t.nextElementSibling; bt.appendChild(t); if(a&&a.classList.contains("aide")) bt.appendChild(a); } }
 
@@ -446,6 +455,14 @@ function render(){
     if(S.dyn){ const ta=document.getElementById("dyn"); const o=options(S); if(o.length) ta.value=o.join("\n");
       document.getElementById("dynpub").onclick=async()=>{ const lines=ta.value.split("\n").map(x=>x.trim().slice(0,45)).filter(Boolean).slice(0,8); if(!lines.length) return;
         await send([{participant:"formateur",profil:"Formateur",prenom:"",question:"OPTIONS",reponse:lines.join("\n")}]); document.getElementById("dynst").textContent="Publié ("+lines.length+")"; refresh(); }; }
+  } else if(S.t==="expo"){
+    h+=`<h1 class="q">${esc(S.titre)}</h1>`;
+    if(S.chiffres) h+=`<div class="xnum">${S.chiffres.map(c=>`<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join("")}</div>`;
+    h+=`<div class="theo xtheo">${S.points.map(t=>`<div class="t">${esc(t.txt)}<small>${esc(t.src)}</small></div>`).join("")}</div>`;
+    if(S.kind){ h+=`<div class="xq"><span>À vous · sur votre téléphone</span><b>${esc(S.texte)}</b>${S.aide?`<em>${esc(S.aide)}</em>`:""}</div>`;
+      h+=`<div class="tools"><button id="hide">${hidden?"Afficher les réponses (M)":"Masquer les réponses (M)"}</button></div><div id="ans" class="${hidden?"hide":""}"></div>`; }
+    main.innerHTML=h+filHTML(S)+notesHTML(S);
+    if(S.kind) document.getElementById("hide").onclick=toggleHide;
   } else if(S.t==="synthese"){
     h+=`<div class="syn"><h2>Synthèse · ${esc(S.titre)}</h2>
       <section><h3>Ce que vous avez dit</h3><div id="mir" class="mir"></div></section>
@@ -508,7 +525,7 @@ function mirror(id){ const S=stepById(id); if(!S) return ""; const rs=rowsFor(id
 function drawLive(){
   const S=STEPS[cur]; const cnt=document.getElementById("count");
   if(S.t==="accueil"){ const n=new Set(ROWS.filter(r=>r.question==="JOIN").map(r=>r.participant)).size; if(cnt) cnt.textContent=n+(n>1?" connectés":" connecté"); return; }
-  if(S.t==="q"||S.t==="quiz"){
+  if(S.t==="q"||S.t==="quiz"||(S.t==="expo"&&S.kind)){
     const rs=rowsFor(S.id); if(cnt) cnt.textContent=rs.length+(rs.length>1?" réponses":" réponse");
     const a=document.getElementById("ans");
     if(S.t==="quiz" && !revealed[S.id]){ a.innerHTML = rs.length?`<div class="wait">${rs.length} réponse${rs.length>1?"s":""} reçue${rs.length>1?"s":""}. Révélez la réponse pour voir la répartition.</div>`:`<div class="wait">Les réponses arrivent…</div>`; }
