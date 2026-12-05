@@ -7,6 +7,10 @@ const THEME = {
   rgpd:   {c:"#0284C7", l:"#E3F4FC", nom:"Données"},
   env:    {c:"#059669", l:"#E2F6EE", nom:"Environnement"},
   ia:     {c:"#4F46E5", l:"#ECEBFF", nom:"Intelligence artificielle"},
+  iam:    {c:"#4338CA", l:"#E9E8FF", nom:"IA · la machine"},
+  iaa:    {c:"#6D28D9", l:"#F0E9FF", nom:"IA · apprendre"},
+  iad:    {c:"#9333EA", l:"#F5E8FF", nom:"IA · dépendance"},
+  iat:    {c:"#4F46E5", l:"#ECEBFF", nom:"IA · enseigner"},
   pause:  {c:"#D97706", l:"#FEF3DC", nom:"Pause"},
   debat:  {c:"#EA580C", l:"#FFEDE2", nom:"Débat"},
   seance: {c:"#0D9488", l:"#E0F5F2", nom:"Projet"},
@@ -144,4 +148,5 @@ const ILL = (()=>{
     <text x="236" y="161" font-family="Plus Jakarta Sans,Arial" font-weight="700" font-size="11" fill="#0D9488">ensuite</text>`,"Réfléchir d'abord, l'outil ensuite")
   };
 })();
+ILL.iam=ILL.ia; ILL.iaa=ILL.ia; ILL.iad=ILL.ia; ILL.iat=ILL.seance||ILL.ia;
 const ill = k => ILL[k] || "";

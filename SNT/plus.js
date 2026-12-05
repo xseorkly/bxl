@@ -302,7 +302,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil","souv"], tour:["fil","inter"], rs:["rs","eco","tel"], rgpd:["rgpd","eco","souv"], env:["env"], ia:["ia","eco","souv"], pause:["fil"], debat:["chapeaux","eco","ia","tel"], seance:["inter","chapeaux"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil","souv"], tour:["fil","inter"], rs:["rs","eco","tel"], rgpd:["rgpd","eco","souv"], env:["env"], ia:["ia","eco","souv"], iam:["ia"], iaa:["ia"], iad:["ia","eco"], iat:["ia","inter"], pause:["fil"], debat:["chapeaux","eco","ia","tel"], seance:["inter","chapeaux"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",
@@ -310,6 +310,10 @@ const FIL_PAR_TEMPS = {
   rgpd:"Savoir ce qu'on livre de soi, et exercer ses droits : la maîtrise plutôt que la méfiance.",
   env:"Mesurer avant de culpabiliser : des faits, puis des choix.",
   ia:"Réfléchir d'abord, l'IA ensuite : l'effort de pensée ne se délègue pas.",
+  iam:"Une IA prédit, elle ne vérifie pas : ses erreurs sont bien écrites.",
+  iaa:"Réussir la tâche n'est pas apprendre : l'effort délégué n'est pas travaillé.",
+  iad:"Un outil conçu pour être utilisé le plus longtemps possible n'est pas neutre.",
+  iat:"Former des élèves Columbo : ils vérifient avant de croire.",
   debat:"Séparer les faits, les émotions, les risques et les idées : c'est déjà de l'esprit critique.",
   seance:"Une question de société qui traverse le programme : l'élève relie les thèmes et réfléchit au lieu d'empiler des notions.",
   bilan:"Maître de l'outil, pas son esclave."

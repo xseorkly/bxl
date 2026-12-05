@@ -569,6 +569,60 @@ const RESSOURCES = [
 "intro": "Pour préparer le volet IA du programme de 2027, ces ressources suivent trois temps : comprendre comment une IA apprend, l'entraîner soi-même, puis débattre de ses biais, de son cadre légal et de son coût environnemental.",
 "items": [
 {
+"n": "Protocole A.U.D.I.T. (P. Dupeyrat, Forge des communs numériques)",
+"u": "https://intelligence-artificielle-esprit-critique-et-enseignement.forge.apps.education.fr/audit-ia/",
+"d": "Analyser, Utiliser, Douter, Interroger, Tester : séquences collège-lycée (style, hallucinations, raisonnement, biais), huit gestes de vigilance, réflexions sur la dépendance. CC BY-NC-SA 4.0",
+"s": ""
+},
+{
+"n": "Bastani et al., « Generative AI without guardrails can harm learning », PNAS, 2025",
+"u": "https://doi.org/10.1073/pnas.2422633122",
+"d": "Près de 1 000 lycéens : +48 % aux exercices avec GPT-4, −17 % à l'examen sans IA ; la version tuteur limite l'effet",
+"s": ""
+},
+{
+"n": "Kalai et al., « Why Language Models Hallucinate », OpenAI, 2025",
+"u": "https://openai.com/index/why-language-models-hallucinate/",
+"d": "Les hallucinations persistent parce que l'évaluation récompense la réponse tentée plutôt que l'aveu d'incertitude",
+"s": ""
+},
+{
+"n": "Lee et al., « The Impact of Generative AI on Critical Thinking », CHI 2025",
+"u": "https://doi.org/10.1145/3706598.3713778",
+"d": "319 professionnels : la confiance dans l'IA va avec moins d'esprit critique, la confiance en soi avec plus",
+"s": ""
+},
+{
+"n": "Gerlich, « AI Tools in Society », Societies, 2025",
+"u": "https://doi.org/10.3390/soc15010006",
+"d": "666 participants : usage fréquent de l'IA, délestage cognitif et esprit critique (corrélation)",
+"s": ""
+},
+{
+"n": "Dell'Acqua et al., « Navigating the Jagged Technological Frontier », Organization Science, 2025",
+"u": "https://doi.org/10.1287/orsc.2025.21838",
+"d": "758 consultants : gains à l'intérieur de la frontière, −19 points de réponses justes au-dehors",
+"s": ""
+},
+{
+"n": "Doshi et Hauser, « Generative AI enhances individual creativity but reduces the collective diversity of novel content », Science Advances, 2024",
+"u": "https://doi.org/10.1126/sciadv.adn5290",
+"d": "Gain individuel, uniformisation collective",
+"s": ""
+},
+{
+"n": "Kosmyna et al., « Your Brain on ChatGPT », MIT Media Lab, 2025",
+"u": "https://arxiv.org/abs/2506.08872",
+"d": "Étude EEG sur 54 participants : « dette cognitive » (prépublication, à lire avec prudence)",
+"s": ""
+},
+{
+"n": "Fang et al., « Psychosocial Effects of Extended Chatbot Use », MIT Media Lab et OpenAI, 2025",
+"u": "https://arxiv.org/abs/2503.17473",
+"d": "Essai contrôlé sur 981 participants : usage intensif, solitude et dépendance",
+"s": ""
+},
+{
 "n": "Parcours Pix « L'essentiel sur l'IA » – présentation (académie de Paris)",
 "u": "https://www.ac-paris.fr/pix-ia-133911",
 "d": "Deux parcours élèves de 35 à 45 min : fonctionnement des IA génératives, données, enjeux",

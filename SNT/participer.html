@@ -110,6 +110,7 @@ function view(){
   if(S.t==="banque") return `<div class="card">${head}<h1>Banque de situations-problèmes</h1><p class="aide">${BANQUE.length} situations. Touchez une situation pour la lire en entier.</p>${BANQUE_CATS.map(c=>`<div class="fl"><b style="color:var(--t)">${esc(c)}</b>${BANQUE.filter(b=>b.cat===c).map(b=>`<details style="margin:6px 0"><summary>« ${esc(b.q)} »${b.reel?" <small>(cas réel)</small>":""}</summary><p style="margin:6px 0">${esc(b.sp)}</p><p style="margin:6px 0"><b>En classe :</b> ${esc(b.classe)}</p></details>`).join("")}</div>`).join("")}</div>`;
   if(S.t==="fils") return `<div class="card">${head}<h1>Six projets transthématiques</h1>${FILS.map((f,k)=>`<div class="fl"><b>${k+1}. « ${esc(f.q)} »</b>${esc(f.sp)}<br><small style="color:var(--acc2)">${f.themes.map(esc).join(" · ")}</small></div>`).join("")}<p class="aide" style="margin-top:10px">Regardez l'écran : vous choisirez votre projet juste après.</p></div>`;
   if(S.t==="grille") return `<div class="card">${head}<h1>Construire le projet : 9 questions</h1><ol class="g">${GRILLE.map(g=>`<li><b>${esc(g[0])}</b>${esc(g[1])}</li>`).join("")}</ol><p class="aide">Gardez cette grille sous les yeux pendant le travail de groupe.</p></div>`;
+  if(S.t==="expo"&&!S.kind) return `<div class="card">${head}<h1>${esc(S.titre)}</h1>${(S.chiffres||[]).map(c=>`<div class="fl"><b>${esc(c[0])}</b> ${esc(c[1])}</div>`).join("")}<p class="aide" style="margin-top:10px">Regardez l'écran.</p></div>`;
   if(S.t==="synthese") return `<div class="card">${head}<h1>Synthèse du formateur</h1><p class="aide">Regardez l'écran : ${esc(S.titre)}.</p><div class="loin"><b>Pour aller plus loin</b><br>${esc(S.question)}</div></div>`;
   const sent=answers[id]!==undefined && !editing[id];
   if(S.t==="quiz"){
@@ -128,7 +129,7 @@ function view(){
   if(S.kind==="multi"){ const opts=S.dyn?OPTS:S.options; const sel=draft[id]||[];
     if(!opts.length) body=`<p class="wait"><span class="dot"></span><br>Le formateur prépare les propositions…</p>`;
     else body=opts.map((o,k)=>`<button class="opt ${sel.includes(k)?"sel":""}" data-tog="${k}">${esc(o)}</button>`).join("")+`<p class="err" id="er"></p><button class="go" id="snd">Envoyer</button>`; }
-  return `<div class="card">${head}<h1>${esc(S.texte)}</h1>${S.aide?`<p class="aide">${esc(S.aide)}</p>`:""}${body}</div>`;
+  return `<div class="card">${head}${S.t==="expo"?`<p class="aide" style="margin:0 0 4px">${esc(S.titre)}</p>`:""}<h1>${esc(S.texte)}</h1>${S.aide?`<p class="aide">${esc(S.aide)}</p>`:""}${body}</div>`;
 }
 function draw(){
   if(!me) return join();
