@@ -165,7 +165,7 @@ const SEANCE = [
     expli:"15 ans (article 45 de la loi Informatique et Libertés). En dessous, l'accord d'un parent s'ajoute à celui du mineur. La CNIL précise que ce n'est pas une « majorité numérique globale »."},
    {t:"q", id:"G1", kind:"multi", court:"Les données de vos élèves", texte:"Quelles données de vos élèves passent par vos outils ?", aide:"Plusieurs réponses possibles.",
     options:["ENT et vie scolaire","Quiz et exercices en ligne","Formulaires","Photos ou vidéos de classe","IA grand public","Applications sur téléphone","Je ne sais pas vraiment"], pistes:["rg1"]},
-   {t:"q", id:"G2", kind:"choix", court:"Votre DPO", texte:"Savez-vous qui est le délégué à la protection des données (DPO) de votre établissement ?", options:["Oui, et je l'ai déjà sollicité","Oui, de nom","Non"]},
+   {t:"q", id:"G2", kind:"choix", court:"Votre DPO", texte:"Savez-vous qui est le délégué à la protection des données (DPO) de votre établissement ?", options:["Oui, et je l'ai déjà sollicité","Oui, de nom","Non"], plus:"dpo"},
    {t:"q", id:"G3", kind:"choix", court:"Décision d'équipe", texte:"Une liste d'outils validés avec le DPO, partagée par toute l'équipe ?", options:OUI_NON, pistes:["rg2"]},
    {t:"synthese", id:"S3", court:"Synthèse : données", titre:"Données : maîtriser ce qu'on sait de nous",
     miroir:["Z6","G1","G2","G3"],

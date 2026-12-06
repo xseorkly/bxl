@@ -169,6 +169,36 @@ const DECKS = {
     "CPE et vie scolaire : cyberharcèlement, programme pHARe. Lettres, philosophie, EMC : le débat argumenté."]},
   {fil:true}]},
 
+ dpo:{titre:"Le DPO : qui est-ce, à quoi sert-il ?", slides:[
+  {t:"Le DPO, c'est le conseiller « données personnelles » de l'établissement", p:[
+    "DPO veut dire Data Protection Officer. En français : délégué à la protection des données (DPD). C'est la même fonction.",
+    "Le RGPD l'impose à tous les organismes publics : État, collectivités, établissements publics.",
+    "Il peut être une personne de l'établissement ou extérieure, et un même DPO peut suivre plusieurs organismes."],
+   s:["RGPD, articles 37 à 39","CNIL, « Désigner un délégué à la protection des données »"]},
+  {t:"Ce qu'il fait", p:[
+    "Il informe et conseille la direction et les personnels sur les règles à respecter.",
+    "Il vérifie que l'établissement respecte bien le RGPD.",
+    "Il donne son avis avant la mise en place d'un nouvel outil ou d'un nouveau fichier.",
+    "Il est le contact de la CNIL, et celui des élèves, des familles et des personnels qui veulent exercer leurs droits (voir, corriger, effacer leurs données)."],
+   s:["RGPD, article 39","Éduscol, « Délégués à la protection des données »"]},
+  {t:"Ce qu'il n'est pas", p:[
+    "Ce n'est pas lui le responsable : c'est le responsable du traitement, en général le chef d'établissement. Cette responsabilité ne peut pas lui être transférée.",
+    "Il ne décide pas à votre place : il conseille, la direction décide.",
+    "Il est indépendant : on ne lui donne pas d'ordres sur ses missions, il peut alerter la direction au plus haut niveau, et il ne doit pas être juge et partie."],
+   s:["CNIL, « Devenir délégué à la protection des données »","RGPD, article 38"]},
+  {t:"Qui est votre DPO ?", p:[
+    "En France : chaque académie a un délégué académique à la protection des données, qui conseille les chefs d'établissement.",
+    "Dans le réseau AEFE : l'Agence a une déléguée à la protection des données (dpo.aefe@diplomatie.gouv.fr), avec un guide RGPD pour les établissements en gestion directe.",
+    "Dans un établissement conventionné ou partenaire, l'organisme gestionnaire a souvent ses propres obligations : demandez à votre direction qui est votre DPO. Son contact figure dans les mentions d'information de l'établissement."],
+   s:["Éduscol, « Délégués à la protection des données »","AEFE, Guide RGPD des établissements en gestion directe, 2023"]},
+  {t:"Quand le contacter ? Exemples pour un professeur de SNT", p:[
+    "Avant d'utiliser une nouvelle application ou une IA avec les élèves, surtout si elle demande de créer des comptes élèves.",
+    "Si vous voulez collecter des données d'élèves pour un projet (questionnaire, photos, localisation).",
+    "En cas de problème : données envoyées par erreur, mot de passe divulgué, fuite. Prévenez tout de suite la direction et le DPO : l'établissement n'a que 72 heures pour avertir la CNIL.",
+    "Quand un élève ou un parent demande à voir ou à effacer ses données."],
+   s:["RGPD, article 33 (notification d'une violation de données en 72 heures)","CNIL, bonnes pratiques des outils collaboratifs dans l'enseignement"]},
+  {fil:true}]},
+
  rgpd:{titre:"Données personnelles : ce que dit le droit, ce que dit la recherche", slides:[
   {t:"Le RGPD en bref", p:[
     "Règlement européen 2016/679, applicable depuis le 25 mai 2018 dans toute l'Union européenne.",
@@ -392,7 +422,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["impact","diff","fil"], rs:["rs","tel","sante"], rgpd:["rgpd"], env:["env"], ia:["ia"], iam:["ia"], iaa:["ia"], iad:["ia"], iat:["ia"], pause:["fil"], debat:["chapeaux"], seance:["inter"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["impact","diff","fil"], rs:["rs","tel","sante"], rgpd:["rgpd","dpo"], env:["env"], ia:["ia"], iam:["ia"], iaa:["ia"], iad:["ia"], iat:["ia"], pause:["fil"], debat:["chapeaux"], seance:["inter"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",
