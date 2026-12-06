@@ -368,6 +368,7 @@ function go(k){
   history.replaceState(null,"","#"+S.id);
   publish(S.id+(S.t==="quiz"&&revealed[S.id]?"!":""));
   drawSide(); render(); main.scrollTop=0; vueSync();
+  if(DR.open&&DR.mode==="deck"){ DR.only=null; const ks=decksHere(); if(!ks.includes(DR.deck)){ DR.deck=ks[0]; DR.i=0; } drawD(); }
 }
 /* ---------- vue stagiaire ---------- */
 const vf=document.getElementById("vueframe"); let vueLoaded=false;
@@ -569,10 +570,11 @@ function drawRes(q){
 function drawResList(q){ const f=q.toLowerCase(); const cats=RESSOURCES.map(c=>({...c,items:c.items.filter(i=>!f||(i.n+" "+i.d+" "+i.s+" "+c.cat).toLowerCase().includes(f))})).filter(c=>c.items.length);
   document.getElementById("rl").innerHTML=cats.map(c=>`<div class="rcat"><h3>${esc(c.cat)}</h3>${c.items.map(i=>`<div class="ri">${i.s?`<small>${esc(i.s)}</small><br>`:""}<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.n)}</a><p>${esc(i.d)}</p></div>`).join("")}</div>`).join("")||"<p>Aucun résultat.</p>"; }
 document.getElementById("resbtn").onclick=()=>(DR.open&&DR.mode==="res")?closeDrawer():openRes();
-function decksHere(){ if(DR.mode==="deck" && /^p\d$/.test(DR.deck||"")) return [DR.deck, FILS[+DR.deck.slice(1)].deck, "inter"];
-  const ks=PLUS_PAR_TEMPS[STEPS[cur].temps.id]||["fil"]; return (DR.deck&&!ks.includes(DR.deck)&&DR.mode==="deck"&&DECKS[DR.deck])?[DR.deck,...ks]:ks; }
-function openDrawer(key){ DR.mode="deck"; if(key) DR.deck=key; else if(/^p\d$/.test(DR.deck||"")) DR.deck=null; const ks=decksHere(); DR.deck=key||(ks.includes(DR.deck)?DR.deck:ks[0]); DR.i=0; DR.open=true; drawer.classList.add("on"); drawD(); }
-function closeDrawer(){ DR.open=false; drawer.classList.remove("on","wide"); document.getElementById("dwide").textContent="Projeter en grand"; }
+function decksHere(){ if(DR.only&&DECKS[DR.only]) return [DR.only];
+  const T=STEPS[cur].temps.id; if(T==="debat"){ const d=debatChoisi(); return ["chapeaux",...(d&&d.deck&&DECKS[d.deck]?[d.deck]:[])]; }
+  return (PLUS_PAR_TEMPS[T]||["fil"]).filter(k=>DECKS[k]); }
+function openDrawer(key){ DR.mode="deck"; DR.only=(key&&DECKS[key])?key:null; const ks=decksHere(); DR.deck=DR.only||(ks.includes(DR.deck)?DR.deck:ks[0]); DR.i=0; DR.open=true; drawer.classList.add("on"); drawD(); }
+function closeDrawer(){ DR.open=false; DR.only=null; drawer.classList.remove("on","wide"); document.getElementById("dwide").textContent="Projeter en grand"; }
 function dGo(i){ if(DR.mode==="res") return; const n=DECKS[DR.deck].slides.length; DR.i=Math.max(0,Math.min(n-1,i)); drawD(); }
 function drawD(){
   const ks=decksHere(); const D=DECKS[DR.deck]; const sl=D.slides[DR.i];

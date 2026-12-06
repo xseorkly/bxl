@@ -357,7 +357,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil","souv"], tour:["impact","diff","fil","inter"], rs:["rs","eco","tel"], rgpd:["rgpd","eco","souv"], env:["env"], ia:["ia","eco","souv"], iam:["ia"], iaa:["ia"], iad:["ia","eco"], iat:["ia","inter"], pause:["fil"], debat:["chapeaux","eco","ia","tel"], seance:["inter","chapeaux"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["impact","diff","fil"], rs:["rs","tel"], rgpd:["rgpd"], env:["env"], ia:["ia"], iam:["ia"], iaa:["ia"], iad:["ia"], iat:["ia"], pause:["fil"], debat:["chapeaux"], seance:["inter"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",
