@@ -233,11 +233,11 @@
     const nom = $s('ses-nom').value.trim();
     if (!nom) { msg('Donne un nom à la session.'); $s('ses-nom').focus(); return; }
     if (!URL_SCRIPT) { repartir(); msg('Session « ' + nom + ' » démarrée ✓ Le mur est vide.'); charger(); return; }
-    action($s('ses-go'), { action: 'nouvel_atelier', nom }, j => { $s('ses-nom').value = ''; return 'Session « ' + j.nom + ' » démarrée ✓ Le mur est vide.' + (j.archive ? ' La précédente est archivée.' : ''); });
+    action($s('ses-go'), { action: 'nouvel_atelier', nom }, j => { $s('ses-nom').value = ''; return 'Session « ' + (j.nom || nom) + ' » démarrée ✓ Le mur est vide.' + (j.archive ? ' La précédente est archivée.' : ''); });
   }
   function reprendre(a) {
     if (!confirm('Reprendre la session « ' + a.nom + ' » ?\nLa session en cours sera archivée (rien n’est perdu).')) return;
-    action($s('ses-list'), { action: 'reprendre', feuille: a.feuille }, j => 'Session « ' + j.nom + ' » reprise ✓');
+    action($s('ses-list'), { action: 'reprendre', feuille: a.feuille }, j => 'Session « ' + (j.nom || a.nom) + ' » reprise ✓');
   }
   function effacer() {
     if (!URL_SCRIPT) { if (!confirm('Effacer les réponses enregistrées sur cet appareil ?')) return; repartir(); msg('Réponses effacées ✓'); charger(); return; }
