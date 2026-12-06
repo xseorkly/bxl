@@ -48,7 +48,7 @@ body.panel-on #panel{display:flex}
   function basculer(etat) {
     ouvert = etat === undefined ? !ouvert : etat; ecrire('panel-ouvert', ouvert);
     document.body.classList.toggle('panel-on', ouvert);
-    if (ouvert) afficher(ongletDe(document.querySelector('.slide.active')));
+    if (ouvert) afficher(suivre || !ongletActuel ? ongletDe(document.querySelector('.slide.active')) : ongletActuel);
     dispatchEvent(new Event('resize'));
   }
   panel.querySelector('#pn-fermer').addEventListener('click', () => basculer(false));
@@ -80,7 +80,20 @@ body.panel-on #panel{display:flex}
     b.id = 'b-panel'; b.textContent = 'Vue stagiaire'; b.title = 'Afficher le site de l’atelier à côté des diapositives (A)';
     b.addEventListener('click', () => basculer());
     ctrl.insertBefore(b, document.getElementById('b-nouvel') || document.getElementById('b-help'));
+    const m = document.createElement('button');
+    m.id = 'b-mur'; m.textContent = 'Mur'; m.title = 'Afficher le mur commun de tous les stagiaires (M)';
+    m.addEventListener('click', ouvrirMur);
+    ctrl.insertBefore(m, b.nextSibling);
   }
+  function ouvrirMur() {
+    suivre = false; ecrire('panel-suivre', false); panel.querySelector('#pn-suivre').checked = false;
+    ongletActuel = 'mur';
+    if (!ouvert) basculer(true); else afficher('mur');
+  }
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('textarea,select,input:not([type=checkbox])')) return;
+    if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); ouvrirMur(); }
+  });
   bouton();
   if (ouvert) basculer(true);
 })();

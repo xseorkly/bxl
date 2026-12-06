@@ -31,6 +31,11 @@
       const max = e[0][1];
       return [de('mot').length, '<div class="lv-nuage">' + e.map(([m, k]) => `<span style="font-size:${(22 + 34 * k / max).toFixed(0)}px;font-weight:${k > 1 ? 800 : 600}">${esc(m)}</span>`).join('') + '</div>'];
     },
+    pratiques() {
+      const p = de('pratique');
+      if (!p.length) return [0, vide('Les projets envoyés depuis le site s’afficheront ici, au fur et à mesure.')];
+      return [p.length, '<div class="lv-cartes">' + p.slice().reverse().map(c => { const d = c.donnees || {}; return `<div class="lv-carte"><b>${esc(d.activite || 'Projet')}</b><small>${esc(c.groupe)}${d.niveau ? ' · ' + esc(d.niveau) : ''}${d.lien ? ' · relié à ' + esc(d.lien) : ''}${d.frein ? ' · frein : ' + esc(d.frein) : ''}</small></div>`; }).join('') + '</div>'];
+    },
     freins() {
       const p = de('pratique');
       if (!p.length) return [0, vide('Les réponses du mur des pratiques s’afficheront ici.')];
