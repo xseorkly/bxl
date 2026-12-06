@@ -60,3 +60,11 @@ input[type=text],input[type=number],textarea,select{border-radius:12px!important
 #overview{background:#F6F8FC}#overview button{box-shadow:var(--sh);border-color:var(--line)}#overview button.cur{border-color:var(--t)}
 /* affiches : écran seulement, l'impression garde les couleurs d'origine */
 @media screen{.bar a,.bar button{border-radius:999px!important}}
+
+/* en-tête : liens lisibles sur fond blanc, et mise en page sur téléphone */
+body>header:not(.hero) p a{color:var(--accent,#0D9488)!important;font-weight:600}
+@media (max-width:700px){
+  body>header:not(.hero){flex-wrap:wrap;row-gap:4px}
+  body>header:not(.hero) h1{flex:1 1 calc(100% - 50px);font-size:1.05rem}
+  body>header:not(.hero) p{flex:1 1 100%}
+}

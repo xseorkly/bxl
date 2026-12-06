@@ -34,7 +34,7 @@
     freins() {
       const p = de('pratique');
       if (!p.length) return [0, vide('Les réponses du mur des pratiques s’afficheront ici.')];
-      return [p.length, '<div class="lv-cartes">' + p.map(c => `<div class="lv-carte"><b>${esc(c.donnees.frein || '—')}</b><small>${esc(c.donnees.activite || '')}${c.donnees.lien ? ' · relié à ' + esc(c.donnees.lien) : ''}</small></div>`).join('') + '</div>'];
+      return [p.length, '<div class="lv-cartes">' + p.map(c => { const d = c.donnees || {}; return `<div class="lv-carte">${d.frein ? `<b>${esc(d.frein)}</b>` : '<b style="color:#8a9696;font-weight:600">Pas de frein indiqué</b>'}<small>${d.niveau ? esc(d.niveau) + ' · ' : ''}${esc(d.activite || '')}${d.lien ? ' · relié à ' + esc(d.lien) : ''}</small></div>`; }).join('') + '</div>'];
     },
     debat(el) {
       const i = +el.dataset.i || 0;
