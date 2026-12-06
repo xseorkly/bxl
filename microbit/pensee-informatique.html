@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La pensée informatique du cycle 1 au cycle 3 · Micro:Lab</title>
+<meta name="description" content="Pourquoi et comment enseigner la pensée informatique de la maternelle à la 6e : programmes, progression, disciplines, activités débranchées, côté formateur.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" data-page="pensee-informatique" data-title="La pensée informatique du cycle 1 au cycle 3">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html">micro<span>:</span>lab ✦</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a class="" href="debuter.html">Débuter</a><div class="grp"><button type="button" aria-expanded="false" class="on">Comprendre ▾</button><div class="sub"><a href="carte.html" class="">Découvrir la carte<small>Boutons, capteurs, V1 ou V2</small></a><a href="pensee-informatique.html" class="on">Pensée informatique C1 → C3<small>Pourquoi, quoi, comment, de la maternelle à la 6e</small></a><a href="programmes.html" class="">Ce que disent les programmes<small>Textes en vigueur par classe</small></a><a href="didactique.html" class="">Enseigner l’algorithmique<small>Notions, obstacles, démarches</small></a><a href="glossaire.html" class="">Glossaire<small>Les mots de l’informatique expliqués</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Activités ▾</button><div class="sub"><a href="debranche.html" class="">Activités débranchées<small>Sans écran, du cycle 1 au cycle 3</small></a><a href="defis.html" class="">Les 31 défis micro:bit<small>Fiches avec solution MakeCode</small></a><a href="labos.html" class="">Laboratoires<small>Mesurer, simuler, expérimenter</small></a><a href="projets.html" class="">Projets de classe<small>4 à 5 séances autour d’un besoin</small></a><a href="parcours.html" class="">Parcours thématiques<small>Débranché → défi → labo → projet</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Préparer ▾</button><div class="sub"><a href="makecode.html" class="">Premiers pas dans MakeCode<small>Créer, tester, transférer</small></a><a href="materiel.html" class="">Matériel et installation<small>Ce qu’il faut, V1/V2, tablettes, kits</small></a><a href="depannage.html" class="">Dépannage<small>Quand ça ne marche pas</small></a><a href="preparer.html" class="">Préparer ma séance<small>Organisation de classe et configurateur</small></a><a href="evaluer.html" class="">Évaluer<small>Grille d’observation, questions de sortie</small></a><a href="formateurs.html" class="">Espace formateurs<small>Formats de stage, ateliers, argumentaire</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Ressources ▾</button><div class="sub"><a href="videos.html" class="">Vidéos<small>Regarder avant d’expérimenter</small></a><a href="ressources.html" class="">Ressources et liens<small>Officiel, séquences, outils, documents</small></a><a href="carnet.html" class="">Mon carnet<small>Mes notes, favoris, activités testées</small></a></div></div></nav>
+<div class="tools"><button class="pill hide-s" id="modeBtn" type="button" aria-pressed="false" title="Masquer les parties réservées à l’enseignant (pour projeter en classe)">Vue enseignant</button>
+<a class="pill" href="carnet.html">✎ Carnet</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+</div></header>
+<main id="main" class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a> › Comprendre › Pensée informatique</nav>
+<div class="pagehead"><p class="eyebrow">Comprendre · cycles 1, 2 et 3</p><h1>La pensée informatique, de la maternelle à la 6e</h1><p class="lead">Pourquoi l’enseigner, ce que disent les programmes, comment la faire vivre dans toutes les disciplines, avec ou sans écran. Cette page sert à l’enseignant qui se forme et au formateur qui anime.</p></div>
+<div class="notice g"><p><b>En bref.</b> La pensée informatique, c’est apprendre à résoudre un problème de façon si précise qu’une machine pourrait exécuter la solution. Elle commence dès la maternelle avec les motifs et les déplacements, se construit au cycle 2 avec le codage de déplacements et le robot humain, et devient au cycle 3 un domaine du programme de mathématiques. La carte micro:bit n’est qu’un outil parmi d’autres : la moitié du travail se fait sans écran.</p></div>
+<nav class="card" aria-label="Sommaire"><b>Sur cette page :</b> <a href="#definir">Définir</a> · <a href="#gestes">Les cinq gestes</a> · <a href="#programmes">Les programmes</a> · <a href="#progression">Progression C1 → C3</a> · <a href="#pourquoi">Pourquoi ?</a> · <a href="#disciplines">Disciplines</a> · <a href="#modalites">Débranché, robot, écran</a> · <a href="#idees">Idées reçues</a> · <a href="#formateur">Côté formateur</a> · <a href="#ressources">Pour aller plus loin</a></nav>
+
+<h2 id="definir">Définir les mots</h2>
+<p>Le programme de mathématiques du cycle 3 (2025) présente la pensée informatique comme « une attitude intellectuelle et un ensemble de compétences » utiles pour comprendre le monde numérique, y compris l’intelligence artificielle. Elle relève de l’algorithmique, de la logique et de la résolution de problèmes, et se travaille avec ou sans machine.</p>
+<div class="tablewrap"><table>
+<tr><th>Mot</th><th>Ce que cela veut dire</th><th>Exemple en classe</th></tr>
+<tr><td><b>Algorithme</b></td><td>Une suite finie d’instructions précises qui résout un problème. Il existe sans ordinateur.</td><td>Une recette, le trajet dicté au robot humain.</td></tr>
+<tr><td><b>Langage</b></td><td>Un ensemble de symboles et de règles partagés pour écrire l’algorithme.</td><td>Les flèches du parcours, les blocs MakeCode.</td></tr>
+<tr><td><b>Programme</b></td><td>L’algorithme écrit dans un langage qu’une machine sait exécuter.</td><td>Les blocs envoyés sur la carte.</td></tr>
+<tr><td><b>Bug et débogage</b></td><td>Une erreur dans le programme ; la démarche pour la trouver et la corriger.</td><td>Le robot ne s’arrête pas sur la bonne case : quelle instruction est fausse ?</td></tr>
+<tr><td><b>Pensée algorithmique</b></td><td>La part de la pensée informatique qui consiste à concevoir des algorithmes.</td><td>Trouver une méthode qui marche pour toutes les piles de crêpes.</td></tr>
+</table></div>
+<p>Voir aussi le <a href="glossaire.html">glossaire complet</a>.</p>
+
+<h2 id="gestes">Les cinq gestes de la pensée informatique, cycle par cycle</h2>
+<p>Ces gestes, décrits par la recherche en didactique de l’informatique, sont à la portée des élèves dès la maternelle s’ils sont travaillés avec des objets et le corps.</p>
+<div class="tablewrap"><table><tr><th>Geste</th><th>Définition</th><th>Cycle 1</th><th>Cycle 2</th><th>Cycle 3</th></tr><tr><th>Décomposer</th><td>Découper un problème en petites étapes que l’on sait résoudre.</td><td>Ranger la classe : d’abord les livres, puis les crayons, puis les chaises.</td><td>Construire une pyramide de gobelets étage par étage.</td><td>Un projet de station météo : mesurer, afficher, relever, représenter.</td></tr><tr><th>Repérer des régularités</th><td>Voir ce qui se répète, ce qui se ressemble, ce qui suit une règle.</td><td>Prolonger un collier rouge-rouge-bleu.</td><td>Une chorégraphie où trois gestes reviennent.</td><td>Remplacer dix blocs identiques par « répéter 10 fois ».</td></tr><tr><th>Abstraire et représenter</th><td>Garder l’essentiel et le représenter par des symboles.</td><td>Représenter un trajet par des flèches.</td><td>Coder une image en 0 et 1.</td><td>Une variable « score » : une boîte nommée dont seul le contenu compte.</td></tr><tr><th>Écrire un algorithme</th><td>Donner une suite d’instructions précises, sans ambiguïté, qui marche à tous les coups.</td><td>Dicter le parcours à un camarade.</td><td>Programmer le robot humain.</td><td>Trier une pile de crêpes ; programmer un dé.</td></tr><tr><th>Tester et corriger</th><td>Vérifier, trouver l’erreur (le « bug »), la corriger, retester.</td><td>Le camarade n’arrive pas au trésor : quelle flèche est fausse ?</td><td>Déboguer un programme de gobelets.</td><td>Le programme qui bugue (défi 30), démarche PRIMM.</td></tr></table></div>
+
+<h2 id="programmes">Ce que disent les programmes</h2>
+<div class="frise">
+<div><h3>Cycle 1 · maternelle</h3>
+<p>Le programme de mathématiques (BO du 31 octobre 2024, en vigueur depuis 2025) contient un domaine « <b>se familiariser avec les motifs organisés</b> » : reproduire, prolonger et décrire des motifs visuels, sonores ou corporels, et verbaliser la règle de prolongement. Les motifs répétitifs (AABAAB) sont travaillés d’abord ; les motifs évolutifs (AB, AAB, AAAB) à partir de cinq ans.</p>
+<p>Le repérage dans l’espace, les jeux de construction et les déplacements préparent le codage de déplacements. Le programme de maternelle consolidé (BO n° 19 du 7 mai 2026) s’applique en 2026-2027.</p>
+<p><b>Activités :</b> <a href="debranche/motifs-organises.html">Les colliers à motifs</a>, <a href="debranche/sequences-images.html">Remettre les étapes dans l’ordre</a>, <a href="debranche/parcours-code.html">Le parcours codé au sol</a>, <a href="debranche/jacques-a-dit-si.html">Jacques a dit… si</a>.</p></div>
+<div><h3>Cycle 2 · CP, CE1, CE2</h3>
+<p>Le programme de mathématiques (BO du 31 octobre 2024) travaille le <b>repérage dans l’espace</b> et la résolution de problèmes : c’est le cadre pour décrire, <b>coder et décoder des déplacements</b> sur quadrillage, puis avec un robot ou un logiciel adapté.</p>
+<p>En « Questionner le monde » (programme 2020 en CE1-CE2, nouveau programme de sciences et technologie au CP depuis 2026), les élèves observent des objets simples et leur fonctionnement.</p>
+<p><b>Activités :</b> <a href="debranche/robot-humain.html">robot humain</a>, <a href="debranche/parcours-code.html">parcours codé</a>, <a href="debranche/danse-boucles.html">danse des boucles</a>, <a href="defis/01-coeur-lumineux.html">défi 1</a>, <a href="defis/03-visage-joyeux.html">défi 3</a>.</p></div>
+<div><h3>Cycle 3 · CM1, CM2, 6e</h3>
+<p>Le programme de mathématiques (BO n° 16 du 17 avril 2025) contient un domaine « <b>Initiation à la pensée informatique</b> », avec ou sans machine :</p>
+<ul><li><b>CM1</b> : coder des déplacements dans des espaces plus larges (quartier, ville), programmer un robot si l’école en a, suites évolutives avec un logiciel par blocs ou un tableur, programmes de calcul et de construction.</li>
+<li><b>CM2</b> : mêmes activités avec des programmes plus longs.</li>
+<li><b>6e</b> : instructions, séquences, entrées, sorties et répétitions, avec un robot ou un logiciel par blocs.</li></ul>
+<p>En sciences et technologie, l’étude des objets techniques complète ce travail (voir <a href="programmes.html">le tableau par classe</a>).</p></div>
+</div>
+<p class="meta" style="font-size:.9rem">Textes : <a href="https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A" target="_blank" rel="noopener">BO n° 41 du 31 octobre 2024 – maternelle (maths) et cycle 2 ↗</a> · <a href="https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf" target="_blank" rel="noopener">Programme de mathématiques du cycle 3 (PDF) ↗</a> · <a href="https://www.education.gouv.fr/bo/2026/Hebdo24/MENE2611650A" target="_blank" rel="noopener">BO n° 24 du 11 juin 2026 – sciences et technologie, cycles 2 et 3 ↗</a> · <a href="https://eduscol.education.gouv.fr/4341/enseigner-au-cycle-1" target="_blank" rel="noopener">Éduscol – enseigner au cycle 1 ↗</a>. Lisez toujours le texte en vigueur pour votre classe : <a href="programmes.html">tableau des programmes 2026-2027 et 2027-2028</a>.</p>
+
+<h2 id="progression">Une progression de la maternelle à la 6e</h2>
+<div class="tablewrap"><table>
+<tr><th>Notion</th><th>Cycle 1</th><th>Cycle 2</th><th>Cycle 3</th></tr>
+<tr><td><b>Séquence</b> (l’ordre compte)</td><td>Remettre des images dans l’ordre, dicter un trajet</td><td>Robot humain, programmes de flèches</td><td>Programmes de calcul et de construction, blocs</td></tr>
+<tr><td><b>Répétition</b> (boucle)</td><td>Motifs répétitifs, comptines</td><td>Danse des boucles, « × 3 » dans un trajet</td><td>« répéter n fois », boucles imbriquées</td></tr>
+<tr><td><b>Condition</b></td><td>Jeux à règle « si… alors »</td><td>Jacques a dit… si, tri d’objets</td><td>« si… alors… sinon » avec un capteur</td></tr>
+<tr><td><b>Événement</b></td><td>Réagir à un signal (sifflet, couleur)</td><td>Bouton A → une action</td><td>Plusieurs événements, radio</td></tr>
+<tr><td><b>Codage de l’information</b></td><td>Symboles, pictogrammes</td><td>Images en 0 et 1, messages codés</td><td>Binaire, compression, messages radio</td></tr>
+<tr><td><b>Variable</b></td><td>—</td><td>Compter des points avec des jetons</td><td>La boîte « score », compteurs, minuteries</td></tr>
+<tr><td><b>Débogage</b></td><td>« Le robot s’est trompé : pourquoi ? »</td><td>Trouver la carte fausse</td><td>PRIMM, programme qui bugue</td></tr>
+<tr><td><b>Données et IA</b></td><td>Trier, classer</td><td>Classer selon un critère</td><td>Entraîner une IA à la main, CreateAI</td></tr>
+</table></div>
+
+<h2 id="pourquoi">Pourquoi enseigner la pensée informatique ?</h2>
+<div class="grid">
+<div class="card"><div class="ico">🌍</div><h3 style="margin-top:0">Comprendre le monde numérique</h3><p>Les programmes font partie de la vie quotidienne. Comprendre comment ils fonctionnent, y compris l’IA, aide à devenir un citoyen éclairé et exigeant face aux technologies.</p></div>
+<div class="card"><div class="ico">🧩</div><h3 style="margin-top:0">Résoudre des problèmes</h3><p>Programmer oblige à analyser, essayer, évaluer et créer. Il y a plusieurs solutions possibles : la démarche compte plus que le résultat.</p></div>
+<div class="card"><div class="ico">💬</div><h3 style="margin-top:0">Maîtriser les langages</h3><p>Une machine n’interprète pas : il faut une consigne précise. Cela développe le langage oral et écrit, le vocabulaire et les langages mathématiques et scientifiques.</p></div>
+<div class="card"><div class="ico">🐞</div><h3 style="margin-top:0">Changer le statut de l’erreur</h3><p>Le « bug » se voit tout de suite et se corrige : c’est le programme qui valide, pas l’enseignant. L’erreur devient une étape normale, sans sentiment de sanction.</p></div>
+<div class="card"><div class="ico">🤝</div><h3 style="margin-top:0">Coopérer</h3><p>Rôles tournants (programmeur, robot, vérificateur), projets d’équipe, explication à un pair : la programmation se pratique à plusieurs.</p></div>
+<div class="card"><div class="ico">⚖</div><h3 style="margin-top:0">Ouvrir les sciences à tous</h3><p>Imaginer, construire et programmer donne le goût des sciences aux filles comme aux garçons, et une approche concrète redonne confiance à des élèves en difficulté.</p></div>
+</div>
+
+<h2 id="disciplines">Dans quelles disciplines ?</h2>
+<p>La pensée informatique n’est pas une matière de plus : elle se travaille à l’intérieur des disciplines existantes.</p>
+<div class="tablewrap"><table><tr><th>Discipline</th><th>Ce que l’on travaille</th><th>Une activité pour commencer</th></tr><tr><th>Mathématiques</th><td>Repérage et déplacements, motifs et suites, programmes de calcul, programmes de construction, données, hasard</td><td><a href="debranche/parcours-code.html">Le parcours codé</a></td></tr><tr><th>Français</th><td>Consignes précises, textes procéduraux, vocabulaire (algorithme, instruction, condition), oral argumenté</td><td><a href="debranche/sequences-images.html">Remettre les étapes dans l’ordre</a></td></tr><tr><th>Sciences et technologie</th><td>Objets techniques, capteurs, mesures, démarche d’investigation, chaîne entrée → traitement → sortie</td><td><a href="labos.html">Les laboratoires</a></td></tr><tr><th>EPS</th><td>Parcours, orientation, chorégraphies, mesures de durée et de mouvements</td><td><a href="debranche/danse-boucles.html">La danse des boucles</a></td></tr><tr><th>Arts et musique</th><td>Motifs, pixels, rythmes, phrases musicales, création</td><td><a href="debranche/pixels-codes.html">Les images en 0 et 1</a></td></tr><tr><th>Géographie</th><td>Plans, orientation, points cardinaux, itinéraires</td><td><a href="debranche/plus-court-chemin.html">Le plus court chemin</a></td></tr><tr><th>EMC et éducation aux médias</th><td>Données personnelles, fonctionnement de l’IA, esprit critique face aux technologies</td><td><a href="debranche/ia-a-la-main.html">Entraîner une IA à la main</a></td></tr><tr><th>Langues vivantes</th><td>Consignes en anglais, ressources de la Fondation micro:bit en anglais</td><td><a href="ressources.html">Ressources en anglais</a></td></tr></table></div>
+
+<h2 id="modalites">Débranché, robot, écran : trois modalités complémentaires</h2>
+<div class="grid">
+<div class="card"><h3 style="margin-top:0">✋ Débranché</h3><p>Sans écran : le corps, des objets, du papier. Idéal pour découvrir une notion sans être « ébloui » par l’écran, et indispensable en maternelle. <a href="debranche.html">Voir les 19 activités</a>.</p></div>
+<div class="card"><h3 style="margin-top:0">🤖 Objets tangibles</h3><p>Robots de sol, cartes programmables : l’effet du programme est visible dans le monde réel, l’erreur aussi. La micro:bit, du CE1 à la 6e.</p></div>
+<div class="card"><h3 style="margin-top:0">💻 Écran</h3><p>Logiciels par blocs (ScratchJr, Scratch, MakeCode, Vittascience) : pour écrire des programmes plus longs et les tester vite, avec un simulateur.</p></div>
+</div>
+<div class="notice"><p><b>Peu de matériel ?</b> Organisez trois ateliers tournants : un atelier débranché, un atelier simulateur, un atelier avec les cartes. Tous les groupes n’ont pas besoin d’outils numériques en même temps.</p></div>
+
+<h2 id="idees">Idées reçues et réponses</h2>
+<details><summary>« Je ne suis pas informaticien, je ne saurai pas faire. »</summary><p>Les activités du cycle 1 au cycle 3 ne demandent aucune connaissance technique préalable. Commencez par le débranché, puis le <a href="debuter.html">parcours débutant</a> : 1 h 30 suffit pour mener une première séance. Les solutions de tous les défis sont fournies.</p></details>
+<details><summary>« Je n’ai pas de matériel. »</summary><p>La moitié des activités se fait sans écran. Le simulateur MakeCode fonctionne sur n’importe quel ordinateur sans carte. Une carte pour deux ou trois élèves suffit.</p></details>
+<details><summary>« Des écrans en maternelle ? »</summary><p>Non : au cycle 1, tout passe par le corps, les objets et le langage (motifs, parcours, jeux à règle). Un robot de sol peut venir en prolongement.</p></details>
+<details><summary>« C’est du temps pris sur les fondamentaux. »</summary><p>Au contraire : coder un déplacement, c’est du repérage ; écrire une consigne précise, c’est du français ; un programme de calcul, ce sont des mathématiques. Le cycle 3 l’inscrit dans le programme de mathématiques.</p></details>
+<details><summary>« Coder, c’est apprendre un langage informatique. »</summary><p>Non : l’objectif est de raisonner (décomposer, généraliser, vérifier). Le langage (flèches, blocs) n’est qu’un moyen et change d’un outil à l’autre.</p></details>
+
+<h2 id="formateur">Côté formateur : expliquer la pensée informatique aux enseignants</h2>
+<div class="cols">
+<div class="card"><h3 style="margin-top:0">Messages clés à faire passer</h3><ol>
+<li>La pensée informatique est dans les programmes, du cycle 1 (motifs organisés) au cycle 3 (domaine de mathématiques).</li>
+<li>Elle se travaille d’abord sans écran ; le matériel vient ensuite.</li>
+<li>Elle sert les disciplines (mathématiques, français, sciences, EPS) au lieu de les concurrencer.</li>
+<li>Le but est de faire raisonner et verbaliser, pas de faire « coder pour coder ».</li>
+<li>L’erreur (bug) est une ressource : on la cherche, on l’explique, on la corrige.</li></ol></div>
+<div class="card"><h3 style="margin-top:0">Une intervention type de 3 h</h3><ol>
+<li><b>Accroche (20 min)</b> : « Pourquoi programmer ? » en nuage de mots, puis la vidéo « Un algorithme, qu’est-ce que c’est ? ».</li>
+<li><b>Vivre une activité débranchée (40 min)</b> : <a href="debranche/crepier-psychorigide.html">le crêpier psychorigide</a> ou <a href="debranche/gobelets.html">les gobelets</a>, les enseignants en position d’élèves.</li>
+<li><b>Apport (30 min)</b> : définitions, programmes C1 → C3, progression (cette page).</li>
+<li><b>Prise en main (45 min)</b> : <a href="debuter.html">parcours débutant</a>, défis 1, 3 et 10.</li>
+<li><b>Atelier (35 min)</b> : <a href="formateurs.html#atelier">« codage dans ma discipline »</a>, en groupes.</li>
+<li><b>Mutualisation (10 min)</b> : chacun repart avec une séance préparée (<a href="preparer.html">configurateur</a>).</li></ol></div>
+</div>
+<p>Supports : <a href="https://docs.google.com/presentation/d/1NmadlYopUOLfAeGyVgU_4bzqXtvzNC0KWaun0wtNo9M/edit" target="_blank" rel="noopener">Diaporama « Introduction à l’algorithmique et à la programmation » ↗</a> · <a href="formateurs.html">Espace formateurs</a> (formats de stage de 2 h à 2 jours, atelier, documents).</p>
+<div class="grid two"><div class="card"><div class="video" data-yt="hG9Jty7P6Es" data-title="Un algorithme, qu’est-ce que c’est ?"><button type="button" aria-label="Lire la vidéo : Un algorithme, qu’est-ce que c’est ?"><span>▶</span>Un algorithme, qu’est-ce que c’est ?</button></div><p><b>Un algorithme, qu’est-ce que c’est ?</b><br><span class="meta">Ressource vidéo · vidéo d’accroche utilisée dans les formations</span></p></div></div>
+
+<h2 id="ressources">Pour aller plus loin</h2>
+<div class="grid two">
+<div class="card"><h3 style="margin-top:0">Textes et ressources officielles</h3><ul><li><a href="https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf" target="_blank" rel="noopener">Programme de mathématiques du cycle 3 (PDF) ↗</a></li><li><a href="https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3" target="_blank" rel="noopener">Éduscol – mathématiques au cycle 3 ↗</a></li><li><a href="https://eduscol.education.gouv.fr/4341/enseigner-au-cycle-1" target="_blank" rel="noopener">Éduscol – enseigner au cycle 1 ↗</a></li><li><a href="https://eduscol.education.gouv.fr/6878/enseigner-les-sciences-et-la-technologie-du-cycle-1-au-cycle-3" target="_blank" rel="noopener">Éduscol – sciences et technologie au cycle 3 ↗</a></li></ul></div>
+<div class="card"><h3 style="margin-top:0">Se former</h3><ul><li><a href="https://fondation-lamap.org/sites/default/files/pdf/eclairage-pedagogique-1-2-3-codez.pdf" target="_blank" rel="noopener">1, 2, 3… codez ! – La main à la pâte ↗</a></li><li><a href="https://pixees.fr/classcode-v2/" target="_blank" rel="noopener">Class’Code – formation des enseignants ↗</a></li><li><a href="https://docs.google.com/presentation/d/1NmadlYopUOLfAeGyVgU_4bzqXtvzNC0KWaun0wtNo9M/edit" target="_blank" rel="noopener">Diaporama « Introduction à l’algorithmique et à la programmation » ↗</a></li></ul></div>
+<div class="card"><h3 style="margin-top:0">Activités débranchées</h3><ul><li><a href="https://www.csunplugged.org/" target="_blank" rel="noopener">CS Unplugged – l’informatique sans ordinateur ↗</a></li><li><a href="http://people.irisa.fr/Martin.Quinson/Mediation/SMN/index.html" target="_blank" rel="noopener">Martin Quinson – médiation en informatique débranchée ↗</a></li><li><a href="https://drive.google.com/file/d/11K6LiXr-quhQ7oImmR05G5nTkn46EkoX/view" target="_blank" rel="noopener">Séquence débranchée : le jeu des gobelets ↗</a></li></ul></div>
+<div class="card"><h3 style="margin-top:0">Pour les élèves</h3><ul><li><a href="https://castor-informatique.fr/" target="_blank" rel="noopener">Concours Castor informatique ↗</a></li><li><a href="https://algorea.org/" target="_blank" rel="noopener">Algoréa ↗</a></li><li><a href="https://www.scratchjr.org/" target="_blank" rel="noopener">ScratchJr ↗</a></li></ul></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap cols">
+<div><b>Micro:Lab · Explorer, programmer, inventer</b><p>Site de formation et de ressources pour enseigner la pensée informatique et la carte micro:bit, du cycle 1 au cycle 3. Édition 2026-2027.</p>
+<p>Vos notes, favoris et préparations restent dans votre navigateur : rien n’est envoyé ni collecté. Les ressources externes restent la propriété de leurs auteurs.</p></div>
+<div><b>Naviguer</b><p><a href="debuter.html">Je débute</a><br><a href="pensee-informatique.html">Pensée informatique</a><br><a href="defis.html">Les défis</a><br><a href="carnet.html">Mon carnet</a></p></div>
+<div><b>Formations BXL</b><p><a href="../index.html">Accueil des formations</a><br><a href="../c2c3/index.html">Sciences et technologie C2-C3</a><br><a href="../SNT/index.html">SNT</a></p><p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
