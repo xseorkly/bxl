@@ -165,7 +165,9 @@
 #sesov.on{display:flex}
 #sesov .box{font-size:16px;line-height:1.4;background:#fff;color:#1B2540;border-radius:16px;padding:22px 24px;width:min(560px,94vw);max-height:84vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 #sesov h2{margin:0 0 8px;font-size:1.5rem}
+#sesov p,#sesov li,#sesov span,#sesov b{font-size:16px;line-height:1.4}
 #sesov p{margin:0}
+#sesov .pnote{font-size:15px}
 #sesov label{display:block;font-weight:600;margin:16px 0 6px}
 #sesov input{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #D8DEEA;border-radius:8px}
 #sesov .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
