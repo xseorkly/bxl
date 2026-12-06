@@ -226,6 +226,51 @@ const DECKS = {
     "Référent numérique et DPO : les outils validés de l'établissement."]},
   {fil:true}]},
 
+ envplus:{titre:"Le numérique en chiffres : électricité, eau, métaux, déchets, conflits", slides:[
+  {t:"Électricité : le numérique en consomme de plus en plus", p:[
+    "En France, les services numériques représentent environ 10 % de la consommation d'électricité (étude ADEME-Arcep).",
+    "Dans le monde, les centres de données ont consommé environ 415 TWh en 2024, soit 1,5 % de l'électricité mondiale.",
+    "Avec l'IA, ce chiffre devrait plus que doubler d'ici 2030 (environ 945 TWh) : autant que la consommation actuelle de tout le Japon.",
+    "Un centre de données dédié à l'IA consomme autant qu'environ 100 000 foyers."],
+   s:["ADEME-Arcep, Évaluation de l'impact environnemental du numérique en France, 2022 (données 2020)","Agence internationale de l'énergie (AIE), Energy and AI, avril 2025"]},
+  {t:"Eau : les serveurs ont soif", p:[
+    "Les centres de données chauffent. Pour les refroidir, beaucoup utilisent de l'eau, dont une partie s'évapore et est perdue.",
+    "Il faut aussi de l'eau pour produire leur électricité et pour fabriquer les puces électroniques.",
+    "Exemple : un petit centre de données de 1 mégawatt peut utiliser jusqu'à 25 millions de litres d'eau par an rien que pour son refroidissement.",
+    "Dans les régions sèches, cela crée des tensions avec les habitants et l'agriculture. L'Union européenne oblige désormais les centres de données à déclarer leur consommation d'eau."],
+   s:["Forum économique mondial, « Why circular water solutions are key to sustainable data centres », 2024","OCDE.AI, « How much water does AI consume? »"]},
+  {t:"Métaux : 150 grammes dans la poche, 70 kilos sous terre", p:[
+    "Un smartphone pèse environ 150 g, mais il faut environ 70 kg de matières premières pour le fabriquer.",
+    "Il contient environ 70 matériaux différents, dont une cinquantaine de métaux : or, argent, cuivre, cobalt, lithium, tantale, terres rares…",
+    "97 % des émissions de gaz à effet de serre d'un smartphone viennent de sa fabrication, pas de son utilisation.",
+    "Acheter un smartphone reconditionné plutôt que neuf : 82 kg de matières premières économisées et 87 % d'émissions en moins."],
+   s:["Insee, « Équipements électroniques et conséquences environnementales », 2025","ADEME, guide « Longue vie à mon smartphone », 2023","ADEME, Évaluation de l'impact environnemental de produits reconditionnés, 2022"]},
+  {t:"Pollution et déchets : où finissent nos appareils ?", p:[
+    "En 2022, le monde a produit 62 millions de tonnes de déchets électroniques : 7,8 kg par habitant.",
+    "Seulement 22 % ont été correctement collectés et recyclés. En Europe, c'est 43 % ; en Afrique, moins de 1 %.",
+    "Une partie des déchets des pays riches part vers des pays plus pauvres, sans contrôle, où ils sont démontés à la main ou brûlés : métaux lourds dans l'air, l'eau et les sols.",
+    "Les mines aussi polluent : rejets toxiques, déforestation, atteintes à la biodiversité. En France, moins d'un appareil électrique sur deux est collecté."],
+   s:["ONU (UIT et UNITAR), Global E-waste Monitor 2024","Insee, 2025 (taux de collecte des DEEE de 47 % en 2023)","ADEME, guide « Longue vie à mon smartphone », 2023"]},
+  {t:"Conflits : des minerais qui financent la guerre", p:[
+    "Le coltan donne le tantale, utilisé dans les composants de nos téléphones. Les mines de Rubaya, dans l'est de la RD Congo, produisent environ 15 % du tantale mondial.",
+    "Selon les experts de l'ONU, le groupe armé M23, qui contrôle ces mines, fait passer environ 120 tonnes de coltan par mois au Rwanda et en tire au moins 800 000 dollars par mois.",
+    "Ces minerais se mélangent ensuite aux circuits mondiaux et peuvent finir dans nos appareils. Amnesty International dénonce le travail forcé de mineurs.",
+    "L'Union européenne impose depuis 2021 aux importateurs de vérifier l'origine de l'étain, du tantale, du tungstène et de l'or. Mais des ONG montrent que la traçabilité reste très imparfaite."],
+   s:["Groupe d'experts de l'ONU sur la RD Congo, rapports de décembre 2024 et juillet 2025","Amnesty International, rapport sur les mines de Rubaya et Lomera, 2025","Global Witness, enquêtes sur le coltan de Rubaya, 2025","Règlement (UE) 2017/821 sur les minerais de conflit"]},
+  {t:"Métaux critiques : un enjeu de puissance entre États", p:[
+    "Certains métaux sont jugés « critiques » : indispensables au numérique et produits par peu de pays.",
+    "La Chine domine le raffinage de beaucoup d'entre eux. En 2023, elle a limité ses exportations de gallium et de germanium, utilisés dans les puces.",
+    "Pour l'Europe, dépendre de quelques pays pour ces métaux est une fragilité : c'est un enjeu de souveraineté.",
+    "Les métaux ne sont donc pas qu'une question d'environnement : ils sont au cœur des rivalités internationales."],
+   s:["Commission européenne, liste des matières premières critiques","Ministère chinois du Commerce, contrôle des exportations de gallium et de germanium, juillet 2023"]},
+  {t:"Que faire ? En classe et au quotidien", p:[
+    "Le geste le plus efficace : garder son téléphone plus longtemps, le réparer, acheter reconditionné.",
+    "Rapporter ses vieux appareils qui dorment dans les tiroirs pour qu'ils soient recyclés.",
+    "Préférer le Wi-Fi à la 4G ou la 5G, et ne pas utiliser l'IA quand une simple recherche suffit.",
+    "En classe : calculer son empreinte avec le site Impact CO2 de l'ADEME, cartographier d'où viennent les métaux d'un téléphone, débattre à partir de faits."],
+   s:["Arcep, « Comment limiter mon impact environnemental au quotidien ? », 2025","ADEME, impactco2.fr"]},
+  {fil:true}]},
+
  env:{titre:"Numérique et environnement : mesurer, puis choisir", slides:[
   {t:"Les ordres de grandeur", p:[
     "Le numérique : 4,4 % de l'empreinte carbone de la France en 2022.",
@@ -422,7 +467,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["impact","diff","fil"], rs:["rs","tel","sante"], rgpd:["rgpd","dpo"], env:["env"], ia:["ia"], iam:["ia"], iaa:["ia"], iad:["ia"], iat:["ia"], pause:["fil"], debat:["chapeaux"], seance:["inter"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["impact","diff","fil"], rs:["rs","tel","sante"], rgpd:["rgpd","dpo"], env:["env","envplus"], ia:["ia"], iam:["ia"], iaa:["ia"], iad:["ia"], iat:["ia"], pause:["fil"], debat:["chapeaux"], seance:["inter"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",

@@ -181,7 +181,7 @@ const SEANCE = [
    {t:"quiz", id:"Z1", court:"Quiz : l'impact d'un smartphone", texte:"Pour un smartphone, quelle étape pèse le plus dans son impact environnemental ?",
     options:["Son utilisation quotidienne (recharge)","Sa fabrication","Son transport jusqu'au magasin","Les données échangées sur les réseaux"], bonne:1,
     expli:"La fabrication : extraction des métaux, composants, assemblage. Pour tout le numérique en France, les terminaux représentent 50 % de l'empreinte carbone (ADEME-Arcep, 2025)."},
-   {t:"q", id:"E1", kind:"texte", court:"Et vous ?", texte:"Que faites-vous, ou que pourriez-vous faire, sur l'impact environnemental du numérique ?", aide:"Une mesure, un débat, une action dans l'établissement…", pistes:["env1","env2"]},
+   {t:"q", id:"E1", kind:"texte", court:"Et vous ?", texte:"Que faites-vous, ou que pourriez-vous faire, sur l'impact environnemental du numérique ?", aide:"Une mesure, un débat, une action dans l'établissement…", pistes:["env1","env2"], plus:"envplus"},
    {t:"q", id:"E2", kind:"choix", court:"Décision d'équipe", texte:"Un inventaire du matériel de l'établissement, mené avec les éco-délégués ?", options:OUI_NON},
    {t:"synthese", id:"S4", court:"Synthèse : environnement", titre:"Environnement : mesurer avant de culpabiliser",
     miroir:["Z1","E1","E2"],
