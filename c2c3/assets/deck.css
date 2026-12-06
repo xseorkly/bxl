@@ -83,3 +83,5 @@ th{background:var(--g2)}
   #ctrl,#bar,#notes,#overview,#help{display:none!important}
   .video iframe{display:none}
 }
+/* lien court à taper */
+.shortlink{display:inline-block;margin:6px 0 0;padding:8px 18px;border:3px solid #1f6f5c;border-radius:12px;background:#fff;color:#1f6f5c;font-size:38px;font-weight:800;letter-spacing:.02em;font-family:ui-monospace,Menlo,Consolas,monospace}
