@@ -7,58 +7,58 @@
 const FIL_ROUGE = "Maître de l'outil, pas son esclave : l'élève réfléchit d'abord, l'outil vient ensuite. La SNT est un enseignement de culture générale et d'esprit critique, et chaque discipline y a sa place.";
 
 const DECKS = {
- impact:{titre:"Pourquoi sensibiliser les élèves aux impacts sociétaux ?", slides:[
-  {t:"Ils s'en servent, ils ne le comprennent pas forcément", p:[
-    "Le « digital native » est un mythe : avoir grandi avec le numérique ne rend pas compétent pour chercher, trier et évaluer l'information.",
-    "Savoir faire défiler un fil n'est pas savoir pourquoi il est trié ainsi, ni qui en tire profit.",
-    "Supposer que les élèves savent déjà, c'est renoncer à le leur apprendre."],
-   s:["S. Bennett, K. Maton, L. Kervin, « The ‘digital natives’ debate: A critical review of the evidence », British Journal of Educational Technology, 39(5), 2008","P. A. Kirschner et P. De Bruyckere, « The myths of the digital native and the multitasker », Teaching and Teacher Education, 67, 2017"]},
-  {t:"L'école est le seul lieu où tous reçoivent cette culture", p:[
-    "La fracture numérique ne tient plus seulement à l'accès : elle se joue dans ce que chacun sait faire et comprendre en ligne (« fracture de second niveau »).",
-    "Sans l'école, cette culture dépend du milieu familial, et les écarts se creusent.",
-    "La SNT, suivie par tous les élèves de seconde, est un levier d'égalité."],
-   s:["E. Hargittai, « Second-Level Digital Divide: Differences in People's Online Skills », First Monday, 7(4), 2002"]},
-  {t:"Ils prennent déjà des décisions qui les engagent", p:[
-    "Accepter des cookies, ouvrir un compte sur un réseau social, utiliser l'IA pour un devoir : ces choix se font entre 14 et 16 ans, souvent seuls.",
-    "À 15 ans, la loi leur reconnaît la capacité de consentir seuls à certains traitements de leurs données : encore faut-il qu'ils sachent à quoi ils consentent.",
-    "Comprendre le modèle économique, les algorithmes et les données, c'est passer du réflexe au choix."],
-   s:["Loi n° 2023-566 du 7 juillet 2023 (majorité numérique)","CNIL, recommandations sur les droits numériques des mineurs"]},
-  {t:"Former un citoyen, pas seulement un utilisateur", p:[
-    "Régulation des plateformes, intelligence artificielle, souveraineté, coût environnemental : ce sont des débats démocratiques, et on n'y participe qu'en comprenant la technique.",
-    "La lettre de saisine du 2 novembre 2026 le dit : les élèves doivent avoir « la maîtrise de ces outils, et non d'en devenir l'objet ».",
-    "L'impact sociétal relie la SNT à l'EMC et à l'EMI."],
-   s:["Lettre de saisine du Conseil supérieur des programmes, 2 novembre 2026","Programme de SNT, BO spécial n° 1 du 22 janvier 2019 : rubrique « impacts sur les pratiques humaines » dans chaque thème"]},
-  {t:"Sensibiliser sans moraliser", p:[
-    "Ce sont des « questions socialement vives » : débattues dans la société, sans réponse unique. L'école prépare l'élève à se faire son opinion, elle ne la lui donne pas.",
-    "Trois gestes : partir de la technique, faire mesurer, débattre selon des règles.",
-    "La peur et la culpabilisation ne rendent pas autonome : des faits, puis des choix."],
+ impact:{titre:"Pourquoi parler des impacts sociétaux aux élèves ?", slides:[
+  {t:"Utiliser n'est pas comprendre", p:[
+    "Nos élèves savent se servir d'un téléphone. Ils ne savent pas pour autant comment il fonctionne.",
+    "Exemple : ils font défiler leur fil, mais ignorent pourquoi il leur montre telle vidéo et pas une autre.",
+    "Les chercheurs le confirment : le « natif du numérique » qui saurait tout d'instinct n'existe pas."],
+   s:["S. Bennett, K. Maton, L. Kervin, British Journal of Educational Technology, 39(5), 2008","P. A. Kirschner et P. De Bruyckere, Teaching and Teacher Education, 67, 2017"]},
+  {t:"Sans l'école, les écarts se creusent", p:[
+    "Aujourd'hui, presque tous les élèves ont accès à Internet. La différence se fait sur ce qu'ils savent en faire.",
+    "Certains l'apprennent en famille, d'autres jamais.",
+    "La SNT est suivie par tous les élèves de seconde : c'est l'occasion de donner à chacun les mêmes bases."],
+   s:["E. Hargittai, « Second-Level Digital Divide », First Monday, 7(4), 2002"]},
+  {t:"Ils font déjà des choix importants", p:[
+    "À 15 ans, ils acceptent des cookies, ouvrent des comptes, utilisent l'IA pour leurs devoirs.",
+    "La loi leur permet de donner seuls leur accord pour certaines de leurs données dès 15 ans.",
+    "Pour bien choisir, il faut comprendre. C'est notre rôle de le leur apprendre."],
+   s:["Loi n° 2023-566 du 7 juillet 2023 (majorité numérique)","CNIL"]},
+  {t:"Former des citoyens, pas seulement des utilisateurs", p:[
+    "Les réseaux sociaux, l'IA, l'énergie du numérique : la société en débat, et nos élèves voteront demain.",
+    "Pour donner un avis sérieux, il faut d'abord comprendre comment ça marche.",
+    "La lettre de saisine du 2 novembre 2026 le dit clairement : l'élève doit « maîtriser ces outils, et non en devenir l'objet »."],
+   s:["Lettre de saisine du Conseil supérieur des programmes, 2 novembre 2026"]},
+  {t:"En parler sans faire la morale", p:[
+    "Sur ces sujets, il n'y a pas une seule bonne réponse : le professeur n'impose pas son avis.",
+    "La méthode : expliquer comment ça marche, faire mesurer, puis débattre avec des règles.",
+    "Faire peur ou culpabiliser ne marche pas. Des faits, puis des choix."],
    s:["A. Legardez et L. Simonneaux (dir.), L'école à l'épreuve de l'actualité. Enseigner les questions vives, ESF, 2006"]},
   {fil:true}]},
 
- diff:{titre:"Difficultés : oser, se former, faire confiance aux élèves", slides:[
-  {t:"Ne pas avoir peur de la technique", p:[
-    "La SNT n'est pas un cours de programmation : le code est un outil parmi d'autres, au service de la compréhension.",
-    "On n'a pas besoin d'être expert pour comprendre et faire comprendre un algorithme de recommandation, une donnée personnelle ou un réseau.",
-    "Les activités débranchées marchent sans matériel, et l'on peut apprendre avec ses élèves : un professeur qui cherche est aussi un modèle."],
+ diff:{titre:"Les difficultés en SNT : comment s'en sortir", slides:[
+  {t:"Pas besoin d'être informaticien", p:[
+    "La SNT n'est pas un cours de programmation. Le code est un outil parmi d'autres.",
+    "Pour expliquer une donnée personnelle ou un algorithme de recommandation, pas besoin d'être expert.",
+    "Pas de matériel ? Les activités débranchées marchent très bien. Et on a le droit d'apprendre avec ses élèves."],
    s:["Programme de SNT, BO spécial n° 1 du 22 janvier 2019"]},
-  {t:"S'autoformer, se faire accompagner", p:[
-    "Le MOOC « S'initier à l'enseignement en Sciences Numériques et Technologie » (Inria, Class'Code, FUN) ne demande aucun prérequis en informatique et couvre les 7 thèmes.",
-    "Pix et Pix+ Édu pour faire le point sur ses compétences, les ressources Éduscol et le vademecum SNT-NSI pour préparer ses séances.",
-    "Solliciter l'EF2D de zone : formation en établissement, co-construction de séquences, co-intervention, retour sur une séance."],
+  {t:"Se former, demander de l'aide", p:[
+    "Un MOOC gratuit, sans prérequis : « S'initier à l'enseignement en SNT » (Inria, sur FUN-MOOC). Il couvre les 7 thèmes.",
+    "Des ressources prêtes à l'emploi : Éduscol, vademecum SNT-NSI, Pix.",
+    "Faites appel à l'EF2D de votre zone : formation, aide pour construire une séquence, séance à deux, retour sur une séance."],
    s:["Inria Learning Lab, MOOC SNT sur FUN-MOOC","Vademecum SNT-NSI, Éduscol, août 2023"]},
-  {t:"Un enseignement, pas une discipline : une vraie liberté", p:[
-    "La SNT n'a pas d'épreuve au baccalauréat, et les notes de seconde ne comptent pas dans le contrôle continu : aucun enjeu certificatif.",
-    "C'est une chance : du temps pour les projets, les enquêtes, les débats, sans course au programme.",
-    "L'essentiel n'est pas de tout couvrir, mais de construire des esprits critiques et des citoyens éclairés."]},
-  {t:"L'IA pour augmenter, pas pour remplacer", p:[
-    "Pour le professeur : se documenter sur un thème, préparer une activité, imaginer des exemples, puis tout vérifier.",
-    "Pour l'élève : un usage encadré (code 1-2-3) qui aide à comprendre, questionner et s'entraîner, sans faire à sa place.",
-    "Apprendre à se servir de l'IA pour progresser fait partie de ce que la SNT doit enseigner."],
+  {t:"Pas d'examen : profitez de cette liberté", p:[
+    "La SNT n'a pas d'épreuve au bac, et les notes de seconde ne comptent pas pour le bac.",
+    "Vous n'êtes pas pressés par un examen : prenez le temps des projets, des enquêtes, des débats.",
+    "Le but n'est pas de tout faire. Le but, c'est que les élèves réfléchissent et deviennent des citoyens éclairés."]},
+  {t:"L'IA : un appui, pas un remplaçant", p:[
+    "Pour vous : chercher des idées, préparer une activité, trouver des exemples. Puis toujours vérifier.",
+    "Pour l'élève : l'IA peut l'aider à comprendre ou à s'entraîner, dans un cadre fixé (code 1-2-3). Elle ne fait pas le travail à sa place.",
+    "Apprendre à bien utiliser l'IA fait partie de la SNT."],
    s:["Cadre d'usage de l'IA en éducation, ministère de l'Éducation nationale, juin 2025"]},
-  {t:"Rendre l'élève acteur", p:[
-    "S'appuyer sur les élèves : leurs recherches, leurs usages, ce qu'ils ont compris. Ils enquêtent, testent, puis expliquent aux autres.",
-    "Le professeur n'a pas à tout savoir : il valide la démarche et l'explication, à l'oral ou à l'écrit.",
-    "Expliquer à d'autres fait mieux retenir que réviser pour un contrôle : préparer puis enseigner donne les meilleurs résultats à long terme."],
+  {t:"Faire travailler les élèves", p:[
+    "Partez de ce qu'ils savent et utilisent. Ils cherchent, testent, puis expliquent à la classe.",
+    "Vous n'avez pas à tout savoir : vous vérifiez leur démarche et leur explication, à l'oral ou à l'écrit.",
+    "Les études le montrent : on retient mieux ce qu'on a dû expliquer aux autres."],
    s:["L. Fiorella et R. E. Mayer, « Role of expectations and explanations in learning by teaching », Contemporary Educational Psychology, 39(2), 2014"]},
   {fil:true}]},
 
@@ -105,6 +105,41 @@ const DECKS = {
     "Faire relever son temps d'écran, puis le discuter, sans juger.",
     "Étudier les mécanismes qui retiennent l'attention : notifications, défilement infini, recommandations.",
     "Construire et expliquer la règle du lycée avec le CVL."]},
+  {fil:true}]},
+
+ sante:{titre:"Smartphones et réseaux sociaux : quels effets sur la santé ?", slides:[
+  {t:"Oui, les réseaux sociaux peuvent nuire à la santé des ados", p:[
+    "C'est la conclusion de l'Anses en janvier 2026, après avoir étudié plus de 1 000 recherches sur les 11-17 ans.",
+    "Les risques : se comparer à des images retouchées et se dévaloriser, déprime, harcèlement en ligne, manque de sommeil. Les filles sont plus touchées.",
+    "Ce n'est pas la seule cause du mal-être des jeunes. Et ce qui compte, ce n'est pas seulement le temps passé, c'est ce qu'ils y font.",
+    "L'Anses demande que les plateformes changent : des réseaux conçus pour protéger les mineurs."],
+   s:["Anses, avis « Effets de l'usage des réseaux sociaux numériques sur la santé des adolescents », 13 janvier 2026"]},
+  {t:"Le « like » agit sur le cerveau des ados", p:[
+    "Quand un ado voit que sa photo a beaucoup de « likes », la zone du plaisir et de la récompense de son cerveau s'active.",
+    "À l'adolescence, cette zone est très sensible : l'avis des autres compte énormément.",
+    "Les ados qui regardent leurs réseaux plus de 15 fois par jour deviennent, au fil des années, plus sensibles au jugement des autres.",
+    "Attention : cela ne veut pas dire que leur cerveau est « abîmé ». Parler de « shoot de dopamine » est une image, pas un fait prouvé."],
+   s:["L. E. Sherman et al., « The Power of the Like in Adolescence », Psychological Science, 27(7), 2016","M. T. Maza et al., JAMA Pediatrics, 177(2), 2023"]},
+  {t:"Les écrans volent du sommeil", p:[
+    "9 études sur 10 le montrent : plus d'écrans, c'est un coucher plus tardif et des nuits plus courtes.",
+    "Pourquoi ? Le temps pris sur la nuit, les notifications qui réveillent, la lumière de l'écran le soir.",
+    "Or un élève qui dort mal retient moins bien, se concentre moins bien, et a plus de mal à gérer ses émotions."],
+   s:["L. Hale et S. Guan, Sleep Medicine Reviews, 21, 2015 (revue de 67 études)"]},
+  {t:"Les écrans fatiguent les yeux", p:[
+    "Beaucoup de temps sur smartphone ou tablette est associé à plus de myopie : environ +26 %, et +77 % si l'on ajoute l'ordinateur.",
+    "La bonne nouvelle : passer du temps dehors protège. En Chine, 40 minutes de plus en extérieur chaque jour à l'école ont réduit l'apparition de la myopie.",
+    "Message simple pour les élèves : lever les yeux de l'écran et sortir."],
+   s:["J. Foreman et al., The Lancet Digital Health, 3(12), 2021","M. He et al., JAMA, 314(11), 2015"]},
+  {t:"Les chercheurs ne sont pas tous d'accord", p:[
+    "Pour le psychologue J. Haidt, le smartphone et les réseaux sociaux sont la grande cause de l'anxiété des jeunes.",
+    "Pour la chercheuse C. Odgers, les preuves ne vont pas aussi loin, et on risque d'oublier d'autres causes (difficultés sociales, scolaires, familiales).",
+    "À retenir : quand deux choses vont ensemble, l'une n'est pas forcément la cause de l'autre. Et un effet faible en moyenne peut être grave pour certains élèves.",
+    "Montrer ce débat aux élèves, c'est leur apprendre l'esprit critique."],
+   s:["J. Haidt, The Anxious Generation, 2024","C. L. Odgers, Nature, 628, 2024","A. Orben et A. K. Przybylski, Nature Human Behaviour, 3, 2019"]},
+  {t:"En classe : expliquer, pas faire peur", p:[
+    "Montrer comment les applis retiennent l'attention : notifications, défilement sans fin, compteurs de « likes ». Qui a fait ces choix, et pourquoi ?",
+    "Faire choisir des réglages aux élèves : couper les notifications, mode nuit, téléphone hors de la chambre.",
+    "Savoir orienter un élève en difficulté : infirmière, psychologue de l'Éducation nationale, CPE, et le 3018 pour le harcèlement en ligne."]},
   {fil:true}]},
 
  rs:{titre:"Réseaux sociaux : modèle économique, algorithmes, controverses", slides:[
@@ -357,7 +392,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["impact","diff","fil"], rs:["rs","tel"], rgpd:["rgpd"], env:["env"], ia:["ia"], iam:["ia"], iaa:["ia"], iad:["ia"], iat:["ia"], pause:["fil"], debat:["chapeaux"], seance:["inter"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["impact","diff","fil"], rs:["rs","tel","sante"], rgpd:["rgpd"], env:["env"], ia:["ia"], iam:["ia"], iaa:["ia"], iad:["ia"], iat:["ia"], pause:["fil"], debat:["chapeaux"], seance:["inter"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",

@@ -147,7 +147,7 @@ const SEANCE = [
     expli:"Publicité ciblée : plus on reste longtemps, plus on produit de données et plus on voit de publicités. Identifier les sources de revenus des réseaux sociaux est une capacité attendue du programme."},
    {t:"q", id:"R1", kind:"texte", court:"Et vous ?", texte:"Que faites-vous déjà avec vos élèves sur les réseaux sociaux et le smartphone ?", aide:"Une séance, un débat, une règle de classe… ou rien encore.", pistes:["rs1"], deck:"rs"},
    {t:"q", id:"R2", kind:"choix", court:"La question pour vos élèves", texte:"Quelle question poseriez-vous en premier à vos élèves ?",
-    options:["Pourquoi l'application est-elle gratuite ?","Pourquoi ton fil est-il différent de celui de ton voisin ?","As-tu du mal à arrêter de faire défiler ?","Qui peut voir tes publications ?"], pistes:["rs2"]},
+    options:["Pourquoi l'application est-elle gratuite ?","Pourquoi ton fil est-il différent de celui de ton voisin ?","As-tu du mal à arrêter de faire défiler ?","Qui peut voir tes publications ?"], pistes:["rs2"], plus:"sante"},
    {t:"q", id:"R3", kind:"choix", court:"Décision d'équipe", texte:"Une séance commune sur le modèle économique des réseaux sociaux, dans toutes les classes de seconde ?", options:OUI_NON},
    {t:"synthese", id:"S2", court:"Synthèse : réseaux sociaux", titre:"Réseaux sociaux : comprendre avant de juger",
     miroir:["Z7","R2","R3"],
