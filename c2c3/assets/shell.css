@@ -9,6 +9,7 @@ body.shell #top .ttl{font-family:Fraunces,Georgia,serif;font-weight:650;font-siz
 body.shell #top .ttl::before{content:"";width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#0D9488,#2563EB 55%,#F0643A);flex:none}
 body.shell #top button,body.shell #top a{background:#F1F4FA;color:#1B2540;border:1px solid #E5E9F2;border-radius:999px;padding:7px 13px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
 body.shell #top button:hover,body.shell #top a:hover{background:#E8EEFA}
+body.shell #top button.dan{background:#fff;color:#B42318;border-color:#F3C4BF}body.shell #top button.dan:hover{background:#FEF1F0}
 body.shell #top #play{background:#1B2540;color:#fff;border-color:#1B2540}
 body.shell #top #t-panel.on{background:var(--t);border-color:var(--t);color:#fff}
 body.shell #top .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.2rem;min-width:62px;text-align:right}
