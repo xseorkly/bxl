@@ -7,6 +7,34 @@
 const FIL_ROUGE = "Maître de l'outil, pas son esclave : l'élève réfléchit d'abord, l'outil vient ensuite. La SNT est un enseignement de culture générale et d'esprit critique, et chaque discipline y a sa place.";
 
 const DECKS = {
+ impact:{titre:"Pourquoi sensibiliser les élèves aux impacts sociétaux ?", slides:[
+  {t:"Ils s'en servent, ils ne le comprennent pas forcément", p:[
+    "Le « digital native » est un mythe : avoir grandi avec le numérique ne rend pas compétent pour chercher, trier et évaluer l'information.",
+    "Savoir faire défiler un fil n'est pas savoir pourquoi il est trié ainsi, ni qui en tire profit.",
+    "Supposer que les élèves savent déjà, c'est renoncer à le leur apprendre."],
+   s:["S. Bennett, K. Maton, L. Kervin, « The ‘digital natives’ debate: A critical review of the evidence », British Journal of Educational Technology, 39(5), 2008","P. A. Kirschner et P. De Bruyckere, « The myths of the digital native and the multitasker », Teaching and Teacher Education, 67, 2017"]},
+  {t:"L'école est le seul lieu où tous reçoivent cette culture", p:[
+    "La fracture numérique ne tient plus seulement à l'accès : elle se joue dans ce que chacun sait faire et comprendre en ligne (« fracture de second niveau »).",
+    "Sans l'école, cette culture dépend du milieu familial, et les écarts se creusent.",
+    "La SNT, suivie par tous les élèves de seconde, est un levier d'égalité."],
+   s:["E. Hargittai, « Second-Level Digital Divide: Differences in People's Online Skills », First Monday, 7(4), 2002"]},
+  {t:"Ils prennent déjà des décisions qui les engagent", p:[
+    "Accepter des cookies, ouvrir un compte sur un réseau social, utiliser l'IA pour un devoir : ces choix se font entre 14 et 16 ans, souvent seuls.",
+    "À 15 ans, la loi leur reconnaît la capacité de consentir seuls à certains traitements de leurs données : encore faut-il qu'ils sachent à quoi ils consentent.",
+    "Comprendre le modèle économique, les algorithmes et les données, c'est passer du réflexe au choix."],
+   s:["Loi n° 2023-566 du 7 juillet 2023 (majorité numérique)","CNIL, recommandations sur les droits numériques des mineurs"]},
+  {t:"Former un citoyen, pas seulement un utilisateur", p:[
+    "Régulation des plateformes, intelligence artificielle, souveraineté, coût environnemental : ce sont des débats démocratiques, et on n'y participe qu'en comprenant la technique.",
+    "La lettre de saisine du 2 novembre 2026 le dit : les élèves doivent avoir « la maîtrise de ces outils, et non d'en devenir l'objet ».",
+    "L'impact sociétal relie la SNT à l'EMC et à l'EMI."],
+   s:["Lettre de saisine du Conseil supérieur des programmes, 2 novembre 2026","Programme de SNT, BO spécial n° 1 du 22 janvier 2019 : rubrique « impacts sur les pratiques humaines » dans chaque thème"]},
+  {t:"Sensibiliser sans moraliser", p:[
+    "Ce sont des « questions socialement vives » : débattues dans la société, sans réponse unique. L'école prépare l'élève à se faire son opinion, elle ne la lui donne pas.",
+    "Trois gestes : partir de la technique, faire mesurer, débattre selon des règles.",
+    "La peur et la culpabilisation ne rendent pas autonome : des faits, puis des choix."],
+   s:["A. Legardez et L. Simonneaux (dir.), L'école à l'épreuve de l'actualité. Enseigner les questions vives, ESF, 2006"]},
+  {fil:true}]},
+
  fil:{titre:"La SNT, un enseignement d'esprit critique", slides:[
   {t:"Une mission de l'école, inscrite dans la loi", p:[
     "Le code de l'éducation fait du développement de l'esprit critique un objectif de l'instruction (article L131-1-1).",
@@ -302,7 +330,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil","souv"], tour:["fil","inter"], rs:["rs","eco","tel"], rgpd:["rgpd","eco","souv"], env:["env"], ia:["ia","eco","souv"], iam:["ia"], iaa:["ia"], iad:["ia","eco"], iat:["ia","inter"], pause:["fil"], debat:["chapeaux","eco","ia","tel"], seance:["inter","chapeaux"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil","souv"], tour:["impact","fil","inter"], rs:["rs","eco","tel"], rgpd:["rgpd","eco","souv"], env:["env"], ia:["ia","eco","souv"], iam:["ia"], iaa:["ia"], iad:["ia","eco"], iat:["ia","inter"], pause:["fil"], debat:["chapeaux","eco","ia","tel"], seance:["inter","chapeaux"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",
