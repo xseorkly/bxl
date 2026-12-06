@@ -26,7 +26,7 @@
   top.innerHTML = `<span class="ttl">Sciences et technologie C2-C3 · Animer</span>
     <span class="timer" id="timer">—</span><button id="play">Démarrer</button>
     <button id="t-side">Sommaire</button><button id="t-notes">Notes</button>
-    <button id="t-panel">Vue stagiaire</button><button id="t-mur" title="Le mur commun de tous les stagiaires (M)">Mur</button><button id="t-full">Plein écran</button>
+    <button id="t-panel">Vue stagiaire</button><button id="t-mur" title="Le mur commun de tous les stagiaires (M)">Mur</button><button id="t-full">Plein écran</button><button id="t-nouvelle" class="dan" title="Vider le mur et les réponses de la session précédente (elles sont archivées dans la feuille Google)">Nouvelle session</button>
     <a href="atelier.html" target="_blank" rel="noopener">Site stagiaire</a><a href="index.html">Accueil du site</a>`;
   document.body.prepend(top);
   /* ---------- sommaire ---------- */
@@ -78,6 +78,7 @@
   document.getElementById('t-full').onclick = full;
   document.getElementById('t-side').onclick = () => { if (innerWidth <= 900) document.body.classList.toggle('side-open'); else { document.body.classList.toggle('noside'); dispatchEvent(new Event('resize')); } };
   document.getElementById('t-mur').onclick = () => { const b = document.getElementById('b-mur'); if (b) b.click(); };
+  document.getElementById('t-nouvelle').onclick = () => { const b = document.getElementById('b-nouvel'); if (b) b.click(); };
   document.getElementById('t-panel').onclick = () => { const b = document.getElementById('b-panel'); if (b) b.click(); };
   setInterval(() => document.getElementById('t-panel').classList.toggle('on', document.body.classList.contains('panel-on')), 300);
 

@@ -1,5 +1,5 @@
 /* Réponses des participants en direct dans le diaporama du formateur
-   + bouton « Nouvel atelier » (archive les réponses et repart de zéro).
+   + bouton « Nouvelle session » (archive les réponses et repart de zéro).
    Lit les contributions du site de l'atelier (assets/config.js). */
 (function () {
   const URL_SCRIPT = window.ATELIER_SCRIPT_URL || '';
@@ -138,25 +138,32 @@
     else maj(false);
   }, 1000);
 
+  /* Après une nouvelle session : on oublie aussi ce que cet appareil gardait (brouillon de projet, nom d'équipe)
+     et on recharge la vue stagiaire et le mur ouverts dans la page. */
+  function repartir() {
+    ['atelier-contribs', 'atelier-brouillon', 'atelier-mes-ids', 'atelier-groupe'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    donnees = []; derniere = 0; actifPrec = null;
+    document.querySelectorAll('iframe').forEach(f => { if (f.src) { try { f.contentWindow.location.reload(); } catch (e) { f.src = f.src; } } });
+  }
   async function nouvelAtelier() {
     if (!URL_SCRIPT) {
-      if (!confirm('Effacer les réponses enregistrées sur cet appareil et commencer un nouvel atelier ?')) return;
-      localStorage.removeItem('atelier-contribs'); donnees = []; derniere = 0; actifPrec = null; return;
+      if (!confirm('Nouvelle session : effacer les réponses enregistrées sur cet appareil et repartir d’un mur vide ?')) return;
+      repartir(); alert('C’est fait. Le mur est vide.'); return;
     }
-    const code = prompt('Nouvel atelier : les réponses actuelles seront archivées dans la feuille Google (rien n’est perdu), et le mur repartira de zéro.\n\nCode formateur :');
+    const code = prompt('Nouvelle session : le mur et toutes les réponses de la session précédente vont être vidés.\nRien n’est perdu : elles sont archivées dans un onglet de la feuille Google.\n\nCode formateur :');
     if (code === null) return;
     try {
       const r = await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify({ action: 'nouvel_atelier', code: code.trim() }) });
       const j = await r.json();
       if (!j.ok) { alert(j.erreur || 'Opération refusée.'); return; }
-      alert(j.archive ? 'C’est fait. Les réponses précédentes sont dans l’onglet « ' + j.archive + ' » de la feuille. Le mur est vide.' : 'Le mur était déjà vide.');
-      donnees = []; derniere = 0; actifPrec = null;
+      repartir();
+      alert(j.archive ? 'Nouvelle session prête. Les réponses précédentes sont dans l’onglet « ' + j.archive + ' » de la feuille. Le mur est vide.' : 'Le mur était déjà vide : la session peut commencer.');
     } catch (e) { alert('Connexion impossible : ' + e.message); }
   }
   function bouton() {
     const ctrl = document.getElementById('ctrl'); if (!ctrl) return;
     const b = document.createElement('button');
-    b.id = 'b-nouvel'; b.textContent = 'Nouvel atelier'; b.title = 'Archiver les réponses et repartir de zéro';
+    b.id = 'b-nouvel'; b.textContent = 'Nouvelle session'; b.title = 'Vider le mur (les réponses sont archivées) et repartir de zéro';
     b.addEventListener('click', nouvelAtelier);
     ctrl.insertBefore(b, document.getElementById('b-help'));
   }

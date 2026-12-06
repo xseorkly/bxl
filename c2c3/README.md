@@ -65,10 +65,10 @@ Après avoir collé l'URL Apps Script dans `c2c3/atelier.html`, enregistrer (com
 - Après une modification de `Code.gs`, faire **Déployer > Gérer les déploiements > Modifier > Nouvelle version** : l'URL reste la même.
 - Sans réseau pendant la séance : laisser `SCRIPT_URL` vide, le site passe en mode local, et utiliser le plan B papier.
 
-## Réponses en direct dans le diaporama et « Nouvel atelier »
+## Réponses en direct dans le diaporama et « Nouvelle session »
 
 - Le diaporama du formateur (`diaporama.html`) affiche en direct les réponses saisies sur le site de l'atelier : vote de l’énigme, tableau des essais du défi, concepts et idées fausses, freins, débat (début et fin), stations, projets, engagements. Mise à jour toutes les 8 secondes sur les diapositives concernées.
 - L'adresse du script est réglée une seule fois dans `assets/config.js` (partagée par l'atelier et le diaporama).
-- Le bouton **Nouvel atelier** (barre du diaporama) archive les réponses : l'onglet `contributions` de la feuille est renommé `archive AAAA-MM-JJ …` et un onglet vide le remplace. Rien n'est effacé.
+- Le bouton **Nouvelle session** (barre du haut de la page Animer, en rouge) vide le mur et archive les réponses : l'onglet `contributions` de la feuille est renommé `archive AAAA-MM-JJ …` et un onglet vide le remplace. Rien n'est effacé.
 - Il est protégé par un code : dans Apps Script, roue dentée **Paramètres du projet** → **Propriétés du script** → ajouter `CODE_FORMATEUR` avec le code de ton choix. Après toute modification de `Code.gs` : **Déployer → Gérer les déploiements → crayon → Nouvelle version → Déployer** (l'adresse ne change pas).
 - Le bouton **Vue stagiaire** (touche **A**) ouvre le site de l'atelier dans un panneau à droite du diaporama. Chaque diapositive est associée à un onglet de l'atelier (attribut `data-tab`) : le panneau change d'onglet en même temps que les diapositives. Case « Suivre les diapos » pour naviguer librement, ⇔ pour élargir, ↗ pour ouvrir dans un nouvel onglet.
