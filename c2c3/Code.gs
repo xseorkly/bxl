@@ -46,6 +46,7 @@ function json_(obj) {
 
 /** Lecture : toutes les contributions (ou celles d'un type) */
 function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'sessions') return json_(sessions_());
   const type = (e && e.parameter && e.parameter.type) || '';
   const sh = feuille_();
   const valeurs = sh.getDataRange().getValues();
@@ -66,7 +67,9 @@ function doPost(e) {
   verrou.waitLock(10000);
   try {
     const corps = JSON.parse(e.postData.contents || '{}');
-    if (corps.action === 'nouvel_atelier') return nouvelAtelier_(String(corps.code || ''));
+    if (corps.action === 'nouvel_atelier') return nouvelAtelier_(String(corps.code || ''), String(corps.nom || ''));
+    if (corps.action === 'reprendre') return reprendre_(String(corps.code || ''), String(corps.feuille || ''));
+    if (corps.action === 'effacer') return effacer_(String(corps.code || ''));
     const type = String(corps.type || '');
     if (TYPES_AUTORISES.indexOf(type) === -1) return json_({ ok: false, erreur: 'type inconnu' });
     const donnees = JSON.stringify(corps.donnees || {});
@@ -89,22 +92,77 @@ function doPost(e) {
   }
 }
 
-/**
- * Nouvel atelier, déclenché depuis le diaporama du formateur.
- * Rien n'est effacé : l'onglet actuel est renommé « archive … » et un onglet vide le remplace.
- * Protégé par un code : Paramètres du projet (roue dentée) → Propriétés du script →
- * ajouter la propriété CODE_FORMATEUR avec le code de ton choix.
- */
-function nouvelAtelier_(code) {
+/* ---------- Sessions (panneau « Session » de la page Animer) ----------
+ * La session en cours = l'onglet « contributions ». Son nom est gardé dans la propriété SESSION_NOM.
+ * Une session terminée = un onglet « archive · nom · date ».
+ * Toutes les actions qui modifient la feuille demandent le code formateur :
+ * Paramètres du projet (roue dentée) → Propriétés du script → CODE_FORMATEUR. */
+const PREFIXE_ARCHIVE = 'archive';
+const NOM_DEFAUT = 'Session en cours';
+
+function nomSession_() { return PropertiesService.getScriptProperties().getProperty('SESSION_NOM') || NOM_DEFAUT; }
+function verifierCode_(code) {
   const attendu = PropertiesService.getScriptProperties().getProperty('CODE_FORMATEUR');
-  if (!attendu) return json_({ ok: false, erreur: 'Code formateur non défini dans les propriétés du script (CODE_FORMATEUR).' });
-  if (code !== attendu) return json_({ ok: false, erreur: 'Code formateur incorrect.' });
+  if (!attendu) return 'Code formateur non défini dans les propriétés du script (CODE_FORMATEUR).';
+  if (code !== attendu) return 'Code formateur incorrect.';
+  return '';
+}
+function nomPropre_(nom) { return String(nom || '').replace(/[\[\]*?:\/\\'·]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50); }
+function nomDepuisOnglet_(nomOnglet) {
+  const m = nomOnglet.match(/^archive · (.*) · \d{4}-\d{2}-\d{2} \d{2}-\d{2}(-\d{2})?$/);
+  return m ? m[1] : nomOnglet.replace(/^archive\s*/, '');
+}
+function lignes_(sh) { return Math.max(0, sh.getLastRow() - 1); }
+
+/** Liste : session en cours + sessions archivées (la plus récente d'abord). */
+function sessions_() {
+  const ss = classeur_(), sh = feuille_();
+  const archives = ss.getSheets().filter(f => f.getName().indexOf(PREFIXE_ARCHIVE) === 0)
+    .map(f => ({ feuille: f.getName(), nom: nomDepuisOnglet_(f.getName()), n: lignes_(f) })).reverse();
+  return { ok: true, courante: { nom: nomSession_(), n: lignes_(sh) }, archives: archives };
+}
+
+/** Archive la session en cours (rien n'est effacé) et en démarre une nouvelle, vide, avec le nom donné. */
+function nouvelAtelier_(code, nom) {
+  const err = verifierCode_(code); if (err) return json_({ ok: false, erreur: err });
+  const props = PropertiesService.getScriptProperties();
   const sh = feuille_();
-  if (sh.getLastRow() <= 1) return json_({ ok: true, archive: '' });
-  const nom = 'archive ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH-mm-ss');
-  sh.setName(nom);
-  feuille_();
-  return json_({ ok: true, archive: nom });
+  let archive = '';
+  if (lignes_(sh) > 0) {
+    archive = PREFIXE_ARCHIVE + ' · ' + (nomPropre_(nomSession_()) || NOM_DEFAUT) + ' · ' +
+      Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH-mm-ss');
+    sh.setName(archive);
+    feuille_();
+  }
+  props.setProperty('SESSION_NOM', nomPropre_(nom) || NOM_DEFAUT);
+  return json_({ ok: true, archive: archive, nom: nomSession_() });
+}
+
+/** Reprend une session archivée : la session en cours est archivée (ou supprimée si elle est vide). */
+function reprendre_(code, nomOnglet) {
+  const err = verifierCode_(code); if (err) return json_({ ok: false, erreur: err });
+  const ss = classeur_();
+  const cible = ss.getSheetByName(nomOnglet);
+  if (!cible || nomOnglet.indexOf(PREFIXE_ARCHIVE) !== 0) return json_({ ok: false, erreur: 'Session introuvable.' });
+  const sh = feuille_();
+  if (lignes_(sh) > 0) {
+    sh.setName(PREFIXE_ARCHIVE + ' · ' + (nomPropre_(nomSession_()) || NOM_DEFAUT) + ' · ' +
+      Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH-mm-ss'));
+  } else {
+    ss.deleteSheet(sh);
+  }
+  cible.setName(SHEET_NAME);
+  PropertiesService.getScriptProperties().setProperty('SESSION_NOM', nomDepuisOnglet_(nomOnglet) || NOM_DEFAUT);
+  return json_({ ok: true, nom: nomSession_() });
+}
+
+/** Efface définitivement les réponses de la session en cours (garde l'en-tête et le nom). */
+function effacer_(code) {
+  const err = verifierCode_(code); if (err) return json_({ ok: false, erreur: err });
+  const sh = feuille_();
+  const n = lignes_(sh);
+  if (n > 0) sh.deleteRows(2, n);
+  return json_({ ok: true, efface: n });
 }
 
 /** À lancer à la main après la séance pour repartir de zéro (garde l'en-tête). */
