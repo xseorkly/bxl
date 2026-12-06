@@ -32,9 +32,9 @@ const PROGRAMME = {
 
 /* Questions proposées pour le débat à six chapeaux */
 const DEBATS = [
-  {q:"Faut-il autoriser l'IA pour les devoirs ?", pistes:["d3","ia1"]},
-  {q:"Faut-il interdire le smartphone au lycée ?", pistes:["d1"]},
-  {q:"Réseaux sociaux avant 15 ans : interdire ou éduquer ?", pistes:["rs1"]}
+  {q:"Faut-il autoriser l'IA pour les devoirs ?", pistes:["d3","ia1"], deck:"ia"},
+  {q:"Faut-il interdire le smartphone au lycée ?", pistes:["d1"], deck:"tel"},
+  {q:"Réseaux sociaux avant 15 ans : interdire ou éduquer ?", pistes:["rs1"], deck:"rs"}
 ];
 const CHAPEAUX = {
   bleu:{nom:"Chapeau bleu", role:"Organiser : cadrer, synthétiser, décider", c:"#2F5DA8"},
@@ -145,7 +145,7 @@ const SEANCE = [
    {t:"quiz", id:"Z7", court:"Quiz : qui paie le gratuit ?", texte:"Comment la plupart des réseaux sociaux gratuits gagnent-ils leur argent ?",
     options:["Grâce aux dons des utilisateurs","Par la publicité ciblée, grâce aux données des utilisateurs","Grâce à des subventions publiques"], bonne:1,
     expli:"Publicité ciblée : plus on reste longtemps, plus on produit de données et plus on voit de publicités. Identifier les sources de revenus des réseaux sociaux est une capacité attendue du programme."},
-   {t:"q", id:"R1", kind:"texte", court:"Et vous ?", texte:"Que faites-vous déjà avec vos élèves sur les réseaux sociaux et le smartphone ?", aide:"Une séance, un débat, une règle de classe… ou rien encore.", pistes:["rs1"]},
+   {t:"q", id:"R1", kind:"texte", court:"Et vous ?", texte:"Que faites-vous déjà avec vos élèves sur les réseaux sociaux et le smartphone ?", aide:"Une séance, un débat, une règle de classe… ou rien encore.", pistes:["rs1"], deck:"rs"},
    {t:"q", id:"R2", kind:"choix", court:"La question pour vos élèves", texte:"Quelle question poseriez-vous en premier à vos élèves ?",
     options:["Pourquoi l'application est-elle gratuite ?","Pourquoi ton fil est-il différent de celui de ton voisin ?","As-tu du mal à arrêter de faire défiler ?","Qui peut voir tes publications ?"], pistes:["rs2"]},
    {t:"q", id:"R3", kind:"choix", court:"Décision d'équipe", texte:"Une séance commune sur le modèle économique des réseaux sociaux, dans toutes les classes de seconde ?", options:OUI_NON},
