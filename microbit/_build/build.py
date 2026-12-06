@@ -206,6 +206,7 @@ def build_defis():
 <details><summary>Besoin d’un coup de pouce ?</summary><p>{E(d['indice'])}</p></details>
 <div class="actions no-print"><a class="btn" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Programmer dans MakeCode ↗</a></div>
 </section>
+<div class="fiches-btns no-print"><a class="btn sun" href="{root}{page}-eleve.html">📄 Fiche élève imprimable</a><a class="btn prof" href="{root}{page}-prof.html">📘 Fiche professeur</a></div>
 <section class="prof">
 <h2>Guide enseignant</h2>
 <div class="cols">
@@ -249,6 +250,7 @@ def build_debranche():
 <p>{''.join(f'<span class="tag">{c.replace("C", "Cycle ")}</span>' for c in a['cycles'])}<span class="tag">{E(a['niveaux'])}</span><span class="tag g">{E(a['duree'])}</span><span class="tag o">{E(a['disc'])}</span></p>
 <p class="lead">{E(a['objectif'])}</p>
 <div class="cols"><div class="card"><h3>Matériel</h3><p>{E(a['materiel'])}.</p></div><div class="card"><h3>Le lien avec l’informatique</h3><p>{E(a['lien'])}</p></div></div>
+<div class="fiches-btns no-print"><a class="btn sun" href="{root}{page}-eleve.html">📄 Fiche {"atelier" if a["cycles"]==["C1"] else "élève"} imprimable</a><a class="btn prof" href="{root}{page}-prof.html">📘 Fiche professeur</a></div>
 <h2>Déroulement</h2><ol class="steps">{steps}</ol>
 <div class="cols"><div class="card"><h3>Ce que j’observe</h3><p>{E(a['observer'])}</p></div><div class="card"><h3>Différencier</h3><p>{E(a['diff'])}</p></div></div>
 {branche}{doc}
@@ -305,6 +307,7 @@ def build_labos():
 <p class="eyebrow">Laboratoire {i + 1}</p>
 <h1>{l['ico']} {E(l['titre'])}</h1>
 <p class="lead">{E(l['question'])}</p>
+<div class="fiches-btns no-print"><a class="btn sun" href="{root}{page}-eleve.html">📄 Fiche d’investigation imprimable</a></div>
 <div class="notice"><p><b>Mon hypothèse :</b> {E(l['hypothese'])}</p></div>
 {simtxt}
 <h2>Protocole de l’expérience réelle</h2><ol class="steps">{steps}</ol>
@@ -337,6 +340,7 @@ def build_projets():
 <h1>{p['ico']} {E(p['titre'])}</h1>
 <p><span class="tag">{E(p['niveaux'])}</span><span class="tag g">{E(p['seances'])}</span></p>
 <p class="lead">{E(p['question'])}</p>
+<div class="fiches-btns no-print"><a class="btn sun" href="{root}{page}-carnet.html">📄 Carnet de bord élève imprimable</a></div>
 <div class="card"><h2 style="margin-top:0">Le besoin</h2><p>{E(p['besoin'])}</p><p><b>Matériel :</b> {E(p['materiel'])}.</p></div>
 <h2>Déroulé proposé</h2><ol class="steps">{steps}</ol>
 <h2>Critères de validation</h2><p>{E(p['criteres'])}</p>
@@ -357,4 +361,6 @@ if __name__ == "__main__":
     build_labos()
     build_projets()
     pages.build_all()
+    import fiches
+    fiches.build_fiches()
     print("Site généré dans", OUT)
