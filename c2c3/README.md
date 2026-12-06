@@ -69,6 +69,10 @@ Après avoir collé l'URL Apps Script dans `c2c3/atelier.html`, enregistrer (com
 
 - Le diaporama du formateur (`diaporama.html`) affiche en direct les réponses saisies sur le site de l'atelier : vote de l’énigme, tableau des essais du défi, concepts et idées fausses, freins, débat (début et fin), stations, projets, engagements. Mise à jour toutes les 8 secondes sur les diapositives concernées.
 - L'adresse du script est réglée une seule fois dans `assets/config.js` (partagée par l'atelier et le diaporama).
-- Le bouton **Nouvelle session** (barre du haut de la page Animer, en rouge) vide le mur et archive les réponses : l'onglet `contributions` de la feuille est renommé `archive AAAA-MM-JJ …` et un onglet vide le remplace. Rien n'est effacé.
-- Il est protégé par un code : dans Apps Script, roue dentée **Paramètres du projet** → **Propriétés du script** → ajouter `CODE_FORMATEUR` avec le code de ton choix. Après toute modification de `Code.gs` : **Déployer → Gérer les déploiements → crayon → Nouvelle version → Déployer** (l'adresse ne change pas).
+- Le bouton **Nouvelle session** (barre du haut de la page Animer, en rouge) ouvre le panneau **Session**, organisé comme celui de la formation SNT :
+  - **Démarrer cette session** (avec un nom) : la session en cours est archivée dans un onglet `archive · nom · date` de la feuille, le mur repart de zéro ;
+  - **Sessions existantes** : la liste des sessions archivées, avec un bouton **reprendre** (la session en cours est archivée à son tour) ;
+  - **Effacer les réponses** : efface définitivement les réponses de la session en cours, sans archive.
+- Chaque action demande le code formateur : dans Apps Script, roue dentée **Paramètres du projet** → **Propriétés du script** → ajouter `CODE_FORMATEUR` avec le code de ton choix.
+- Après une mise à jour de `Code.gs` : coller le nouveau code dans Apps Script, enregistrer, puis **Déployer → Gérer les déploiements → crayon → Version : Nouvelle version → Déployer**. L'adresse du script ne change pas.
 - Le bouton **Vue stagiaire** (touche **A**) ouvre le site de l'atelier dans un panneau à droite du diaporama. Chaque diapositive est associée à un onglet de l'atelier (attribut `data-tab`) : le panneau change d'onglet en même temps que les diapositives. Case « Suivre les diapos » pour naviguer librement, ⇔ pour élargir, ↗ pour ouvrir dans un nouvel onglet.

@@ -1,5 +1,5 @@
 /* Réponses des participants en direct dans le diaporama du formateur
-   + bouton « Nouvelle session » (archive les réponses et repart de zéro).
+   + bouton « Nouvelle session » : panneau Session (nouvelle session nommée, reprise d'une session archivée, effacement).
    Lit les contributions du site de l'atelier (assets/config.js). */
 (function () {
   const URL_SCRIPT = window.ATELIER_SCRIPT_URL || '';
@@ -145,26 +145,115 @@
     donnees = []; derniere = 0; actifPrec = null;
     document.querySelectorAll('iframe').forEach(f => { if (f.src) { try { f.contentWindow.location.reload(); } catch (e) { f.src = f.src; } } });
   }
-  async function nouvelAtelier() {
+  /* ---------- Panneau « Session » (même organisation que la page Animer SNT) ---------- */
+  let ov = null;
+  const $s = id => document.getElementById(id);
+  const msg = t => { $s('ses-msg').textContent = t || ''; };
+  async function envoyer(corps) {
+    const r = await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify(corps) });
+    return r.json();
+  }
+  function code() {
+    const c = $s('ses-code').value.trim();
+    if (!c) { msg('Saisis d’abord le code formateur.'); $s('ses-code').focus(); return null; }
+    return c;
+  }
+  function construire() {
+    ov = document.createElement('div'); ov.id = 'sesov';
+    ov.innerHTML = `<style>
+#sesov{position:fixed;inset:0;background:rgba(12,20,38,.6);display:none;align-items:flex-start;justify-content:center;z-index:200;padding-top:8vh;font-family:inherit}
+#sesov.on{display:flex}
+#sesov .box{font-size:16px;line-height:1.4;background:#fff;color:#1B2540;border-radius:16px;padding:22px 24px;width:min(560px,94vw);max-height:84vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#sesov h2{margin:0 0 8px;font-size:1.5rem}
+#sesov p{margin:0}
+#sesov label{display:block;font-weight:600;margin:16px 0 6px}
+#sesov input{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #D8DEEA;border-radius:8px}
+#sesov .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#sesov button{font:inherit;border:1px solid #D8DEEA;background:#fff;color:#1B2540;border-radius:8px;padding:9px 15px;cursor:pointer}
+#sesov .pri{background:#EA580C;border-color:#EA580C;color:#fff;font-weight:600}
+#sesov .dan{background:#B42318;border-color:#B42318;color:#fff;font-weight:600}
+#sesov button:disabled{opacity:.5;cursor:wait}
+#sesov ul{list-style:none;padding:0;margin:0}
+#sesov li{display:flex;justify-content:space-between;gap:10px;padding:7px 8px;border-bottom:1px solid #EEF1F6}
+#sesov li button{padding:3px 10px;font-size:.9rem;color:#2563EB;border-color:#C9D8FB}
+#sesov .pnote{color:#5B6478;font-size:.95rem}
+#sesov .msg{margin-top:12px;font-weight:600;color:#1F6F5C;min-height:1.2em}
+</style><div class="box" role="dialog" aria-modal="true" aria-labelledby="ses-titre">
+  <h2 id="ses-titre">Session</h2>
+  <p>Session en cours : <b id="ses-cur">…</b> · <span id="ses-count"></span></p>
+  <label for="ses-code">Code formateur (demandé pour chaque action)</label>
+  <input id="ses-code" type="password" autocomplete="off" placeholder="Défini dans le script Google (CODE_FORMATEUR)">
+  <label for="ses-nom">Nouvelle session (un nom par école ou par groupe)</label>
+  <input id="ses-nom" maxlength="50" placeholder="Ex. : Bruxelles – 11 décembre">
+  <div class="row"><button class="pri" id="ses-go">Démarrer cette session</button></div>
+  <p class="pnote" style="margin-top:6px">Le mur se vide. Les réponses de la session en cours sont archivées dans la feuille Google : rien n’est perdu.</p>
+  <label>Sessions existantes</label><div id="ses-list" class="pnote">Chargement…</div>
+  <label>Effacer toutes les réponses de la session en cours</label>
+  <p class="pnote">Effacement définitif, sans archive.</p>
+  <div class="row"><button class="dan" id="ses-del">Effacer les réponses</button><button id="ses-close">Fermer</button></div>
+  <p class="msg" id="ses-msg" aria-live="polite"></p>
+</div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('on'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classList.contains('on')) { e.stopPropagation(); ov.classList.remove('on'); } }, true);
+    ov.addEventListener('keydown', e => e.stopPropagation());
+    $s('ses-close').onclick = () => ov.classList.remove('on');
+    $s('ses-go').onclick = demarrer;
+    $s('ses-del').onclick = effacer;
+  }
+  async function charger() {
+    const box = $s('ses-list');
     if (!URL_SCRIPT) {
-      if (!confirm('Nouvelle session : effacer les réponses enregistrées sur cet appareil et repartir d’un mur vide ?')) return;
-      repartir(); alert('C’est fait. Le mur est vide.'); return;
+      $s('ses-cur').textContent = 'sur cet appareil'; $s('ses-count').textContent = (donnees.length || (JSON.parse(localStorage.getItem('atelier-contribs') || '[]')).length) + ' réponse(s)';
+      box.textContent = 'Mode local : pas de feuille Google, donc pas de sessions archivées.'; return;
     }
-    const code = prompt('Nouvelle session : le mur et toutes les réponses de la session précédente vont être vidés.\nRien n’est perdu : elles sont archivées dans un onglet de la feuille Google.\n\nCode formateur :');
-    if (code === null) return;
+    box.textContent = 'Chargement…';
     try {
-      const r = await fetch(URL_SCRIPT, { method: 'POST', body: JSON.stringify({ action: 'nouvel_atelier', code: code.trim() }) });
+      const r = await fetch(URL_SCRIPT + '?action=sessions&t=' + Date.now(), { cache: 'no-store' });
       const j = await r.json();
-      if (!j.ok) { alert(j.erreur || 'Opération refusée.'); return; }
-      repartir();
-      alert(j.archive ? 'Nouvelle session prête. Les réponses précédentes sont dans l’onglet « ' + j.archive + ' » de la feuille. Le mur est vide.' : 'Le mur était déjà vide : la session peut commencer.');
-    } catch (e) { alert('Connexion impossible : ' + e.message); }
+      if (!j.courante) { $s('ses-cur').textContent = '—'; $s('ses-count').textContent = ''; box.textContent = 'Liste indisponible : mets à jour le script Google (voir le README, « Sessions »).'; return; }
+      const n = j.courante.n;
+      $s('ses-cur').textContent = j.courante.nom; $s('ses-count').textContent = n + ' réponse' + (n > 1 ? 's' : '') + ' enregistrée' + (n > 1 ? 's' : '');
+      if (!j.archives.length) { box.textContent = 'Aucune session archivée.'; return; }
+      box.innerHTML = '<ul>' + j.archives.map((a, k) => `<li><span>${esc(a.nom)} · ${a.n} ligne${a.n > 1 ? 's' : ''}</span><button data-k="${k}" title="Archiver la session en cours et reprendre celle-ci">reprendre</button></li>`).join('') + '</ul>';
+      box.querySelectorAll('button').forEach(b => b.onclick = () => reprendre(j.archives[+b.dataset.k]));
+    } catch (e) { box.textContent = 'Connexion impossible : ' + e.message; }
+  }
+  async function action(bouton, corps, succes) {
+    const c = code(); if (c === null) return;
+    bouton.disabled = true; msg('En cours…');
+    try {
+      const j = await envoyer(Object.assign({ code: c }, corps));
+      if (!j.ok) { msg(j.erreur || 'Opération refusée.'); return; }
+      repartir(); msg(succes(j)); $s('ses-msg').scrollIntoView({block: 'nearest'}); await charger();
+    } catch (e) { msg('Connexion impossible : ' + e.message); }
+    finally { bouton.disabled = false; }
+  }
+  function demarrer() {
+    const nom = $s('ses-nom').value.trim();
+    if (!nom) { msg('Donne un nom à la session.'); $s('ses-nom').focus(); return; }
+    if (!URL_SCRIPT) { repartir(); msg('Session « ' + nom + ' » démarrée ✓ Le mur est vide.'); charger(); return; }
+    action($s('ses-go'), { action: 'nouvel_atelier', nom }, j => { $s('ses-nom').value = ''; return 'Session « ' + j.nom + ' » démarrée ✓ Le mur est vide.' + (j.archive ? ' La précédente est archivée.' : ''); });
+  }
+  function reprendre(a) {
+    if (!confirm('Reprendre la session « ' + a.nom + ' » ?\nLa session en cours sera archivée (rien n’est perdu).')) return;
+    action($s('ses-list'), { action: 'reprendre', feuille: a.feuille }, j => 'Session « ' + j.nom + ' » reprise ✓');
+  }
+  function effacer() {
+    if (!URL_SCRIPT) { if (!confirm('Effacer les réponses enregistrées sur cet appareil ?')) return; repartir(); msg('Réponses effacées ✓'); charger(); return; }
+    if (!confirm('Effacer définitivement toutes les réponses de la session en cours ?\nElles ne seront pas archivées.')) return;
+    action($s('ses-del'), { action: 'effacer' }, j => j.efface ? 'Réponses effacées ✓ (' + j.efface + ')' : 'Il n’y avait aucune réponse à effacer.');
+  }
+  function ouvrir() {
+    if (!ov) construire();
+    msg(''); ov.classList.add('on'); charger();
+    setTimeout(() => ($s('ses-code').value ? $s('ses-nom') : $s('ses-code')).focus(), 50);
   }
   function bouton() {
     const ctrl = document.getElementById('ctrl'); if (!ctrl) return;
     const b = document.createElement('button');
-    b.id = 'b-nouvel'; b.textContent = 'Nouvelle session'; b.title = 'Vider le mur (les réponses sont archivées) et repartir de zéro';
-    b.addEventListener('click', nouvelAtelier);
+    b.id = 'b-nouvel'; b.textContent = 'Nouvelle session'; b.title = 'Démarrer une nouvelle session, reprendre une session passée ou effacer les réponses';
+    b.addEventListener('click', ouvrir);
     ctrl.insertBefore(b, document.getElementById('b-help'));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bouton); else bouton();
