@@ -7,6 +7,61 @@
 const FIL_ROUGE = "Maître de l'outil, pas son esclave : l'élève réfléchit d'abord, l'outil vient ensuite. La SNT est un enseignement de culture générale et d'esprit critique, et chaque discipline y a sa place.";
 
 const DECKS = {
+ impact:{titre:"Pourquoi sensibiliser les élèves aux impacts sociétaux ?", slides:[
+  {t:"Ils s'en servent, ils ne le comprennent pas forcément", p:[
+    "Le « digital native » est un mythe : avoir grandi avec le numérique ne rend pas compétent pour chercher, trier et évaluer l'information.",
+    "Savoir faire défiler un fil n'est pas savoir pourquoi il est trié ainsi, ni qui en tire profit.",
+    "Supposer que les élèves savent déjà, c'est renoncer à le leur apprendre."],
+   s:["S. Bennett, K. Maton, L. Kervin, « The ‘digital natives’ debate: A critical review of the evidence », British Journal of Educational Technology, 39(5), 2008","P. A. Kirschner et P. De Bruyckere, « The myths of the digital native and the multitasker », Teaching and Teacher Education, 67, 2017"]},
+  {t:"L'école est le seul lieu où tous reçoivent cette culture", p:[
+    "La fracture numérique ne tient plus seulement à l'accès : elle se joue dans ce que chacun sait faire et comprendre en ligne (« fracture de second niveau »).",
+    "Sans l'école, cette culture dépend du milieu familial, et les écarts se creusent.",
+    "La SNT, suivie par tous les élèves de seconde, est un levier d'égalité."],
+   s:["E. Hargittai, « Second-Level Digital Divide: Differences in People's Online Skills », First Monday, 7(4), 2002"]},
+  {t:"Ils prennent déjà des décisions qui les engagent", p:[
+    "Accepter des cookies, ouvrir un compte sur un réseau social, utiliser l'IA pour un devoir : ces choix se font entre 14 et 16 ans, souvent seuls.",
+    "À 15 ans, la loi leur reconnaît la capacité de consentir seuls à certains traitements de leurs données : encore faut-il qu'ils sachent à quoi ils consentent.",
+    "Comprendre le modèle économique, les algorithmes et les données, c'est passer du réflexe au choix."],
+   s:["Loi n° 2023-566 du 7 juillet 2023 (majorité numérique)","CNIL, recommandations sur les droits numériques des mineurs"]},
+  {t:"Former un citoyen, pas seulement un utilisateur", p:[
+    "Régulation des plateformes, intelligence artificielle, souveraineté, coût environnemental : ce sont des débats démocratiques, et on n'y participe qu'en comprenant la technique.",
+    "La lettre de saisine du 2 novembre 2026 le dit : les élèves doivent avoir « la maîtrise de ces outils, et non d'en devenir l'objet ».",
+    "L'impact sociétal relie la SNT à l'EMC et à l'EMI."],
+   s:["Lettre de saisine du Conseil supérieur des programmes, 2 novembre 2026","Programme de SNT, BO spécial n° 1 du 22 janvier 2019 : rubrique « impacts sur les pratiques humaines » dans chaque thème"]},
+  {t:"Sensibiliser sans moraliser", p:[
+    "Ce sont des « questions socialement vives » : débattues dans la société, sans réponse unique. L'école prépare l'élève à se faire son opinion, elle ne la lui donne pas.",
+    "Trois gestes : partir de la technique, faire mesurer, débattre selon des règles.",
+    "La peur et la culpabilisation ne rendent pas autonome : des faits, puis des choix."],
+   s:["A. Legardez et L. Simonneaux (dir.), L'école à l'épreuve de l'actualité. Enseigner les questions vives, ESF, 2006"]},
+  {fil:true}]},
+
+ diff:{titre:"Difficultés : oser, se former, faire confiance aux élèves", slides:[
+  {t:"Ne pas avoir peur de la technique", p:[
+    "La SNT n'est pas un cours de programmation : le code est un outil parmi d'autres, au service de la compréhension.",
+    "On n'a pas besoin d'être expert pour comprendre et faire comprendre un algorithme de recommandation, une donnée personnelle ou un réseau.",
+    "Les activités débranchées marchent sans matériel, et l'on peut apprendre avec ses élèves : un professeur qui cherche est aussi un modèle."],
+   s:["Programme de SNT, BO spécial n° 1 du 22 janvier 2019"]},
+  {t:"S'autoformer, se faire accompagner", p:[
+    "Le MOOC « S'initier à l'enseignement en Sciences Numériques et Technologie » (Inria, Class'Code, FUN) ne demande aucun prérequis en informatique et couvre les 7 thèmes.",
+    "Pix et Pix+ Édu pour faire le point sur ses compétences, les ressources Éduscol et le vademecum SNT-NSI pour préparer ses séances.",
+    "Solliciter l'EF2D de zone : formation en établissement, co-construction de séquences, co-intervention, retour sur une séance."],
+   s:["Inria Learning Lab, MOOC SNT sur FUN-MOOC","Vademecum SNT-NSI, Éduscol, août 2023"]},
+  {t:"Un enseignement, pas une discipline : une vraie liberté", p:[
+    "La SNT n'a pas d'épreuve au baccalauréat, et les notes de seconde ne comptent pas dans le contrôle continu : aucun enjeu certificatif.",
+    "C'est une chance : du temps pour les projets, les enquêtes, les débats, sans course au programme.",
+    "L'essentiel n'est pas de tout couvrir, mais de construire des esprits critiques et des citoyens éclairés."]},
+  {t:"L'IA pour augmenter, pas pour remplacer", p:[
+    "Pour le professeur : se documenter sur un thème, préparer une activité, imaginer des exemples, puis tout vérifier.",
+    "Pour l'élève : un usage encadré (code 1-2-3) qui aide à comprendre, questionner et s'entraîner, sans faire à sa place.",
+    "Apprendre à se servir de l'IA pour progresser fait partie de ce que la SNT doit enseigner."],
+   s:["Cadre d'usage de l'IA en éducation, ministère de l'Éducation nationale, juin 2025"]},
+  {t:"Rendre l'élève acteur", p:[
+    "S'appuyer sur les élèves : leurs recherches, leurs usages, ce qu'ils ont compris. Ils enquêtent, testent, puis expliquent aux autres.",
+    "Le professeur n'a pas à tout savoir : il valide la démarche et l'explication, à l'oral ou à l'écrit.",
+    "Expliquer à d'autres fait mieux retenir que réviser pour un contrôle : préparer puis enseigner donne les meilleurs résultats à long terme."],
+   s:["L. Fiorella et R. E. Mayer, « Role of expectations and explanations in learning by teaching », Contemporary Educational Psychology, 39(2), 2014"]},
+  {fil:true}]},
+
  fil:{titre:"La SNT, un enseignement d'esprit critique", slides:[
   {t:"Une mission de l'école, inscrite dans la loi", p:[
     "Le code de l'éducation fait du développement de l'esprit critique un objectif de l'instruction (article L131-1-1).",
@@ -302,7 +357,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil","souv"], tour:["fil","inter"], rs:["rs","eco","tel"], rgpd:["rgpd","eco","souv"], env:["env"], ia:["ia","eco","souv"], iam:["ia"], iaa:["ia"], iad:["ia","eco"], iat:["ia","inter"], pause:["fil"], debat:["chapeaux","eco","ia","tel"], seance:["inter","chapeaux"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil","souv"], tour:["impact","diff","fil","inter"], rs:["rs","eco","tel"], rgpd:["rgpd","eco","souv"], env:["env"], ia:["ia","eco","souv"], iam:["ia"], iaa:["ia"], iad:["ia","eco"], iat:["ia","inter"], pause:["fil"], debat:["chapeaux","eco","ia","tel"], seance:["inter","chapeaux"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",

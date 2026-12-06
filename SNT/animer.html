@@ -215,6 +215,7 @@ h1.q{color:var(--ink)}
 .cards .c{border-left-color:var(--t);border-radius:14px}
 .cloud{border-radius:20px}.cloud span:nth-child(3n+1){color:var(--t)}.cloud span:nth-child(3n+2){color:var(--acc)}
 .tools button{border-radius:999px}.tools .reveal{background:var(--t);border-color:var(--t)}
+.tools .plusq{background:var(--tl);border-color:var(--t);color:var(--t);font-weight:600}
 .wait{border-radius:16px}
 .theo .t{border-left-color:var(--t);border-radius:0 14px 14px 0}
 .syn h3{color:var(--t)}
@@ -447,7 +448,7 @@ function render(){
     h+=`<h1 class="q">${esc(S.texte)}</h1>${S.aide?`<p class="aide">${esc(S.aide)}</p>`:""}`;
     if(S.dyn) h+=`<div class="dynbox"><b>Propositions soumises au vote</b> (une par ligne, 8 au maximum)<textarea id="dyn" placeholder="Une charte IA co-construite avec le CVL"></textarea><button id="dynpub">Publier sur les téléphones</button> <span id="dynst" class="pnote"></span></div>`;
     if(S.t==="quiz") h+=`<ol class="opts" id="qopts">${S.options.map((o,k)=>`<li data-k="${k}"><b>${"ABCD"[k]}</b>${esc(o)}</li>`).join("")}</ol>`;
-    h+=`<div class="tools">${S.t==="quiz"?`<button class="reveal" id="rev">${revealed[S.id]?"Réponse révélée ✓":"Révéler la réponse (R)"}</button>`:""}<button id="hide">${hidden?"Afficher les réponses (M)":"Masquer les réponses (M)"}</button></div>`;
+    h+=`<div class="tools">${S.t==="quiz"?`<button class="reveal" id="rev">${revealed[S.id]?"Réponse révélée ✓":"Révéler la réponse (R)"}</button>`:""}<button id="hide">${hidden?"Afficher les réponses (M)":"Masquer les réponses (M)"}</button>${S.plus&&DECKS[S.plus]?`<button class="plusq" onclick="openDrawer('${S.plus}')">Aller plus loin : ${esc(DECKS[S.plus].titre)}</button>`:""}</div>`;
     h+=`<div id="ans" class="${hidden?"hide":""}"></div><div id="expl"></div>`+filHTML(S)+pistesHTML(S.id==="H1"||S.id==="H5"?debatChoisi().pistes:S.pistes)+notesHTML(S);
     main.innerHTML=h;
     document.getElementById("hide").onclick=toggleHide;

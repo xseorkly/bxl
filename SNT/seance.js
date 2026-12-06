@@ -129,8 +129,8 @@ const SEANCE = [
     notes:"Lire le nuage à voix haute. On le comparera au nuage de fin de séance."},
    {t:"q", id:"T2", kind:"multi", court:"Ce que vous faites", texte:"Qu'est-ce que vous faites le plus en SNT ?", aide:"Plusieurs réponses possibles.",
     options:["Programmation (Python ou blocs)","Activités débranchées","Documents, vidéos","Débats, exposés","Projets en groupe","Outils en ligne (cartes, simulateurs)","Actualité du numérique"]},
-   {t:"q", id:"T4", kind:"echelle", court:"Place de l'impact sociétal", texte:"Quelle place a l'impact sociétal dans vos séances ?", min:"Quasi absent", max:"Au cœur de chaque séance"},
-   {t:"q", id:"T6", kind:"texte", court:"Votre plus grande difficulté", texte:"Votre plus grande difficulté en SNT ?", aide:"Horaire, matériel, légitimité, élèves, programmation…", pistes:["snt"]},
+   {t:"q", id:"T4", kind:"echelle", court:"Place de l'impact sociétal", texte:"Quelle place a l'impact sociétal dans vos séances ?", min:"Quasi absent", max:"Au cœur de chaque séance", plus:"impact"},
+   {t:"q", id:"T6", kind:"texte", court:"Votre plus grande difficulté", texte:"Votre plus grande difficulté en SNT ?", aide:"Horaire, matériel, légitimité, élèves, programmation…", pistes:["snt"], plus:"diff"},
    {t:"synthese", id:"S1", court:"Synthèse : enseigner la SNT", titre:"Enseigner la SNT : une culture, pas une technique",
     miroir:["T1","T2","T4","T6"],
     theorie:[
