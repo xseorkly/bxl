@@ -107,6 +107,38 @@ const DECKS = {
     "Construire et expliquer la règle du lycée avec le CVL."]},
   {fil:true}]},
 
+ sante:{titre:"Smartphones et réseaux sociaux : santé mentale, cerveau, corps", slides:[
+  {t:"Ce que conclut l'Anses (janvier 2026)", p:[
+    "Plus d'un millier d'études (2011-2021) sur les 11-17 ans : les effets négatifs des réseaux sociaux sur la santé des adolescents sont nombreux et documentés, sans en être la cause unique.",
+    "Contenus idéalisés et dévalorisation de soi, symptômes dépressifs, cyberviolence amplifiée par l'anonymat, sommeil : les filles sont plus exposées.",
+    "Le temps d'écran ne suffit pas : il faut regarder ce que les élèves font en ligne. L'Anses demande d'agir à la source : des réseaux conçus et paramétrés pour protéger les mineurs."],
+   s:["Anses, avis « Effets de l'usage des réseaux sociaux numériques sur la santé des adolescents » (saisine 2019-SA-0152), 13 janvier 2026"]},
+  {t:"Le cerveau adolescent et le « like »", p:[
+    "Sous IRM, des adolescents voyant leurs photos très « likées » activent le noyau accumbens, cœur du circuit de la récompense, particulièrement sensible à cet âge. Ils « likent » aussi davantage les photos déjà populaires.",
+    "Chez des collégiens suivis trois ans, ceux qui consultaient leurs réseaux plus de 15 fois par jour sont devenus plus sensibles aux retours de leurs pairs.",
+    "Prudence : ce sont des associations sur de petits échantillons, pas la preuve d'un cerveau « abîmé ». Le « shoot de dopamine » est une image, pas un résultat."],
+   s:["L. E. Sherman et al., « The Power of the Like in Adolescence », Psychological Science, 27(7), 2016","M. T. Maza et al., « Association of Habitual Checking Behaviors on Social Media With Longitudinal Functional Brain Development », JAMA Pediatrics, 177(2), 2023"]},
+  {t:"Le sommeil, premier mécanisme", p:[
+    "Sur 67 études, 90 % associent le temps d'écran à un sommeil plus court et un coucher plus tardif chez les enfants et adolescents.",
+    "Trois mécanismes : le temps pris sur la nuit, la stimulation (messages, notifications), la lumière des écrans le soir.",
+    "Or le sommeil conditionne la mémorisation, l'attention et l'humeur : c'est aussi un enjeu d'apprentissage."],
+   s:["L. Hale et S. Guan, « Screen time and sleep among school-aged children and adolescents: a systematic literature review », Sleep Medicine Reviews, 21, 2015"]},
+  {t:"Le corps : la vision", p:[
+    "Une méta-analyse associe le temps passé sur smartphone ou tablette à un risque de myopie plus élevé (+26 %), davantage encore combiné à l'ordinateur (+77 %).",
+    "Les études mesurent souvent mal le temps d'écran : c'est un signal, pas une certitude.",
+    "Le temps passé dehors protège : un essai en Chine a réduit l'apparition de la myopie en ajoutant 40 minutes d'activité extérieure par jour à l'école."],
+   s:["J. Foreman et al., « Association between digital smart device use and myopia », The Lancet Digital Health, 3(12), 2021","M. He et al., « Effect of Time Spent Outdoors at School on the Development of Myopia », JAMA, 314(11), 2015"]},
+  {t:"Une controverse scientifique, une leçon d'esprit critique", p:[
+    "J. Haidt (The Anxious Generation, 2024) attribue la dégradation de la santé mentale des adolescents au smartphone et aux réseaux sociaux.",
+    "C. Odgers (Nature, 2024) lui répond que la recherche ne montre pas cet effet massif et que cette explication peut détourner des autres causes. En moyenne, l'usage du numérique explique très peu du bien-être des adolescents (Orben et Przybylski, 2019).",
+    "À retenir : corrélation n'est pas causalité, et une moyenne faible peut cacher des élèves très vulnérables. C'est exactement ce que la SNT apprend à lire."],
+   s:["J. Haidt, The Anxious Generation, Penguin, 2024","C. L. Odgers, « The great rewiring: is social media really behind an epidemic of teenage mental illness? », Nature, 628, 2024","A. Orben et A. K. Przybylski, « The association between adolescent well-being and digital technology use », Nature Human Behaviour, 3, 2019"]},
+  {t:"En classe : comprendre plutôt que faire peur", p:[
+    "Étudier le design de captation : notifications, défilement infini, compteurs de « likes », lecture automatique. Qui l'a conçu, et pourquoi ?",
+    "Faire choisir des réglages : notifications coupées, mode nuit, téléphone hors de la chambre. L'élève décide, il ne subit pas.",
+    "Repérer et orienter : infirmière, psychologue de l'Éducation nationale, CPE ; 3018 pour le cyberharcèlement."]},
+  {fil:true}]},
+
  rs:{titre:"Réseaux sociaux : modèle économique, algorithmes, controverses", slides:[
   {t:"Quand c'est gratuit…", p:[
     "Le programme demande d'identifier les sources de revenus des réseaux sociaux : la publicité ciblée, nourrie par les données des utilisateurs.",
@@ -357,7 +389,7 @@ const DECKS = {
 };
 
 /* diaporamas proposés pour chaque temps de la séance */
-const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["impact","diff","fil"], rs:["rs","tel"], rgpd:["rgpd"], env:["env"], ia:["ia"], iam:["ia"], iaa:["ia"], iad:["ia"], iat:["ia"], pause:["fil"], debat:["chapeaux"], seance:["inter"], bilan:["fil","inter"]};
+const PLUS_PAR_TEMPS = {accueil:["fil"], tour:["impact","diff","fil"], rs:["rs","tel","sante"], rgpd:["rgpd"], env:["env"], ia:["ia"], iam:["ia"], iaa:["ia"], iad:["ia"], iat:["ia"], pause:["fil"], debat:["chapeaux"], seance:["inter"], bilan:["fil","inter"]};
 /* fil rouge affiché sous chaque question */
 const FIL_PAR_TEMPS = {
   tour:"La SNT n'est pas un cours d'outils : c'est un enseignement de culture générale et d'esprit critique.",
