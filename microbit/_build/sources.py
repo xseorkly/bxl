@@ -17,6 +17,8 @@ SOURCES = {
  "folder1": ("Dossier de stage – niveau 1 (octobre 2021)", "https://drive.google.com/drive/folders/1EAkVkGD7b4BwFfmLsbXwpD6f6vfWKLuQ", "Dossier", "Documents de la formation niveau 1."),
  "folder2": ("Dossier de stage – niveau 2 (mars 2022)", "https://drive.google.com/drive/folders/1GBwVNP7OnpqZe4xIrtOwKyKRJa-24DTk", "Dossier", "Documents de la formation niveau 2."),
  "folder3": ("Banque internationale micro:bit", "https://drive.google.com/drive/folders/1chJyoMB9EO2PDRvKnHrNP2h_waOUi6P9", "Dossier", "Ressources en plusieurs langues."),
+ "bank40": ("40 activités avec micro:bit", "https://drive.google.com/file/d/15hJfbXYX1j10wZLjez5lXw4kZYMx3RmR/view", "Banque d’activités", "Quarante activités progressives avec la carte."),
+ "bank": ("Activités micro:bit (recueil)", "https://drive.google.com/file/d/1v-Onwjx4FJx1k3xfH85bR19WiOZ36dqJ/view", "Banque d’activités", "Recueil d’activités pour la classe."),
  "thesis": ("Introducing micro:bit in Swedish primary schools (2017)", "https://drive.google.com/file/d/1wR8ZRljDU6f0z3B8oaez6IiZBVBkPDz4/view", "Recherche", "Mémoire sur l’introduction de la carte à l’école primaire (en anglais)."),
  "algo_intro": ("Diaporama « Introduction à l’algorithmique et à la programmation »", "https://docs.google.com/presentation/d/1NmadlYopUOLfAeGyVgU_4bzqXtvzNC0KWaun0wtNo9M/edit", "Diaporama de formation", "Y. Ollivier (EF1D) et F. Klabi (EF2D) : pourquoi programmer, programmes, débranché, robots."),
  "escape": ("Escape game débranché (livret)", "https://drive.google.com/file/d/1dBva--IpRe4-CRKDevSAfnMUmUSRrlOX/view", "Livret élève", "Énigmes de lecture de programmes sur quadrillage."),

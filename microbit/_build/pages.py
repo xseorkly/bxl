@@ -374,7 +374,7 @@ def p_debranche():
         return (f'<a class="card" data-item data-card-id="deb-{a["slug"]}" data-cycle="{" ".join(a["cycles"])}" data-text="{E(text)}" href="debranche/{a["slug"]}.html">'
                 f'<div class="ico">{a["ico"]}</div><div class="meta">{E(a["niveaux"])} · {E(a["duree"])}</div><h3 style="margin:.2em 0 .4em">{E(a["titre"])}</h3>'
                 f'<p>{E(a["objectif"])}</p>{"".join(f"<span class=tag>{c}</span>" for c in a["cycles"])}<span class="tag g">{E(a["notion"])}</span></a>')
-    body = f"""{head('Activités · sans écran', 'Activités débranchées, du cycle 1 au cycle 3', 'Faire vivre les notions d’informatique avec le corps, des objets et du papier, avant (ou à la place) de l’écran. Chaque fiche donne le matériel, le déroulement, ce qu’il faut observer et le prolongement sur la carte.')}
+    body = f"""{head('Activités · sans écran', 'Activités débranchées, du cycle 1 au cycle 3', 'Faire vivre les notions d’informatique avec le corps, des objets et du papier, avant (ou à la place) de l’écran. Chaque activité a une <b>fiche élève imprimable</b> (fiche atelier en maternelle) et une <b>fiche professeur</b> : déroulé minuté, attendus, erreurs fréquentes, critères de réussite, trace écrite.')}
 <div class="notice"><p><b>Pourquoi commencer sans écran ?</b> Les élèves construisent la notion (séquence, boucle, condition, variable) sans être captés par l’aspect visuel de l’ordinateur. C’est aussi la solution quand le matériel manque. <a href="pensee-informatique.html#modalites">En savoir plus</a>.</p></div>
 <div class="filters" data-filter-for="debList"><select data-key="cycle" aria-label="Cycle"><option value="">Tous les cycles</option><option value="C1">Cycle 1 (maternelle)</option><option value="C2">Cycle 2</option><option value="C3">Cycle 3</option></select>
 <input data-key="text" type="search" placeholder="Rechercher (boucle, tri, IA…)" aria-label="Rechercher"><button class="btn alt small" type="button" data-reset>Tout afficher</button></div>
@@ -390,7 +390,7 @@ def p_defis():
     notions = sorted({d["notion"] for d in DEFIS})
     discs = sorted({d["disc"] for d in DEFIS})
     opt = lambda l: "".join(f'<option value="{E(x)}">{E(x)}</option>' for x in l)
-    body = f"""{head('Activités · avec la carte', f'Les {len(DEFIS)} défis micro:bit', 'Chaque défi a une mission pour l’élève, un guide enseignant (obstacle, différenciation, évaluation) et sa solution en blocs MakeCode, prête à copier. Les cinq défis marqués ★ sont parfaits pour débuter.')}
+    body = f"""{head('Activités · avec la carte', f'Les {len(DEFIS)} défis micro:bit', 'Chaque défi a une <b>fiche élève imprimable</b> pour travailler en autonomie (boîte à outils MakeCode, étapes, zones à remplir, auto-évaluation), une <b>fiche professeur</b> (déroulé minuté, attendus, corrigé, erreurs fréquentes, trace écrite) et sa solution en blocs MakeCode. Les cinq défis marqués ★ sont parfaits pour débuter.')}
 <div class="filters" data-filter-for="defiList">
 <select data-key="niveau" aria-label="Niveau"><option value="">Tous les niveaux</option>{opt(['CP','CE1','CE2','CM1','CM2','6e'])}</select>
 <select data-key="notion" aria-label="Notion"><option value="">Toutes les notions</option>{opt(notions)}</select>
@@ -589,7 +589,7 @@ def p_formateurs():
 <div class="grid two">
 <div class="card"><h3 style="margin-top:0">Diaporamas</h3><ul><li>{src_link('algo_intro')}</li><li>{src_link('formation')}</li><li>{src_link('plus')}</li></ul></div>
 <div class="card"><h3 style="margin-top:0">Programmes de stage</h3><ul><li>{src_link('pfp')}</li><li>{src_link('canevas')}</li><li>{src_link('folder1')}</li><li>{src_link('folder2')}</li></ul></div>
-<div class="card"><h3 style="margin-top:0">Séquences et fiches</h3><ul><li>{src_link('gobelets')}</li><li>{src_link('cm')}</li><li>{src_link('escape')}</li><li>{src_link('primabord')}</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Séquences et fiches</h3><ul><li>{src_link('gobelets')}</li><li>{src_link('cm')}</li><li>{src_link('escape')}</li><li>{src_link('primabord')}</li><li>{src_link('bank40')}</li><li>{src_link('bank')}</li></ul></div>
 <div class="card"><h3 style="margin-top:0">Pour approfondir</h3><ul><li>{src_link('lamap')}</li><li>{src_link('classcode')}</li><li>{src_link('thesis')}</li><li>{src_link('folder3')}</li></ul></div>
 </div>"""
     write("formateurs", layout("formateurs", "Espace formateurs", body, [("Préparer", None), ("Formateurs", None)]))
@@ -609,7 +609,7 @@ def p_videos():
 def p_ressources():
     groups = [
         ("Textes officiels", ["bo26", "bo23", "math2", "math3", "math3pdf", "c2", "c3", "edmath", "edc1"]),
-        ("Séquences clés en main", ["gobelets", "primabord", "lamap", "lessons", "createai_lessons", "cm"]),
+        ("Séquences clés en main", ["gobelets", "primabord", "lamap", "lessons", "createai_lessons", "cm", "bank40", "bank"]),
         ("Outils", ["make", "classroom", "vitta", "createai", "scratchjr"]),
         ("Activités débranchées", ["unplugged", "quinson", "escape"]),
         ("Projets de la Fondation micro:bit", ["intro", "guide", "teach", "meet", "counter", "steps", "environment", "light", "library", "teachtools"]),
