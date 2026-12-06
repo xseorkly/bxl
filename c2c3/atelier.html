@@ -713,7 +713,7 @@ function carte(c){
     case 'note':
       if(d.kind === 'vote') return `<div class="post">${who}<span class="tag">Énigme</span><p><b>${d.vote === 'tient' ? 'Ça tient' : 'Ça casse'}</b>${d.pourquoi ? ' · ' + esc(d.pourquoi) : ''}</p></div>`;
       if(d.kind === 'prediction') return `<div class="post">${who}<span class="tag">Prédiction</span><p><b>${d.prediction === 'tient' ? 'Ça tiendra' : 'Ça cassera'}</b> · ${esc(d.pourquoi)}</p></div>`;
-      if(d.kind === 'essai') return `<div class="post">${who}<span class="tag">Essai</span><p>${esc(d.briques)} brique(s) détachée(s)${d.duree != null ? ' · ' + esc(d.duree) + ' s' : ''}${d.cible ? ' · dans la cible' : ''}</p></div>`;
+      if(d.kind === 'essai') return `<div class="post">${who}<span class="tag">Essai</span><p>${esc(d.briques)} brique(s) détachée(s)${d.duree != null ? ' · ' + esc(String(d.duree).replace('.', ',')) + ' s' : ''}${d.cible ? ' · dans la cible' : ''}</p></div>`;
       if(d.kind === 'obstacle') return `<div class="post">${who}<span class="tag">Idée fausse</span><p>${esc(d.texte)}</p></div>`;
       return `<div class="post">${who}<span class="tag">${esc(d.atelier)}</span><p>${esc(d.repere)}</p>${d.intention ? `<p><b>À essayer :</b> ${esc(d.intention)}</p>` : ''}</div>`;
     case 'equipe': {
@@ -796,7 +796,9 @@ function renderRepresentations(){
     const d = compte(i, 'debut'), f = compte(i, 'fin');
     return `<p><b>${esc(a)}</b><br>Début : d'accord ${d.accord} · pas d'accord ${d.desaccord}${(f.accord + f.desaccord) ? `<br>Fin : d'accord ${f.accord} · pas d'accord ${f.desaccord}` : ''}</p>`;
   }).join('');
-  $('#r-resultats').innerHTML = `<p class="status">${reps.length} réponse(s)</p>` + comptes;
+  const args = reps.filter(r => r.donnees.phrase);
+  const argHTML = args.length ? '<h4 style="margin:12px 0 6px">Les arguments</h4><div class="wall">' + args.map(r => `<div class="post"><div class="who">${esc(r.groupe)} · ${(r.donnees.moment || 'debut') === 'fin' ? 'fin' : 'début'}</div><p>« ${esc(r.donnees.phrase)} »</p></div>`).join('') + '</div>' : '';
+  $('#r-resultats').innerHTML = `<p class="status">${reps.length} réponse(s)</p>` + comptes + argHTML;
 }
 function imprimer(id){
   $$('.fiche').forEach(f => f.classList.toggle('to-print', f.dataset.id === id));

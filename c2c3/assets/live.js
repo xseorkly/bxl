@@ -19,7 +19,7 @@
   }
   const de = t => donnees.filter(c => c.type === t);
   const notes = k => donnees.filter(c => c.type === 'note' && c.donnees && c.donnees.kind === k);
-  const virg = x => String(x).replace('.', ',');
+  const virg = x => { const n = Number(x); return String(isFinite(n) ? Math.round(n * 100) / 100 : x).replace('.', ','); };
   const vide = m => `<p class="lv-vide">${m}</p>`;
 
   const RENDUS = {
@@ -86,11 +86,28 @@
       return [s.length, '<div class="lv-cols">' + STATIONS.map((nom, k) => `<div><h4>${nom}</h4>` +
         s.filter(c => c.donnees.station === k + 1).map(c => `<p><b>${esc(c.groupe)}</b> · ${esc(c.donnees.texte)}</p>`).join('') + '</div>').join('') + '</div>'];
     },
+    arguments() {
+      const r = de('representation').filter(c => c.donnees && c.donnees.phrase);
+      if (!r.length) return [0, vide('Les arguments écrits sur le site (onglet 2 · Débat) s’afficheront ici.')];
+      const bloc = (m, t) => { const l = r.filter(c => (c.donnees.moment || 'debut') === m); return l.length ? `<div><h4>${t}</h4>` + l.map(c => `<p>« ${esc(c.donnees.phrase)} » <small>${esc(c.groupe)}</small></p>`).join('') + '</div>' : ''; };
+      return [r.length, '<div class="lv-cols" style="grid-template-columns:repeat(2,1fr)">' + bloc('debut', 'Début de séance') + bloc('fin', 'Fin de séance') + '</div>'];
+    },
+    conception() {
+      const p = de('projet'), q = de('equipe');
+      if (!p.length && !q.length) return [0, vide('Les projets s’afficheront ici dès qu’une équipe enregistre sa grille (onglet 4 · Concevoir).')];
+      const LIB = [['question', 'Vraie question'], ['necessaire', 'Disciplines nécessaires'], ['faisable', 'Faisable']];
+      const ponts = d => ['fr', 'ma', 'ar', 'au'].filter(k => d[k]).length;
+      return [p.length + q.length, '<div class="lv-cartes">' + p.map(c => { const d = c.donnees || {}, cr = d.crible || [];
+        return `<div class="lv-carte"><b>${esc(d.titre || 'Projet sans titre')}</b><small>${esc(c.groupe)}${d.niveau ? ' · ' + esc(d.niveau) : ''} · ${ponts(d)} pont(s) disciplinaire(s)</small><small>${LIB.map(([k, l]) => (cr.includes(k) ? '✔ ' : '○ ') + l).join(' · ')}</small></div>`; }).join('') +
+        q.map(c => { const d = c.donnees || {}, n = (d.grille || []).flat().filter(Boolean).length;
+        return `<div class="lv-carte"><b>Projet d’école · ${esc(d.ecole || c.groupe)}</b><small>${esc(c.groupe)}${d.cycle ? ' · ' + esc(d.cycle) : ''} · ${n} case(s) remplie(s)</small></div>`; }).join('') + '</div>'];
+    },
     projets() {
-      const p = de('projet'), r = de('retour');
-      if (!p.length) return [0, vide('Les projets des équipes s’afficheront ici.')];
-      return [p.length, '<div class="lv-cartes">' + p.map(c => { const d = c.donnees, nr = r.filter(x => x.donnees.cible === c.id).length;
-        return `<div class="lv-carte"><b>${esc(d.titre || 'Projet')}</b><small>${esc(c.groupe)}${d.niveau ? ' · ' + esc(d.niveau) : ''}${nr ? ' · ' + nr + ' retour' + (nr > 1 ? 's' : '') : ''}</small>${d.probleme ? `<i>${esc(d.probleme)}</i>` : ''}</div>`; }).join('') + '</div>'];
+      const p = de('projet'), r = de('retour'), q = de('equipe');
+      if (!p.length && !q.length) return [0, vide('Les projets des équipes s’afficheront ici.')];
+      return [p.length + q.length, '<div class="lv-cartes">' + p.map(c => { const d = c.donnees, nr = r.filter(x => x.donnees.cible === c.id).length;
+        return `<div class="lv-carte"><b>${esc(d.titre || 'Projet')}</b><small>${esc(c.groupe)}${d.niveau ? ' · ' + esc(d.niveau) : ''}${nr ? ' · ' + nr + ' retour' + (nr > 1 ? 's' : '') : ''}</small>${d.probleme ? `<i>${esc(d.probleme)}</i>` : ''}</div>`; }).join('') +
+        q.map(c => { const d = c.donnees || {}, nr = r.filter(x => x.donnees.cible === c.id).length; return `<div class="lv-carte"><b>Projet d’école · ${esc(d.ecole || c.groupe)}</b><small>${esc(c.groupe)}${d.cycle ? ' · ' + esc(d.cycle) : ''}${nr ? ' · ' + nr + ' retour' + (nr > 1 ? 's' : '') : ''}</small>${d.articuler ? `<i>${esc(d.articuler)}</i>` : ''}</div>`; }).join('') + '</div>'];
     },
     engagements() {
       const e = de('engagement');
