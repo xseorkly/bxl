@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Défi 27 · Le détecteur de bruit · Micro:Lab</title>
+<meta name="description" content="Comment indiquer que la classe devient trop bruyante, sans enregistrer les voix ?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="defis/27-detecteur-de-bruit" data-title="Défi 27 · Le détecteur de bruit">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html">micro<span>:</span>lab ✦</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a class="" href="../debuter.html">Débuter</a><div class="grp"><button type="button" aria-expanded="false" class="">Comprendre ▾</button><div class="sub"><a href="../carte.html" class="">Découvrir la carte<small>Boutons, capteurs, V1 ou V2</small></a><a href="../pensee-informatique.html" class="">Pensée informatique C1 → C3<small>Pourquoi, quoi, comment, de la maternelle à la 6e</small></a><a href="../programmes.html" class="">Ce que disent les programmes<small>Textes en vigueur par classe</small></a><a href="../didactique.html" class="">Enseigner l’algorithmique<small>Notions, obstacles, démarches</small></a><a href="../glossaire.html" class="">Glossaire<small>Les mots de l’informatique expliqués</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="on">Activités ▾</button><div class="sub"><a href="../debranche.html" class="">Activités débranchées<small>Sans écran, du cycle 1 au cycle 3</small></a><a href="../defis.html" class="on">Les 31 défis micro:bit<small>Fiches avec solution MakeCode</small></a><a href="../labos.html" class="">Laboratoires<small>Mesurer, simuler, expérimenter</small></a><a href="../projets.html" class="">Projets de classe<small>4 à 5 séances autour d’un besoin</small></a><a href="../parcours.html" class="">Parcours thématiques<small>Débranché → défi → labo → projet</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Préparer ▾</button><div class="sub"><a href="../makecode.html" class="">Premiers pas dans MakeCode<small>Créer, tester, transférer</small></a><a href="../materiel.html" class="">Matériel et installation<small>Ce qu’il faut, V1/V2, tablettes, kits</small></a><a href="../depannage.html" class="">Dépannage<small>Quand ça ne marche pas</small></a><a href="../preparer.html" class="">Préparer ma séance<small>Organisation de classe et configurateur</small></a><a href="../evaluer.html" class="">Évaluer<small>Grille d’observation, questions de sortie</small></a><a href="../formateurs.html" class="">Espace formateurs<small>Formats de stage, ateliers, argumentaire</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Ressources ▾</button><div class="sub"><a href="../videos.html" class="">Vidéos<small>Regarder avant d’expérimenter</small></a><a href="../ressources.html" class="">Ressources et liens<small>Officiel, séquences, outils, documents</small></a><a href="../carnet.html" class="">Mon carnet<small>Mes notes, favoris, activités testées</small></a></div></div></nav>
+<div class="tools"><button class="pill hide-s" id="modeBtn" type="button" aria-pressed="false" title="Masquer les parties réservées à l’enseignant (pour projeter en classe)">Vue enseignant</button>
+<a class="pill" href="../carnet.html">✎ Carnet</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+</div></header>
+<main id="main" class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a> › <a href="../defis.html">Défis</a> › Le détecteur de bruit</nav>
+<article class="sheet">
+<div class="actions no-print"><a class="btn alt small" href="../defis.html">← Tous les défis</a>
+<button class="fav btn alt small" type="button" data-fav data-id="defi-27" data-title="Défi 27 · Le détecteur de bruit" data-url="defis/27-detecteur-de-bruit.html">☆ Ajouter aux favoris</button>
+<button class="btn alt small" type="button" data-print>Imprimer</button></div>
+<p class="eyebrow">Défi 27 · Condition</p>
+<h1>≋ Le détecteur de bruit</h1>
+<p><span class="tag">CM1</span><span class="tag">CM2</span><span class="tag">6e</span><span class="tag g">35 minutes</span><span class="tag o">Sciences</span><span class="tag r">V2 uniquement (microphone)</span></p>
+<p class="lead">Comment indiquer que la classe devient trop bruyante, sans enregistrer les voix ?</p>
+<section class="mission">
+<h2>Ta mission</h2>
+<p>Observe le niveau sonore relatif (0 à 255) en silence puis en conversation douce. Choisis un seuil. Affiche un symbole quand il est dépassé.</p>
+<p><b>Matériel :</b> Carte V2, bloc piles.</p>
+<p><b>Pour réussir :</b> Le symbole apparaît pour une conversation forte et pas pour un chuchotement.</p>
+<details><summary>Besoin d’un coup de pouce ?</summary><p>Affiche d’abord le niveau sonore pour connaître tes valeurs, puis écris le « si … alors … sinon ».</p></details>
+<div class="actions no-print"><a class="btn" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Programmer dans MakeCode ↗</a></div>
+</section>
+<section class="prof">
+<h2>Guide enseignant</h2>
+<div class="cols">
+<div class="card"><h3>Ce que l’élève apprend</h3><p>Utiliser une condition sur une mesure et justifier un seuil.</p><p><b>Notion :</b> <a href="../didactique.html#condition">Condition</a> · <b>Discipline :</b> Sciences. Le niveau est indicatif : voir <a href="../programmes.html">les programmes</a>.</p><p><b>Activité débranchée à faire avant :</b> <a href="../debranche/si-alors-eps.html">Le tri si… alors… sinon</a></p></div>
+<div class="card"><h3>Obstacle fréquent</h3><p>Le niveau sonore n’est pas en décibels et la carte n’enregistre aucune voix. Le dire explicitement pour rassurer les élèves.</p><h3>Différencier</h3><p>Aide : seuil donné (128). Défi : trois niveaux (vert, orange, rouge) avec trois symboles.</p></div>
+</div>
+<h2>Solution</h2>
+<div class="algo"><b>L’algorithme en mots</b> (pour faire verbaliser les élèves)<ol><li>Toujours :</li><li>si niveau sonore &gt; 128 : montrer ✗</li><li>sinon : petit losange</li><li>pause 200 ms</li></ol></div>
+<div class="blocks-img" id="code27-img" data-code="code27"><span class="wait">Chargement de l’aperçu des blocs MakeCode…</span></div><details><summary>Programme MakeCode (onglet JavaScript) — à copier dans MakeCode</summary><div class="code"><pre id="code27">basic.forever(function () {
+    if (input.soundLevel() &gt; 128) {
+        basic.showIcon(IconNames.No)
+    } else {
+        basic.showIcon(IconNames.SmallDiamond)
+    }
+    basic.pause(200)
+})</pre></div><div class="actions"><button class="btn small" type="button" data-copy="code27">Copier le code</button><a class="btn alt small" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a></div><p class="meta" style="font-size:.85rem">Dans MakeCode : <b>Nouveau projet</b> → onglet <b>JavaScript</b> (en haut) → tout sélectionner, coller → revenir sur <b>Blocs</b>. Le programme apparaît en blocs.</p></details>
+<p class="meta" style="font-size:.85rem">Plusieurs solutions sont possibles. Testez le programme avant la séance.</p>
+<h2>Pour aller plus loin</h2><p>Tester l’effet de la distance à une source sonore douce.</p>
+<h3>Évaluer</h3><p>Le symbole apparaît pour une conversation forte et pas pour un chuchotement. Demandez aussi à chaque élève d’expliquer une étape de sa solution (voir <a href="../evaluer.html">la grille d’observation</a>).</p>
+<p><b>Provenance :</b> <a href="https://microbit.org/fr/projects/make-it-code-it/environment-exploration/" target="_blank" rel="noopener">Fondation micro:bit – exploration de l’environnement ↗</a> · adaptation pédagogique</p>
+<div class="actions no-print"><button class="btn alt done" type="button" data-done data-id="defi-27" data-title="Défi 27 · Le détecteur de bruit" data-url="defis/27-detecteur-de-bruit.html">Marquer comme testé</button></div>
+</section>
+<nav class="actions no-print" aria-label="Défis voisins"><a class="btn alt small" href="../defis/26-animal-virtuel.html">← Défi 26</a><a class="btn alt small" href="../defis/28-jeu-de-memoire.html">Défi 28 →</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap cols">
+<div><b>Micro:Lab · Explorer, programmer, inventer</b><p>Site de formation et de ressources pour enseigner la pensée informatique et la carte micro:bit, du cycle 1 au cycle 3. Édition 2026-2027.</p>
+<p>Vos notes, favoris et préparations restent dans votre navigateur : rien n’est envoyé ni collecté. Les ressources externes restent la propriété de leurs auteurs.</p></div>
+<div><b>Naviguer</b><p><a href="../debuter.html">Je débute</a><br><a href="../pensee-informatique.html">Pensée informatique</a><br><a href="../defis.html">Les défis</a><br><a href="../carnet.html">Mon carnet</a></p></div>
+<div><b>Formations BXL</b><p><a href="../../index.html">Accueil des formations</a><br><a href="../../c2c3/index.html">Sciences et technologie C2-C3</a><br><a href="../../SNT/index.html">SNT</a></p><p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

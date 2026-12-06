@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratoire · Orientation · Micro:Lab</title>
+<meta name="description" content="Comment représenter le nord avec un angle ?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="labos/orientation" data-title="Laboratoire · Orientation">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html">micro<span>:</span>lab ✦</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a class="" href="../debuter.html">Débuter</a><div class="grp"><button type="button" aria-expanded="false" class="">Comprendre ▾</button><div class="sub"><a href="../carte.html" class="">Découvrir la carte<small>Boutons, capteurs, V1 ou V2</small></a><a href="../pensee-informatique.html" class="">Pensée informatique C1 → C3<small>Pourquoi, quoi, comment, de la maternelle à la 6e</small></a><a href="../programmes.html" class="">Ce que disent les programmes<small>Textes en vigueur par classe</small></a><a href="../didactique.html" class="">Enseigner l’algorithmique<small>Notions, obstacles, démarches</small></a><a href="../glossaire.html" class="">Glossaire<small>Les mots de l’informatique expliqués</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="on">Activités ▾</button><div class="sub"><a href="../debranche.html" class="">Activités débranchées<small>Sans écran, du cycle 1 au cycle 3</small></a><a href="../defis.html" class="">Les 31 défis micro:bit<small>Fiches avec solution MakeCode</small></a><a href="../labos.html" class="on">Laboratoires<small>Mesurer, simuler, expérimenter</small></a><a href="../projets.html" class="">Projets de classe<small>4 à 5 séances autour d’un besoin</small></a><a href="../parcours.html" class="">Parcours thématiques<small>Débranché → défi → labo → projet</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Préparer ▾</button><div class="sub"><a href="../makecode.html" class="">Premiers pas dans MakeCode<small>Créer, tester, transférer</small></a><a href="../materiel.html" class="">Matériel et installation<small>Ce qu’il faut, V1/V2, tablettes, kits</small></a><a href="../depannage.html" class="">Dépannage<small>Quand ça ne marche pas</small></a><a href="../preparer.html" class="">Préparer ma séance<small>Organisation de classe et configurateur</small></a><a href="../evaluer.html" class="">Évaluer<small>Grille d’observation, questions de sortie</small></a><a href="../formateurs.html" class="">Espace formateurs<small>Formats de stage, ateliers, argumentaire</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Ressources ▾</button><div class="sub"><a href="../videos.html" class="">Vidéos<small>Regarder avant d’expérimenter</small></a><a href="../ressources.html" class="">Ressources et liens<small>Officiel, séquences, outils, documents</small></a><a href="../carnet.html" class="">Mon carnet<small>Mes notes, favoris, activités testées</small></a></div></div></nav>
+<div class="tools"><button class="pill hide-s" id="modeBtn" type="button" aria-pressed="false" title="Masquer les parties réservées à l’enseignant (pour projeter en classe)">Vue enseignant</button>
+<a class="pill" href="../carnet.html">✎ Carnet</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+</div></header>
+<main id="main" class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a> › <a href="../labos.html">Laboratoires</a> › Orientation</nav>
+<article class="sheet">
+<div class="actions no-print"><a class="btn alt small" href="../labos.html">← Tous les laboratoires</a>
+<button class="fav btn alt small" type="button" data-fav data-id="labo-orientation" data-title="Laboratoire · Orientation" data-url="labos/orientation.html">☆ Ajouter aux favoris</button></div>
+<p class="eyebrow">Laboratoire 7</p>
+<h1>✥ Orientation</h1>
+<p class="lead">Comment représenter le nord avec un angle ?</p>
+<div class="notice"><p><b>Mon hypothèse :</b> Je pense que le nord correspond à un cap de …°.</p></div>
+<h2>Simuler avant d’expérimenter</h2><p>La simulation aide à comprendre le principe. Elle ne remplace pas la mesure réelle.</p><div class="sim" data-sim="angle" data-label="Cap simulé (°)" data-unit="" data-icon=""><div><div class="mb"><div class="row"><span style="font-size:.75rem;opacity:.8">micro:bit</span><span style="font-size:.75rem;opacity:.8">simulation</span></div><div class="mx" style="margin:10px auto"></div><div class="pins"><span>0</span><span>1</span><span>2</span><span>3V</span><span>GND</span></div></div></div><div><label>Cap simulé (°) : <b class="val"></b></label><input type="range" data-v="value" min="0" max="359" value="0"><p class="out" aria-live="polite"></p></div></div>
+<h2>Protocole de l’expérience réelle</h2><ol class="steps"><li>Étalonner la boussole de la carte (jeu « TILT TO FILL SCREEN »).</li><li>Comparer avec une boussole classique en tournant lentement la carte.</li><li>Relever le cap pour le nord, l’est, le sud, l’ouest.</li><li>Programmer la boussole (défi 17).</li></ol>
+<div class="notice o prof"><p><b>Limites à connaître :</b> Éloigner les objets métalliques et les aimants. Un cap indique une direction, pas une position.</p></div>
+<div class="actions"><a class="btn alt" href="../defis/17-boussole.html">Défi associé : La boussole numérique</a><a class="btn alt" href="../projets/jeu-de-piste.html">Projet : Le grand jeu de piste</a><a class="btn alt" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a></div>
+<p class="prof"><b>Source :</b> <a href="https://drive.google.com/file/d/12LNYbBkw9Mh79SrW0Xy3-xkVCvNMSNmi/view" target="_blank" rel="noopener">Cahier micro:bit CM1-CM2 ↗</a></p>
+</article></main>
+<footer class="foot"><div class="wrap cols">
+<div><b>Micro:Lab · Explorer, programmer, inventer</b><p>Site de formation et de ressources pour enseigner la pensée informatique et la carte micro:bit, du cycle 1 au cycle 3. Édition 2026-2027.</p>
+<p>Vos notes, favoris et préparations restent dans votre navigateur : rien n’est envoyé ni collecté. Les ressources externes restent la propriété de leurs auteurs.</p></div>
+<div><b>Naviguer</b><p><a href="../debuter.html">Je débute</a><br><a href="../pensee-informatique.html">Pensée informatique</a><br><a href="../defis.html">Les défis</a><br><a href="../carnet.html">Mon carnet</a></p></div>
+<div><b>Formations BXL</b><p><a href="../../index.html">Accueil des formations</a><br><a href="../../c2c3/index.html">Sciences et technologie C2-C3</a><br><a href="../../SNT/index.html">SNT</a></p><p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premiers pas dans MakeCode · Micro:Lab</title>
+<meta name="description" content="Micro:Lab : se former à la carte micro:bit et à la pensée informatique, du cycle 1 au cycle 3. Activités débranchées, défis avec solutions MakeCode, projets, ressources.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" data-page="makecode" data-title="Premiers pas dans MakeCode">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html">micro<span>:</span>lab ✦</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a class="" href="debuter.html">Débuter</a><div class="grp"><button type="button" aria-expanded="false" class="">Comprendre ▾</button><div class="sub"><a href="carte.html" class="">Découvrir la carte<small>Boutons, capteurs, V1 ou V2</small></a><a href="pensee-informatique.html" class="">Pensée informatique C1 → C3<small>Pourquoi, quoi, comment, de la maternelle à la 6e</small></a><a href="programmes.html" class="">Ce que disent les programmes<small>Textes en vigueur par classe</small></a><a href="didactique.html" class="">Enseigner l’algorithmique<small>Notions, obstacles, démarches</small></a><a href="glossaire.html" class="">Glossaire<small>Les mots de l’informatique expliqués</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Activités ▾</button><div class="sub"><a href="debranche.html" class="">Activités débranchées<small>Sans écran, du cycle 1 au cycle 3</small></a><a href="defis.html" class="">Les 31 défis micro:bit<small>Fiches avec solution MakeCode</small></a><a href="labos.html" class="">Laboratoires<small>Mesurer, simuler, expérimenter</small></a><a href="projets.html" class="">Projets de classe<small>4 à 5 séances autour d’un besoin</small></a><a href="parcours.html" class="">Parcours thématiques<small>Débranché → défi → labo → projet</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="on">Préparer ▾</button><div class="sub"><a href="makecode.html" class="on">Premiers pas dans MakeCode<small>Créer, tester, transférer</small></a><a href="materiel.html" class="">Matériel et installation<small>Ce qu’il faut, V1/V2, tablettes, kits</small></a><a href="depannage.html" class="">Dépannage<small>Quand ça ne marche pas</small></a><a href="preparer.html" class="">Préparer ma séance<small>Organisation de classe et configurateur</small></a><a href="evaluer.html" class="">Évaluer<small>Grille d’observation, questions de sortie</small></a><a href="formateurs.html" class="">Espace formateurs<small>Formats de stage, ateliers, argumentaire</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Ressources ▾</button><div class="sub"><a href="videos.html" class="">Vidéos<small>Regarder avant d’expérimenter</small></a><a href="ressources.html" class="">Ressources et liens<small>Officiel, séquences, outils, documents</small></a><a href="carnet.html" class="">Mon carnet<small>Mes notes, favoris, activités testées</small></a></div></div></nav>
+<div class="tools"><button class="pill hide-s" id="modeBtn" type="button" aria-pressed="false" title="Masquer les parties réservées à l’enseignant (pour projeter en classe)">Vue enseignant</button>
+<a class="pill" href="carnet.html">✎ Carnet</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+</div></header>
+<main id="main" class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a> › Préparer › MakeCode</nav><div class="pagehead"><p class="eyebrow">Préparer · outil</p><h1>Premiers pas dans MakeCode</h1><p class="lead">MakeCode est l’éditeur gratuit pour programmer la carte avec des blocs. Il fonctionne dans un navigateur, sans compte, et contient un simulateur : on peut tout essayer sans matériel.</p></div>
+<div class="grid two"><div class="card"><div class="video" data-yt="BJOQOfhjEKU" data-title="Coder son premier projet"><button type="button" aria-label="Lire la vidéo : Coder son premier projet"><span>▶</span>Coder son premier projet</button></div><p><b>Coder son premier projet</b><br><span class="meta">Fondation micro:bit · guide de codage « Faire connaissance avec la micro:bit »</span></p></div><div class="card"><div class="video" data-yt="PI0L19vbhtc" data-title="Coder le compteur de pas"><button type="button" aria-label="Lire la vidéo : Coder le compteur de pas"><span>▶</span>Coder le compteur de pas</button></div><p><b>Coder le compteur de pas</b><br><span class="meta">Fondation micro:bit · guide de codage du projet « compteur de pas »</span></p></div></div>
+<h2>1. Créer un premier programme (15 min)</h2>
+<ol class="steps">
+<li>Ouvrez <a href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">MakeCode ↗</a>. Si l’interface est en anglais : roue dentée ⚙ → Language → Français.</li>
+<li>Cliquez sur <b>Nouveau projet</b> et donnez un nom explicite (« coeur-CE2 »).</li>
+<li>Repérez les trois zones : le <b>simulateur</b> à gauche, les <b>catégories de blocs</b> au milieu, l’<b>espace de programmation</b> à droite.</li>
+<li>Dans <b>Base</b>, prenez « montrer l’icône » et placez-le dans « au démarrage ». Choisissez le cœur. Le simulateur l’affiche aussitôt.</li>
+<li>Dans <b>Entrées</b>, ajoutez « lorsque le bouton A est pressé » et placez dedans « montrer l’icône » avec un sourire. Cliquez sur A dans le simulateur.</li>
+</ol>
+<p>Voici le résultat attendu :</p>
+<div class="blocks-img" id="mc1-img" data-code="mc1"><span class="wait">Chargement de l’aperçu des blocs MakeCode…</span></div><details><summary>Programme MakeCode (onglet JavaScript) — à copier dans MakeCode</summary><div class="code"><pre id="mc1">basic.showIcon(IconNames.Heart)
+input.onButtonPressed(Button.A, function () {
+    basic.showIcon(IconNames.Happy)
+})</pre></div><div class="actions"><button class="btn small" type="button" data-copy="mc1">Copier le code</button><a class="btn alt small" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Ouvrir MakeCode ↗</a></div><p class="meta" style="font-size:.85rem">Dans MakeCode : <b>Nouveau projet</b> → onglet <b>JavaScript</b> (en haut) → tout sélectionner, coller → revenir sur <b>Blocs</b>. Le programme apparaît en blocs.</p></details>
+<h2>2. Lire l’algorithme</h2>
+<div class="algo"><ol><li>Au démarrage : montrer un cœur.</li><li>Lorsque le bouton A est pressé : montrer un sourire.</li></ol></div>
+<p>Le cœur apparaît dès que le programme démarre. Le sourire n’apparaît que lorsque l’événement « bouton A » se produit.</p>
+<h2>3. Transférer sur la carte</h2>
+<ol class="steps">
+<li>Reliez la carte à l’ordinateur avec un câble USB <b>de données</b> (certains câbles ne servent qu’à charger).</li>
+<li>Sous Chrome ou Edge : cliquez sur les « … » à côté de Télécharger → <b>Connecter l’appareil</b>, puis <b>Télécharger</b>. Le programme est envoyé directement (WebUSB).</li>
+<li>Sinon : <b>Télécharger</b> enregistre un fichier .hex ; copiez-le sur le lecteur <b>MICROBIT</b> comme sur une clé USB. La LED jaune clignote pendant la copie.</li>
+<li>Débranchez, ajoutez le bloc piles : le programme reste sur la carte.</li>
+</ol>
+<h2>4. Toute la classe dans MakeCode avec micro:bit classroom</h2>
+<p><a href="https://classroom.microbit.org/" target="_blank" rel="noopener">micro:bit classroom ↗</a> permet de lancer une séance : les élèves rejoignent avec un code, sans compte, et l’enseignant récupère leurs programmes. Tutoriel : <a href="https://ent2d.ac-bordeaux.fr/disciplines/sti-college/?p=11390" target="_blank" rel="noopener">Académie de Bordeaux – tutoriel micro:bit classroom ↗</a>.</p>
+<div class="grid two"><div class="card"><div class="video" data-yt="g06omb8NRkI" data-title="Créer et gérer sa classe avec micro:bit classroom"><button type="button" aria-label="Lire la vidéo : Créer et gérer sa classe avec micro:bit classroom"><span>▶</span>Créer et gérer sa classe avec micro:bit classroom</button></div><p><b>Créer et gérer sa classe avec micro:bit classroom</b><br><span class="meta">Académie de Bordeaux · tutoriel en français</span></p></div></div>
+<h2>Si ça ne marche pas</h2>
+<p>Voir la page <a href="depannage.html">Dépannage</a> : carte non reconnue, rien ne s’affiche, son absent, boussole, tablette.</p>
+<p>Aller plus loin : <a href="https://microbit.org/fr/get-started/getting-started/get-coding/" target="_blank" rel="noopener">Fondation micro:bit – commencer à coder ↗</a> · <a href="https://microbit.org/teach/lessons/first-lessons-with-makecode-and-the-microbit" target="_blank" rel="noopener">Fondation micro:bit – unités de leçons (7-11 ans) ↗</a> · <a href="https://fr.vittascience.com/microbit/" target="_blank" rel="noopener">Vittascience – interface micro:bit ↗</a></p></main>
+<footer class="foot"><div class="wrap cols">
+<div><b>Micro:Lab · Explorer, programmer, inventer</b><p>Site de formation et de ressources pour enseigner la pensée informatique et la carte micro:bit, du cycle 1 au cycle 3. Édition 2026-2027.</p>
+<p>Vos notes, favoris et préparations restent dans votre navigateur : rien n’est envoyé ni collecté. Les ressources externes restent la propriété de leurs auteurs.</p></div>
+<div><b>Naviguer</b><p><a href="debuter.html">Je débute</a><br><a href="pensee-informatique.html">Pensée informatique</a><br><a href="defis.html">Les défis</a><br><a href="carnet.html">Mon carnet</a></p></div>
+<div><b>Formations BXL</b><p><a href="../index.html">Accueil des formations</a><br><a href="../c2c3/index.html">Sciences et technologie C2-C3</a><br><a href="../SNT/index.html">SNT</a></p><p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

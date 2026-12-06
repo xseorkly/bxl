@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Défi 31 · La carte reconnaît mon geste (IA) · Micro:Lab</title>
+<meta name="description" content="Comment une machine peut-elle apprendre à reconnaître un mouvement ?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="defis/31-geste-reconnu-ia" data-title="Défi 31 · La carte reconnaît mon geste (IA)">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html">micro<span>:</span>lab ✦</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a class="" href="../debuter.html">Débuter</a><div class="grp"><button type="button" aria-expanded="false" class="">Comprendre ▾</button><div class="sub"><a href="../carte.html" class="">Découvrir la carte<small>Boutons, capteurs, V1 ou V2</small></a><a href="../pensee-informatique.html" class="">Pensée informatique C1 → C3<small>Pourquoi, quoi, comment, de la maternelle à la 6e</small></a><a href="../programmes.html" class="">Ce que disent les programmes<small>Textes en vigueur par classe</small></a><a href="../didactique.html" class="">Enseigner l’algorithmique<small>Notions, obstacles, démarches</small></a><a href="../glossaire.html" class="">Glossaire<small>Les mots de l’informatique expliqués</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="on">Activités ▾</button><div class="sub"><a href="../debranche.html" class="">Activités débranchées<small>Sans écran, du cycle 1 au cycle 3</small></a><a href="../defis.html" class="on">Les 31 défis micro:bit<small>Fiches avec solution MakeCode</small></a><a href="../labos.html" class="">Laboratoires<small>Mesurer, simuler, expérimenter</small></a><a href="../projets.html" class="">Projets de classe<small>4 à 5 séances autour d’un besoin</small></a><a href="../parcours.html" class="">Parcours thématiques<small>Débranché → défi → labo → projet</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Préparer ▾</button><div class="sub"><a href="../makecode.html" class="">Premiers pas dans MakeCode<small>Créer, tester, transférer</small></a><a href="../materiel.html" class="">Matériel et installation<small>Ce qu’il faut, V1/V2, tablettes, kits</small></a><a href="../depannage.html" class="">Dépannage<small>Quand ça ne marche pas</small></a><a href="../preparer.html" class="">Préparer ma séance<small>Organisation de classe et configurateur</small></a><a href="../evaluer.html" class="">Évaluer<small>Grille d’observation, questions de sortie</small></a><a href="../formateurs.html" class="">Espace formateurs<small>Formats de stage, ateliers, argumentaire</small></a></div></div><div class="grp"><button type="button" aria-expanded="false" class="">Ressources ▾</button><div class="sub"><a href="../videos.html" class="">Vidéos<small>Regarder avant d’expérimenter</small></a><a href="../ressources.html" class="">Ressources et liens<small>Officiel, séquences, outils, documents</small></a><a href="../carnet.html" class="">Mon carnet<small>Mes notes, favoris, activités testées</small></a></div></div></nav>
+<div class="tools"><button class="pill hide-s" id="modeBtn" type="button" aria-pressed="false" title="Masquer les parties réservées à l’enseignant (pour projeter en classe)">Vue enseignant</button>
+<a class="pill" href="../carnet.html">✎ Carnet</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+</div></header>
+<main id="main" class="wrap"><nav class="crumb" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a> › <a href="../defis.html">Défis</a> › La carte reconnaît mon geste (IA)</nav>
+<article class="sheet">
+<div class="actions no-print"><a class="btn alt small" href="../defis.html">← Tous les défis</a>
+<button class="fav btn alt small" type="button" data-fav data-id="defi-31" data-title="Défi 31 · La carte reconnaît mon geste (IA)" data-url="defis/31-geste-reconnu-ia.html">☆ Ajouter aux favoris</button>
+<button class="btn alt small" type="button" data-print>Imprimer</button></div>
+<p class="eyebrow">Défi 31 · IA</p>
+<h1>✺ La carte reconnaît mon geste (IA)</h1>
+<p><span class="tag">CM2</span><span class="tag">6e</span><span class="tag g">90 minutes</span><span class="tag o">Sciences</span><span class="tag r">V2 recommandé, ordinateur avec Chrome ou Edge</span></p>
+<p class="lead">Comment une machine peut-elle apprendre à reconnaître un mouvement ?</p>
+<section class="mission">
+<h2>Ta mission</h2>
+<p>Avec micro:bit CreateAI, enregistre des exemples de deux gestes (par exemple « sauter » et « marcher »), entraîne le modèle, puis teste-le. Que se passe-t-il quand un camarade fait le geste différemment ?</p>
+<p><b>Matériel :</b> Ordinateur, carte micro:bit (une seconde carte facilite la connexion sans fil), bracelet ou élastique.</p>
+<p><b>Pour réussir :</b> Le modèle reconnaît les deux gestes, et l’élève explique une erreur de reconnaissance par les exemples d’entraînement.</p>
+<details><summary>Besoin d’un coup de pouce ?</summary><p>Enregistre au moins 10 exemples par geste, faits de plusieurs façons et par plusieurs personnes.</p></details>
+<div class="actions no-print"><a class="btn" href="https://makecode.microbit.org/#lang=fr" target="_blank" rel="noopener">Programmer dans MakeCode ↗</a></div>
+</section>
+<section class="prof">
+<h2>Guide enseignant</h2>
+<div class="cols">
+<div class="card"><h3>Ce que l’élève apprend</h3><p>Comprendre qu’un modèle d’IA apprend à partir d’exemples (données) et que ses erreurs dépendent de ces exemples.</p><p><b>Notion :</b> <a href="../didactique.html#ia">IA</a> · <b>Discipline :</b> Sciences. Le niveau est indicatif : voir <a href="../programmes.html">les programmes</a>.</p><p><b>Activité débranchée à faire avant :</b> <a href="../debranche/ia-a-la-main.html">Entraîner une IA à la main</a></p><p><b>Parcours thématique :</b> <a href="../parcours.html#ia">Intelligence artificielle</a></p></div>
+<div class="card"><h3>Obstacle fréquent</h3><p>Les élèves pensent que la carte « comprend » le geste. Montrer qu’avec peu d’exemples, ou des exemples d’une seule personne, le modèle se trompe.</p><h3>Différencier</h3><p>Aide : projet prêt à l’emploi de la Fondation. Défi : ajouter un troisième geste et améliorer le modèle quand il se trompe.</p></div>
+</div>
+<h2>Solution</h2>
+<div class="algo"><b>L’algorithme en mots</b> (pour faire verbaliser les élèves)<ol><li>Collecter des exemples étiquetés</li><li>Entraîner le modèle</li><li>Tester avec de nouveaux gestes</li><li>Améliorer les exemples quand il se trompe</li></ol></div>
+<p>Ce défi se fait dans <a href="https://microbit.org/ai/" target="_blank" rel="noopener">micro:bit CreateAI ↗</a> : un assistant guide l’enregistrement des gestes, l’entraînement et l’export vers MakeCode. Leçons prêtes à l’emploi : <a href="https://microbit.org/teach/lessons/createai-taster-lessons/" target="_blank" rel="noopener">Leçons CreateAI de la Fondation (7-11 et 9-12 ans) ↗</a>.</p>
+<p class="meta" style="font-size:.85rem">Plusieurs solutions sont possibles. Testez le programme avant la séance.</p>
+<h2>Pour aller plus loin</h2><p>Faire d’abord l’activité débranchée « Entraîner une IA à la main », puis exporter le modèle dans MakeCode pour afficher une icône par geste.</p>
+<h3>Évaluer</h3><p>Le modèle reconnaît les deux gestes, et l’élève explique une erreur de reconnaissance par les exemples d’entraînement. Demandez aussi à chaque élève d’expliquer une étape de sa solution (voir <a href="../evaluer.html">la grille d’observation</a>).</p>
+<p><b>Provenance :</b> <a href="https://microbit.org/ai/" target="_blank" rel="noopener">micro:bit CreateAI ↗</a> · adaptation pédagogique</p>
+<div class="actions no-print"><button class="btn alt done" type="button" data-done data-id="defi-31" data-title="Défi 31 · La carte reconnaît mon geste (IA)" data-url="defis/31-geste-reconnu-ia.html">Marquer comme testé</button></div>
+</section>
+<nav class="actions no-print" aria-label="Défis voisins"><a class="btn alt small" href="../defis/30-programme-mystere.html">← Défi 30</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap cols">
+<div><b>Micro:Lab · Explorer, programmer, inventer</b><p>Site de formation et de ressources pour enseigner la pensée informatique et la carte micro:bit, du cycle 1 au cycle 3. Édition 2026-2027.</p>
+<p>Vos notes, favoris et préparations restent dans votre navigateur : rien n’est envoyé ni collecté. Les ressources externes restent la propriété de leurs auteurs.</p></div>
+<div><b>Naviguer</b><p><a href="../debuter.html">Je débute</a><br><a href="../pensee-informatique.html">Pensée informatique</a><br><a href="../defis.html">Les défis</a><br><a href="../carnet.html">Mon carnet</a></p></div>
+<div><b>Formations BXL</b><p><a href="../../index.html">Accueil des formations</a><br><a href="../../c2c3/index.html">Sciences et technologie C2-C3</a><br><a href="../../SNT/index.html">SNT</a></p><p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
