@@ -29,6 +29,7 @@
   .invite{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
   .invite-qr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;line-height:0}
   .shortlink{display:inline-block;padding:6px 14px;border:2px solid #1f6f5c;border-radius:10px;color:#1f6f5c;font-weight:800;font-size:1.25rem;font-family:ui-monospace,Menlo,Consolas,monospace;margin:0;user-select:all}
+  .post,.fiche,.retours,.card{overflow-wrap:anywhere}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}
   label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
   .hint{font-weight:400;color:var(--muted);font-size:.85rem}
@@ -698,7 +699,12 @@ function carte(c){
   const d = c.donnees || {}, who = `<div class="who">${esc(c.groupe)}</div>`;
   switch(c.type){
     case 'pratique': return `<div class="post">${who}<span class="tag">${esc(d.niveau)}</span><p><b>Projet :</b> ${esc(d.activite)}</p>${d.lien ? `<p><b>Relié à :</b> ${esc(d.lien)}</p>` : ''}${d.frein ? `<p><b>Frein :</b> ${esc(d.frein)}</p>` : ''}</div>`;
-    case 'representation': return d.phrase ? `<div class="post">${who}<span class="tag">${d.moment === 'fin' ? 'Fin de séance' : 'Début de séance'}</span><p>« ${esc(d.phrase)} »</p></div>` : '';
+    case 'representation': {
+      const v = d.votes || [], acc = v.filter(x => x === 'accord').length, des = v.filter(x => x === 'desaccord').length;
+      const pos = (acc + des) ? `<p class="status" style="margin:4px 0 0">${acc} « d’accord » · ${des} « pas d’accord »</p>` : '';
+      if(!d.phrase && !pos) return '';
+      return `<div class="post">${who}<span class="tag">Débat · ${d.moment === 'fin' ? 'fin de séance' : 'début de séance'}</span>${d.phrase ? `<p>« ${esc(d.phrase)} »</p>` : ''}${pos}</div>`;
+    }
     case 'mot': return `<div class="post">${who}<span class="tag">Accroche</span><p><b>${esc(d.mot)}</b></p></div>`;
     case 'competence': return `<div class="post">${who}<span class="tag">${esc(d.discipline)}</span>${d.niveau ? `<span class="tag">${esc(d.niveau)}</span>` : ''}<p>${d.necessaire ? '◉ ' : ''}${esc(d.texte)}</p></div>`;
     case 'station': return `<div class="post">${who}<span class="tag">${esc((STATIONS[(d.station||1)-1]||[''])[0])}</span><p>${esc(d.texte)}</p></div>`;
