@@ -103,7 +103,12 @@ def layout(page, title, body, crumbs=None, desc="", extra_attrs=""):
 <div><b>Micro:Lab · Explorer, programmer, inventer</b><p>Site de formation et de ressources pour enseigner la pensée informatique et la carte micro:bit, du cycle 1 au cycle 3. Édition 2026-2027.</p>
 <p>Vos notes, favoris et préparations restent dans votre navigateur : rien n’est envoyé ni collecté. Les ressources externes restent la propriété de leurs auteurs.</p></div>
 <div><b>Naviguer</b><p><a href="{root}debuter.html">Je débute</a><br><a href="{root}pensee-informatique.html">Pensée informatique</a><br><a href="{root}defis.html">Les défis</a><br><a href="{root}carnet.html">Mon carnet</a></p></div>
-<div><b>Formations BXL</b><p><a href="{root}../index.html">Accueil des formations</a><br><a href="{root}../c2c3/index.html">Sciences et technologie C2-C3</a><br><a href="{root}../SNT/index.html">SNT</a></p><p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p></div>
+<div><b>Formations BXL</b><p><a href="{root}../index.html">Accueil des formations</a><br><a href="{root}../c2c3/index.html">Sciences et technologie C2-C3</a><br><a href="{root}../SNT/index.html">SNT</a></p></div>
+</div>
+<div class="wrap credits">
+<div class="logos"><img src="{root}assets/img/logo-aefe.png" alt="AEFE – Agence pour l’enseignement français à l’étranger"><img src="{root}assets/img/logo-zeco.png" alt="AEFE – Institut régional de formation, zone Europe centrale et orientale"><img src="{root}assets/img/logo-zese.png" alt="AEFE – Zone Europe du Sud-Est"></div>
+<p><b>Fehmi KLABI</b> · Enseignant formateur du second degré (EF2D) en technologie<br>Zone Europe centrale et orientale (ZECO) · Zone Europe du Sud-Est (ZESE)<br><a href="mailto:fehmi.klabi@aefe.fr">fehmi.klabi@aefe.fr</a></p>
+<p class="made">Site réalisé avec <span aria-label="cœur">♥</span> à l’aide de Claude.ai</p>
 </div></footer>
 <script src="{root}assets/app.js"></script>
 </body>
