@@ -17,7 +17,7 @@ const THEME = {
   bilan:  {c:"#2563EB", l:"#E8F0FF", nom:"Bilan"}
 };
 // Diaporama → illustration
-const DECK_ILL = {fil:"fil", tel:"rs", sante:"rs", impact:"fil", diff:"fil", rs:"rs", rgpd:"rgpd", dpo:"rgpd", env:"env", ia:"ia", chapeaux:"debat", infox:"infox", inter:"seance", souv:"souv", eco:"eco"};
+const DECK_ILL = {fil:"fil", tel:"rs", sante:"rs", impact:"fil", diff:"fil", rs:"rs", rgpd:"rgpd", dpo:"rgpd", env:"env", envplus:"env", ia:"ia", chapeaux:"debat", infox:"infox", inter:"seance", souv:"souv", eco:"eco"};
 
 const ILL = (()=>{
   const sv = (b, label) => `<svg viewBox="0 0 400 260" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
