@@ -88,7 +88,7 @@
     },
     arguments() {
       const r = de('representation').filter(c => c.donnees && c.donnees.phrase);
-      if (!r.length) return [0, vide('Les arguments écrits sur le site (onglet 2 · Débat) s’afficheront ici.')];
+      if (!r.length) return [0, vide('Les arguments écrits sur le site (onglet 2 · Vos avis) s’afficheront ici.')];
       const bloc = (m, t) => { const l = r.filter(c => (c.donnees.moment || 'debut') === m); return l.length ? `<div><h4>${t}</h4>` + l.map(c => `<p>« ${esc(c.donnees.phrase)} » <small>${esc(c.groupe)}</small></p>`).join('') + '</div>' : ''; };
       return [r.length, '<div class="lv-cols" style="grid-template-columns:repeat(2,1fr)">' + bloc('debut', 'Début de séance') + bloc('fin', 'Fin de séance') + '</div>'];
     },
