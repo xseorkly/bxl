@@ -79,6 +79,10 @@
           var ok = !f || (' ' + c.getAttribute('data-mods') + ' ').indexOf(' ' + f + ' ') > -1;
           c.hidden = !ok; if (ok) n++;
         });
+        $$('.pgrid', grid).forEach(function (g) {
+          var vis = $$('.pcard', g).some(function (c) { return !c.hidden; });
+          g.hidden = !vis; var h = g.previousElementSibling; if (h && h.tagName === 'H2') h.hidden = !vis;
+        });
         $('#empty').hidden = n > 0;
       });
     });
