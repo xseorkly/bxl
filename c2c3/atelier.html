@@ -265,6 +265,16 @@
   <section id="stations" role="tabpanel" hidden>
     <h2>3 · Montée en compétences : les stations</h2>
     <p class="lead">Quatre stations de 7 minutes. À chaque station, répondez à la question posée : votre réponse rejoint l'affiche commune.</p>
+    <form class="card" id="f-pont">
+      <h3 style="margin-top:0">Les ponts : retour sur le défi de la chute</h3>
+      <p class="status" style="margin-top:0">Au temps 1, vous avez protégé une construction LEGO lâchée de 2 m. Sans quoi la protection ne pouvait-elle pas être conçue, testée, améliorée ?</p>
+      <label for="pt-maths">Sans quelles mathématiques ?</label>
+      <textarea id="pt-maths" maxlength="400" placeholder="Ex. : mesurer la durée de la chute…"></textarea>
+      <label for="pt-fr">Sans quel français ?</label>
+      <textarea id="pt-fr" maxlength="400" placeholder="Ex. : écrire sa prédiction et la justifier…"></textarea>
+      <div class="actions"><button class="btn" type="submit">Envoyer</button><span class="status"></span></div>
+    </form>
+    <h3>Les quatre stations</h3>
     <form class="card" id="f-station">
       <label for="st-num">Station</label>
       <select id="st-num"></select>
@@ -587,6 +597,10 @@ function wireSimpleForms(){
     $('#c-role').value = role; $('#c-discipline').value = dis; $('#c-niveau').value = niv; refresh(); });
   $('#f-obstacle').addEventListener('submit', async e => { e.preventDefault();
     await submitSimple(e.target, 'note', {kind: 'obstacle', texte: $('#o-texte').value.trim()}); refresh(); });
+  $('#f-pont').addEventListener('submit', async e => { e.preventDefault();
+    const maths = $('#pt-maths').value.trim(), francais = $('#pt-fr').value.trim();
+    if(!maths && !francais){ setStatus(e.target, 'Écrivez au moins une réponse.'); return; }
+    await submitSimple(e.target, 'note', {kind: 'pont', maths, francais}); refresh(); });
   $('#f-station').addEventListener('submit', async e => { e.preventDefault();
     const n = $('#st-num').value; await submitSimple(e.target, 'station', {station: +n, texte: $('#st-texte').value.trim()}); $('#st-num').value = n; refresh(); });
   $('#f-engagement').addEventListener('submit', async e => { e.preventDefault();
@@ -738,6 +752,7 @@ function carte(c){
       if(d.kind === 'vote') return `<div class="post">${who}<span class="tag">Énigme</span><p><b>${d.vote === 'tient' ? 'Ça tient' : 'Ça casse'}</b>${d.pourquoi ? ' · ' + esc(d.pourquoi) : ''}</p></div>`;
       if(d.kind === 'prediction') return `<div class="post">${who}<span class="tag">Prédiction</span><p><b>${d.prediction === 'tient' ? 'Ça tiendra' : 'Ça cassera'}</b> · ${esc(d.pourquoi)}</p></div>`;
       if(d.kind === 'essai') return `<div class="post">${who}<span class="tag">Essai</span><p>${esc(d.briques)} brique(s) détachée(s)${d.duree != null ? ' · ' + esc(String(d.duree).replace('.', ',')) + ' s' : ''}${d.cible ? ' · dans la cible' : ''}</p></div>`;
+      if(d.kind === 'pont') return `<div class="post">${who}<span class="tag">Les ponts</span>${d.maths ? `<p><b>Maths :</b> ${esc(d.maths)}</p>` : ''}${d.francais ? `<p><b>Français :</b> ${esc(d.francais)}</p>` : ''}</div>`;
       if(d.kind === 'obstacle') return `<div class="post">${who}<span class="tag">Idée fausse</span><p>${esc(d.texte)}</p></div>`;
       return `<div class="post">${who}<span class="tag">${esc(d.atelier)}</span><p>${esc(d.repere)}</p>${d.intention ? `<p><b>À essayer :</b> ${esc(d.intention)}</p>` : ''}</div>`;
     case 'equipe': {
