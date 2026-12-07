@@ -133,7 +133,7 @@
       <h3 style="margin-top:0">Le déroulé (3 heures)</h3>
       <ol>
         <li><b>Le défi de la chute</b> : énigme, défi vécu (fabricants et observateurs), concepts, bilan (45 min)</li>
-        <li><b>Où en est-on ?</b> : vos pratiques et le débat mouvant (20 min)</li>
+        <li><b>Où en est-on ?</b> : vos pratiques et trois questions (20 min)</li>
         <li><i>Pause (10 min)</i></li>
         <li><b>Montée en compétences</b> : les ponts disciplinaires et 4 stations de projets (45 min)</li>
         <li><b>Concevoir, en posture d'enseignant</b> : la grille en 5 étapes (40 min)</li>
@@ -244,15 +244,15 @@
 
   <!-- 2 REPRÉSENTATIONS -->
   <section id="representations" role="tabpanel" hidden>
-    <h2>2 · Où en est-on ? Le débat mouvant</h2>
-    <p class="lead">D'accord ou pas d'accord : pas de milieu. Vous répondrez une deuxième fois en fin de séance pour voir si vos positions ont bougé.</p>
+    <h2>2 · Où en est-on ? Vos avis</h2>
+    <p class="lead">Trois affirmations : d'accord ou pas d'accord ? Vous répondrez une deuxième fois en fin de séance pour voir si vos réponses ont changé.</p>
     <form class="card" id="f-representation">
       <label>Moment</label>
       <div class="checks" style="display:flex;gap:16px">
         <label><input type="radio" name="moment" value="debut" checked> Début de séance</label>
         <label><input type="radio" name="moment" value="fin"> Fin de séance</label>
       </div>
-      <label for="r-phrase">Un argument, si vous voulez <span class="hint">(facultatif)</span></label>
+      <label for="r-phrase">Une phrase pour expliquer, si vous voulez <span class="hint">(facultatif)</span></label>
       <textarea id="r-phrase" maxlength="400"></textarea>
       <div id="r-affirmations"></div>
       <div class="actions"><button class="btn" type="submit">Envoyer</button><span class="status"></span></div>
@@ -435,7 +435,7 @@ const REFRESH_MS = 20000;
 
 /* ====== DONNÉES DE RÉFÉRENCE ====== */
 const ONGLETS = [
-  ['accueil','Accueil'],['accroche','1 · Le défi'],['pratiques','2 · Pratiques'],['representations','2 · Débat'],
+  ['accueil','Accueil'],['accroche','1 · Le défi'],['pratiques','2 · Pratiques'],['representations','2 · Vos avis'],
   ['stations','3 · Stations'],['ateliers','4 · Concevoir'],['mur','5 · Partage'],['banque','Banque']
 ];
 const AFFIRMATIONS = [
@@ -717,7 +717,7 @@ function wireBanque(){
 }
 
 /* ====== MUR ====== */
-const FILTRES = [['tout','Tout'],['projet','Projets'],['equipe','Projets d’école'],['engagement','Engagements'],['note','Le défi'],['competence','Concepts'],['pratique','Pratiques'],['representation','Débat'],['station','Stations']];
+const FILTRES = [['tout','Tout'],['projet','Projets'],['equipe','Projets d’école'],['engagement','Engagements'],['note','Le défi'],['competence','Concepts'],['pratique','Pratiques'],['representation','Vos avis'],['station','Stations']];
 let filtre = 'tout', donnees = [];
 function buildFiltres(){
   $('#mur-filtres').innerHTML = FILTRES.map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === filtre}">${n}</button>`).join('');
@@ -731,7 +731,7 @@ function carte(c){
       const v = d.votes || [], acc = v.filter(x => x === 'accord').length, des = v.filter(x => x === 'desaccord').length;
       const pos = (acc + des) ? `<p class="status" style="margin:4px 0 0">${acc} « d’accord » · ${des} « pas d’accord »</p>` : '';
       if(!d.phrase && !pos) return '';
-      return `<div class="post">${who}<span class="tag">Débat · ${d.moment === 'fin' ? 'fin de séance' : 'début de séance'}</span>${d.phrase ? `<p>« ${esc(d.phrase)} »</p>` : ''}${pos}</div>`;
+      return `<div class="post">${who}<span class="tag">Avis · ${d.moment === 'fin' ? 'fin de séance' : 'début de séance'}</span>${d.phrase ? `<p>« ${esc(d.phrase)} »</p>` : ''}${pos}</div>`;
     }
     case 'mot': return `<div class="post">${who}<span class="tag">Accroche</span><p><b>${esc(d.mot)}</b></p></div>`;
     case 'competence': return `<div class="post">${who}<span class="tag">${esc(d.discipline)}</span>${d.niveau ? `<span class="tag">${esc(d.niveau)}</span>` : ''}<p>${d.necessaire ? '◉ ' : ''}${esc(d.texte)}</p></div>`;
