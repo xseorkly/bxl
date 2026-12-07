@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barrière automatisée · Fête de la techno</title>
+<meta name="description" content="Une barrière de parking en carton : on appuie, le feu passe au vert, la barrière se lève puis se referme.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="barriere-automatisee" style="--c:#CA8A04">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Fête de la techno</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../projets.html" class="on">Projets</a><a href="../makey.html">Makey Makey</a><a href="../defis.html">Défis</a><a href="../objets.html">Objets techniques</a><a href="../edubit.html">Cartes et livre</a><a href="../organiser.html">La fête</a></nav>
+</div></header>
+<main id="main">
+
+<section class="phead" style="--c:#CA8A04"><div class="wrap">
+<p class="crumb"><a href="../projets.html">Les projets</a> › Projet 8</p>
+<div class="k">Projet 8 · REKA:BIT · Découverte · 2 à 3 séances</div>
+<h1>🚧 Barrière automatisée</h1>
+<p class="lead">Une barrière de parking en carton : on appuie, le feu passe au vert, la barrière se lève puis se referme.</p>
+<div class="chips"><span class="chip m-rekabit">Carte REKA:BIT</span><span class="chip m-servo">Servomoteur (S1 à S3)</span><span class="chip m-rgbstick">Barrette RVB</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+</div></section>
+
+<section class="wrap sec">
+<div class="split v">
+<div><div class="yt" data-id="T8vmGgw4g48" style="background-image:url(https://i.ytimg.com/vi/T8vmGgw4g48/hqdefault.jpg)"><button type="button" aria-label="Lire la vidéo : Barrière automatisée"><span>▶</span></button></div><p class="cap">Le prototype en fonctionnement.</p></div>
+<div class="box">
+<h2>Le besoin</h2><p>À l&#x27;entrée d&#x27;un parking ou de l&#x27;école, on veut laisser passer un véhicule à la demande, puis refermer automatiquement, avec un signal clair pour les usagers.</p>
+<h3>Le programme</h3>
+<p>Le programme complet est partagé sur MakeCode. Tu peux l'ouvrir, le tester dans le simulateur et le modifier.</p>
+<div class="btns"><a class="btn" href="https://makecode.microbit.org/_UbJL1EP2390C" target="_blank" rel="noopener">Ouvrir dans MakeCode ↗</a><button type="button" class="btn alt" data-sim="_UbJL1EP2390C">Voir le simulateur</button></div>
+<div class="sim" hidden></div>
+<h3>Le gabarit de la maquette</h3><p>À imprimer en A4 et coller sur du carton.</p><div class="btns"><a class="btn alt" href="https://drive.google.com/file/d/1lwTzCC9j0Wd9DKnT5X_91dygzJ2q7xXz/view" target="_blank" rel="noopener">Télécharger le gabarit ↗</a></div>
+</div>
+</div>
+
+</section>
+<section class="wrap sec"><h2>Construire la maquette</h2><ol class="build"><li>Assembler deux morceaux de carton.</li><li>Découper le carton à la forme voulue et coller le gabarit papier.</li><li>Fixer le servomoteur sur le petit carton.</li><li>Fixer la barrette RVB sur un bâton de glace (adhésif double face ou pâte adhésive).</li><li>Coller le bâton sur le palonnier du servomoteur au pistolet à colle.</li><li>Coller la pièce du servo sur le grand carton.</li><li>Brancher le servomoteur, la barrette RVB et le coupleur de piles sur la REKA:BIT.</li></ol></section>
+<section class="wrap sec">
+<h2>Comment ça marche : la chaîne d'information</h2>
+<div class="fns"><div class="fn f0"><b>Acquérir</b><p>Le bouton A du micro:bit (demande de passage).</p></div><div class="fn f1"><b>Traiter</b><p>La carte enchaîne ouverture, attente de 5 s, fermeture.</p></div><div class="fn f2"><b>Communiquer</b><p>Barrette RVB rouge (fermé) ou verte (ouvert), bip, message « WELCOME » qui défile.</p></div><div class="fn f3"><b>Agir</b><p>Le servomoteur lève la barrière (90° → 20°) puis la rabaisse.</p></div></div>
+</section>
+
+<section class="wrap sec">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="eleve">Fiche élève</button>
+<button role="tab" aria-selected="false" data-tab="prof">Fiche professeur</button>
+<button type="button" class="print" onclick="window.print()">Imprimer</button>
+</div>
+
+<div class="panel" data-panel="eleve">
+<div class="sheet">
+<div class="sheet-h"><div><small>Fiche élève · Projet 8</small><h2>Barrière automatisée</h2></div><div class="name">Nom : ……………………… Classe : ………</div></div>
+<div class="mission"><b>Ta mission</b><p>À l&#x27;entrée d&#x27;un parking ou de l&#x27;école, on veut laisser passer un véhicule à la demande, puis refermer automatiquement, avec un signal clair pour les usagers. Construis et programme un prototype qui répond à ce besoin, puis présente-le le jour de la fête.</p></div>
+<h3>Matériel</h3><div class="chips"><span class="chip m-rekabit">Carte REKA:BIT</span><span class="chip m-servo">Servomoteur (S1 à S3)</span><span class="chip m-rgbstick">Barrette RVB</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+<h3>Étapes</h3>
+<ol class="check" data-key="barriere-automatisee"><li><label><input type="checkbox"> <span>Observe une vraie barrière : que se passe-t-il, dans quel ordre ?</span></label></li><li><label><input type="checkbox"> <span>Programme la barrière fermée et le feu rouge au démarrage.</span></label></li><li><label><input type="checkbox"> <span>Programme l&#x27;ouverture sur le bouton A, puis la fermeture après 5 s.</span></label></li><li><label><input type="checkbox"> <span>Imprime le gabarit, assemble deux cartons et colle le gabarit.</span></label></li><li><label><input type="checkbox"> <span>Fixe le servo, colle la barrette RVB sur un bâton de glace, colle le bâton sur le bras du servo.</span></label></li><li><label><input type="checkbox"> <span>Branche servo, barrette et piles sur la REKA:BIT, puis teste.</span></label></li></ol>
+<h3>Ce que fait le programme, en français</h3>
+<ol class="algo"><li>Au démarrage : barrette RVB sur P0 en rouge, barrière fermée (servo à 90°).</li><li>Quand on appuie sur A : bip, barrette verte, barrière levée (servo à 20°), « WELCOME » défile.</li><li>Attendre 5 secondes, puis barrette rouge et barrière fermée (servo à 90°).</li></ol>
+<h3>Défis bonus</h3>
+<ul class="bonus"><li>Ouvrir automatiquement quand un véhicule arrive (capteur infrarouge ou ultrason).</li><li>Compter les véhicules entrés et afficher « COMPLET » au-delà de 5.</li><li>Ouvrir depuis une autre carte par radio (télécommande du gardien).</li></ul>
+<div class="selfcheck"><b>Avant de dire « j'ai fini »</b>
+<ul><li>Mon prototype fonctionne trois fois de suite sans aide.</li><li>Je sais expliquer ce que détecte le capteur et ce que fait l'actionneur.</li><li>J'ai enregistré mon programme (fichier .hex ou lien MakeCode).</li><li>Je peux présenter mon projet en 2 minutes.</li></ul></div>
+</div>
+</div>
+
+<div class="panel" data-panel="prof" hidden>
+<div class="sheet prof">
+<div class="sheet-h"><div><small>Fiche professeur · Projet 8</small><h2>Barrière automatisée</h2></div><div class="name">Découverte · 2 à 3 séances</div></div>
+<div class="cols2">
+<div><h3>Notions travaillées</h3><ul><li>Événement (appui sur un bouton)</li><li>Séquence d&#x27;actions et temporisation</li><li>Position d&#x27;un servomoteur</li><li>Signalisation par la couleur</li></ul></div>
+<div><h3>Pour s'y préparer : chapitres du livre EDU:BIT</h3><ul><li><a href="../parcours.html#ch1">Chapitre 1 : Bonjour, monde !</a> <small>(Matrice de LEDs)</small></li><li><a href="../parcours.html#ch9">Chapitre 9 : Tir au but… goal !</a> <small>(Servomoteur)</small></li><li><a href="../parcours.html#ch10">Chapitre 10 : Mastermind</a> <small>(RGB Bit)</small></li></ul></div>
+</div>
+<h3>Attendus</h3>
+<ul>
+<li>L'élève décrit le besoin et la fonction de l'objet avec ses mots.</li>
+<li>Il identifie, pour chaque composant, s'il acquiert, traite, communique ou agit.</li>
+<li>Il produit un programme qui fonctionne et sait en expliquer chaque partie.</li>
+<li>Il teste, repère un dysfonctionnement et propose une correction.</li>
+<li>Il présente l'objet à un public non spécialiste.</li>
+</ul>
+<h3>Points de vigilance</h3>
+<ul class="warn"><li>Pendant les 5 s d&#x27;ouverture, la carte ne réagit pas à un nouvel appui : faire observer ce comportement.</li><li>Régler les angles (20° et 90°) selon la position du servo sur la maquette : on ne les recopie pas, on les mesure.</li><li>Projet court, idéal en premier projet ou pour des élèves de cycle 3.</li></ul>
+<h3>Différencier</h3>
+<div class="cols2">
+<div class="soft-box"><b>Pour aider</b><p>Donner le programme d'origine à ouvrir dans MakeCode et faire annoter chaque bloc, plutôt que de partir d'une page blanche.</p></div>
+<div class="soft-box"><b>Pour aller plus loin</b><p>Faire réaliser un des défis bonus, ou demander une version en Python dans MakeCode.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="box notes">
+<h2>Mes notes sur ce projet</h2>
+<p class="small">Enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p>
+<textarea id="notes" data-key="barriere-automatisee" rows="5" placeholder="Matériel à commander, groupe d'élèves, idées d'amélioration…"></textarea>
+<div class="btns"><span class="saved" id="saved"></span><button type="button" class="btn alt small" id="clearNotes">Effacer mes notes</button></div>
+</div>
+</section>
+
+<nav class="wrap pager" aria-label="Projets précédent et suivant">
+<a href="plante-connectee.html">← 🪴 Plante connectée</a>
+<span></span>
+</nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p><a href="../../index.html">← Toutes les formations Bruxelles</a></p>
+<p class="flinks"><a href="../parcours.html">Parcours du livre EDU:BIT</a> · <a href="../demarrer.html">Démarrer avec MakeCode</a> · <a href="../defis.html">Défis</a> · <a href="../makey.html">Makey Makey</a></p>
+<p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
