@@ -37,9 +37,9 @@
       return [p.length, '<div class="lv-cartes">' + p.slice().reverse().map(c => { const d = c.donnees || {}; return `<div class="lv-carte"><b>${esc(d.activite || 'Projet')}</b><small>${esc(c.groupe)}${d.niveau ? ' · ' + esc(d.niveau) : ''}${d.lien ? ' · relié à ' + esc(d.lien) : ''}${d.frein ? ' · frein : ' + esc(d.frein) : ''}</small></div>`; }).join('') + '</div>'];
     },
     freins() {
-      const p = de('pratique');
-      if (!p.length) return [0, vide('Les réponses du mur des pratiques s’afficheront ici.')];
-      return [p.length, '<div class="lv-cartes">' + p.map(c => { const d = c.donnees || {}; return `<div class="lv-carte">${d.frein ? `<b>${esc(d.frein)}</b>` : '<b style="color:#8a9696;font-weight:600">Pas de frein indiqué</b>'}<small>${d.niveau ? esc(d.niveau) + ' · ' : ''}${esc(d.activite || '')}${d.lien ? ' · relié à ' + esc(d.lien) : ''}</small></div>`; }).join('') + '</div>'];
+      const p = de('pratique').filter(c => (c.donnees || {}).frein);
+      if (!p.length) return [0, vide('Les freins du mur des pratiques s’afficheront ici.')];
+      return [p.length, '<div class="lv-cartes">' + p.map(c => { const d = c.donnees || {}; return `<div class="lv-carte"><b>${esc(d.frein)}</b><small>${d.niveau ? esc(d.niveau) + ' · ' : ''}${esc(d.activite || '')}${d.lien ? ' · relié à ' + esc(d.lien) : ''}</small></div>`; }).join('') + '</div>'];
     },
     debat(el) {
       const i = +el.dataset.i || 0;
