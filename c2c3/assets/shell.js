@@ -6,9 +6,9 @@
     {titre: "1 · Le défi de la chute", de: 4, a: 17, duree: 45, c: "#0D9488", l: "#E0F5F2"},
     {titre: "2 · Où en est-on ?", de: 18, a: 27, duree: 20, c: "#7C3AED", l: "#F1EBFF"},
     {titre: "Pause", de: 28, a: 28, duree: 10, c: "#D97706", l: "#FEF3DC"},
-    {titre: "3 · Montée en compétences", de: 29, a: 46, duree: 45, c: "#0284C7", l: "#E3F4FC"},
-    {titre: "4 · Concevoir", de: 47, a: 50, duree: 40, c: "#EA580C", l: "#FFEDE2"},
-    {titre: "5 · Partage", de: 51, a: 55, duree: 20, c: "#DB2777", l: "#FDE9F3"}
+    {titre: "3 · Montée en compétences", de: 29, a: 47, duree: 45, c: "#0284C7", l: "#E3F4FC"},
+    {titre: "4 · Concevoir", de: 48, a: 51, duree: 40, c: "#EA580C", l: "#FFEDE2"},
+    {titre: "5 · Partage", de: 52, a: 56, duree: 20, c: "#DB2777", l: "#FDE9F3"}
   ];
   const slides = [...document.querySelectorAll('.slide')];
   const tempsDe = i => TEMPS.find(t => i + 1 >= t.de && i + 1 <= t.a) || TEMPS[TEMPS.length - 1];
