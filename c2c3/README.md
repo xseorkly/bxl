@@ -1,6 +1,6 @@
 # Atelier « Faire vivre les sciences et la technologie, du CP au CM2 »
 
-Site de formation : diaporama du formateur, dossier complet, médiathèque, et site collaboratif pour la formation de 3 h : accroche (nuage de mots), mur des pratiques, trois questions « d'accord ou pas d'accord » (début et fin de séance), tableau des compétences du Monstre, réponses aux 4 stations, grille de conception en 5 étapes, grille projet d’école, engagements, mur commun avec retours croisés et export PDF, banque de situations déclenchantes C2 et C3.
+Site de formation : diaporama du formateur, dossier complet, médiathèque, et site collaboratif pour la formation de 3 h : accroche (nuage de mots), mur des pratiques, trois questions « d'accord ou pas d'accord », tableau des compétences du Monstre, réponses aux 4 stations, grille de conception en 5 étapes, grille projet d’école, engagements, mur commun avec retours croisés et export PDF, banque de situations déclenchantes C2 et C3.
 
 EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE
 
@@ -67,7 +67,7 @@ Après avoir collé l'URL Apps Script dans `c2c3/atelier.html`, enregistrer (com
 
 ## Réponses en direct dans le diaporama et « Nouvelle session »
 
-- Le diaporama du formateur (`diaporama.html`) affiche en direct les réponses saisies sur le site de l'atelier : vote de l’énigme, tableau des essais du défi, concepts et idées fausses, freins, vos avis (début et fin), stations, projets, engagements. Mise à jour toutes les 8 secondes sur les diapositives concernées.
+- Le diaporama du formateur (`diaporama.html`) affiche en direct les réponses saisies sur le site de l'atelier : vote de l’énigme, tableau des essais du défi, concepts et idées fausses, freins, vos avis, stations, projets, engagements. Mise à jour toutes les 8 secondes sur les diapositives concernées.
 - L'adresse du script est réglée une seule fois dans `assets/config.js` (partagée par l'atelier et le diaporama).
 - Le bouton **Nouvelle session** (barre du haut de la page Animer, en rouge) ouvre le panneau **Session**, organisé comme celui de la formation SNT :
   - **Démarrer cette session** (avec un nom) : la session en cours est archivée dans un onglet `archive · nom · date` de la feuille, le mur repart de zéro ;

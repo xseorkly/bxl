@@ -245,13 +245,9 @@
   <!-- 2 REPRÉSENTATIONS -->
   <section id="representations" role="tabpanel" hidden>
     <h2>2 · Où en est-on ? Vos avis</h2>
-    <p class="lead">Trois affirmations : d'accord ou pas d'accord ? Vous répondrez une deuxième fois en fin de séance pour voir si vos réponses ont changé.</p>
+    <p class="lead">Trois affirmations : d'accord ou pas d'accord ?</p>
     <form class="card" id="f-representation">
-      <label>Moment</label>
-      <div class="checks" style="display:flex;gap:16px">
-        <label><input type="radio" name="moment" value="debut" checked> Début de séance</label>
-        <label><input type="radio" name="moment" value="fin"> Fin de séance</label>
-      </div>
+      <input type="radio" name="moment" value="debut" checked hidden>
       <label for="r-phrase">Une phrase pour expliquer, si vous voulez <span class="hint">(facultatif)</span></label>
       <textarea id="r-phrase" maxlength="400"></textarea>
       <div id="r-affirmations"></div>
@@ -731,7 +727,7 @@ function carte(c){
       const v = d.votes || [], acc = v.filter(x => x === 'accord').length, des = v.filter(x => x === 'desaccord').length;
       const pos = (acc + des) ? `<p class="status" style="margin:4px 0 0">${acc} « d’accord » · ${des} « pas d’accord »</p>` : '';
       if(!d.phrase && !pos) return '';
-      return `<div class="post">${who}<span class="tag">Avis · ${d.moment === 'fin' ? 'fin de séance' : 'début de séance'}</span>${d.phrase ? `<p>« ${esc(d.phrase)} »</p>` : ''}${pos}</div>`;
+      return `<div class="post">${who}<span class="tag">Avis</span>${d.phrase ? `<p>« ${esc(d.phrase)} »</p>` : ''}${pos}</div>`;
     }
     case 'mot': return `<div class="post">${who}<span class="tag">Accroche</span><p><b>${esc(d.mot)}</b></p></div>`;
     case 'competence': return `<div class="post">${who}<span class="tag">${esc(d.discipline)}</span>${d.niveau ? `<span class="tag">${esc(d.niveau)}</span>` : ''}<p>${d.necessaire ? '◉ ' : ''}${esc(d.texte)}</p></div>`;
