@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arrosage automatique des plantes · Fête de la techno</title>
+<meta name="description" content="La plante a soif ? La carte arrose. Il fait chaud ? Le ventilateur accélère.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="arrosage-plantes" style="--c:#16A34A">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Fête de la techno</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../projets.html" class="on">Les 6 projets</a><a href="../edubit.html">La carte EDU:BIT</a><a href="../parcours.html">Parcours du livre</a><a href="../demarrer.html">Démarrer</a><a href="../organiser.html">Organiser la fête</a></nav>
+</div></header>
+<main id="main">
+
+<section class="phead" style="--c:#16A34A"><div class="wrap">
+<p class="crumb"><a href="../projets.html">Les projets</a> › Projet 5</p>
+<div class="k">Projet 5 · Confirmé · 4 à 5 séances</div>
+<h1>🌱 Arrosage automatique des plantes</h1>
+<p class="lead">La plante a soif ? La carte arrose. Il fait chaud ? Le ventilateur accélère.</p>
+<div class="chips"><span class="chip m-servo">Servomoteur (S1 à S3)</span><span class="chip m-dc">Moteur DC (M1, M2)</span><span class="chip m-rgb">RGB Bit</span><span class="chip m-potentio">Potentio Bit</span><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+</div></section>
+
+<section class="wrap sec">
+<div class="split v">
+<div><div class="yt" data-id="QzdOi388wKs" style="background-image:url(https://i.ytimg.com/vi/QzdOi388wKs/hqdefault.jpg)"><button type="button" aria-label="Lire la vidéo : Arrosage automatique des plantes"><span>▶</span></button></div><p class="cap">Le prototype en fonctionnement.</p></div>
+<div class="box">
+<h2>Le besoin</h2><p>Garder une plante en bonne santé pendant les vacances : arroser quand la terre est sèche, ventiler quand il fait chaud, éclairer.</p>
+<h3>Le programme</h3>
+<p>Le programme complet est partagé sur MakeCode. Tu peux l'ouvrir, le tester dans le simulateur et le modifier.</p>
+<div class="btns"><a class="btn" href="https://makecode.microbit.org/_8qbT5f9hghTJ" target="_blank" rel="noopener">Ouvrir dans MakeCode ↗</a>
+<button type="button" class="btn alt" data-sim="_8qbT5f9hghTJ">Voir le simulateur</button></div>
+<div class="sim" hidden></div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<h2>Comment ça marche : la chaîne d'information</h2>
+<div class="fns"><div class="fn f0"><b>Acquérir</b><p>Capteur d&#x27;humidité du sol branché sur P0, thermomètre interne du micro:bit, potentiomètre.</p></div><div class="fn f1"><b>Traiter</b><p>Humidité au-dessus de 700 = terre humide. Température 20 à 40 °C convertie en vitesse 50 à 150.</p></div><div class="fn f2"><b>Communiquer</b><p>Vert + smiley = tout va bien ; rouge + visage triste + deux notes = terre sèche. A affiche l&#x27;humidité, B la température.</p></div><div class="fn f3"><b>Agir</b><p>Le servo fait basculer l&#x27;arrosoir ; le moteur DC ventile ; le RGB Bit éclaire en violet (lampe de culture).</p></div></div>
+</section>
+
+<section class="wrap sec">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="eleve">Fiche élève</button>
+<button role="tab" aria-selected="false" data-tab="prof">Fiche professeur</button>
+<button type="button" class="print" onclick="window.print()">Imprimer</button>
+</div>
+
+<div class="panel" data-panel="eleve">
+<div class="sheet">
+<div class="sheet-h"><div><small>Fiche élève · Projet 5</small><h2>Arrosage automatique des plantes</h2></div><div class="name">Nom : ……………………… Classe : ………</div></div>
+<div class="mission"><b>Ta mission</b><p>Garder une plante en bonne santé pendant les vacances : arroser quand la terre est sèche, ventiler quand il fait chaud, éclairer. Construis et programme un prototype qui répond à ce besoin, puis présente-le le jour de la fête.</p></div>
+<h3>Matériel</h3><div class="chips"><span class="chip m-servo">Servomoteur (S1 à S3)</span><span class="chip m-dc">Moteur DC (M1, M2)</span><span class="chip m-rgb">RGB Bit</span><span class="chip m-potentio">Potentio Bit</span><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+<h3>Étapes</h3>
+<ol class="check" data-key="arrosage-plantes"><li><label><input type="checkbox"> <span>Mesure : plante le capteur dans de la terre sèche puis humide, note les deux valeurs (bouton A).</span></label></li><li><label><input type="checkbox"> <span>Choisis ton seuil et programme les deux états (sec / humide).</span></label></li><li><label><input type="checkbox"> <span>Programme l&#x27;arrosage avec le servo et teste sans eau.</span></label></li><li><label><input type="checkbox"> <span>Ajoute le ventilateur qui accélère avec la température.</span></label></li><li><label><input type="checkbox"> <span>Ajoute la lampe de culture réglable.</span></label></li><li><label><input type="checkbox"> <span>Monte la maquette : pot, réservoir, arrosoir basculant.</span></label></li></ol>
+<h3>Ce que fait le programme, en français</h3>
+<ol class="algo"><li>En boucle n° 1 : lire l&#x27;humidité sur P0. Si elle dépasse 700 : feu vert, smiley. Sinon : feu rouge, visage triste, deux notes, arrosage (servo à 65° puis 160°).</li><li>En boucle n° 2 : lire la température, la convertir en vitesse de ventilateur (20 °C = 50, 40 °C = 150), faire tourner le moteur.</li><li>Toujours dans la boucle n° 2 : LEDs violettes dont la luminosité suit le potentiomètre.</li><li>Bouton A : afficher l&#x27;humidité mesurée. Bouton B : afficher la température.</li></ol>
+<h3>Défis bonus</h3>
+<ul class="bonus"><li>Arroser jusqu&#x27;à ce que la terre soit humide (boucle « tant que »).</li><li>Envoyer l&#x27;humidité à une 2e carte par radio pour surveiller depuis la classe.</li><li>Allumer la lampe seulement quand il fait sombre (capteur de lumière du micro:bit).</li></ul>
+<div class="selfcheck"><b>Avant de dire « j'ai fini »</b>
+<ul><li>Mon prototype fonctionne trois fois de suite sans aide.</li><li>Je sais expliquer ce que détecte le capteur et ce que fait l'actionneur.</li><li>J'ai enregistré mon programme (fichier .hex ou lien MakeCode).</li><li>Je peux présenter mon projet en 2 minutes.</li></ul></div>
+</div>
+</div>
+
+<div class="panel" data-panel="prof" hidden>
+<div class="sheet prof">
+<div class="sheet-h"><div><small>Fiche professeur · Projet 5</small><h2>Arrosage automatique des plantes</h2></div><div class="name">Confirmé · 4 à 5 séances</div></div>
+<div class="cols2">
+<div><h3>Notions travaillées</h3><ul><li>Capteur analogique et étalonnage</li><li>Seuil de décision</li><li>Changement d&#x27;échelle (correspondance d&#x27;une plage à une autre)</li><li>Plusieurs fonctions en parallèle</li><li>Fonction « arrosage »</li></ul></div>
+<div><h3>Pour s'y préparer : chapitres du livre</h3><ul><li><a href="../parcours.html#ch4">Chapitre 4 : Dessinez, c&#x27;est gagné</a> <small>(Traffic Light Bit)</small></li><li><a href="../parcours.html#ch6">Chapitre 6 : C&#x27;est toi le chat !</a> <small>(Potentio Bit)</small></li><li><a href="../parcours.html#ch8">Chapitre 8 : Allons faire un tour !</a> <small>(Moteur DC)</small></li><li><a href="../parcours.html#ch9">Chapitre 9 : Tir au but… goal !</a> <small>(Servomoteur)</small></li><li><a href="../parcours.html#ch10">Chapitre 10 : Mastermind</a> <small>(RGB Bit)</small></li></ul></div>
+</div>
+<h3>Attendus</h3>
+<ul>
+<li>L'élève décrit le besoin et la fonction de l'objet avec ses mots.</li>
+<li>Il identifie, pour chaque composant, s'il acquiert, traite, communique ou agit.</li>
+<li>Il produit un programme qui fonctionne et sait en expliquer chaque partie.</li>
+<li>Il teste, repère un dysfonctionnement et propose une correction.</li>
+<li>Il présente l'objet à un public non spécialiste.</li>
+</ul>
+<h3>Points de vigilance</h3>
+<ul class="warn"><li>Selon le modèle de capteur, la valeur monte ou baisse quand la terre est humide : toujours faire étalonner avant de fixer le seuil.</li><li>Le thermomètre du micro:bit mesure la température du processeur, proche de l&#x27;air ambiant mais pas identique.</li><li>Le capteur d&#x27;humidité est un module externe branché sur P0 : prévoir les fils et vérifier le matériel avant la séance.</li></ul>
+<h3>Différencier</h3>
+<div class="cols2">
+<div class="soft-box"><b>Pour aider</b><p>Donner le programme d'origine à ouvrir dans MakeCode et faire annoter chaque bloc, plutôt que de partir d'une page blanche.</p></div>
+<div class="soft-box"><b>Pour aller plus loin</b><p>Faire réaliser un des défis bonus, ou demander une version en Python dans MakeCode.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="box notes">
+<h2>Mes notes sur ce projet</h2>
+<p class="small">Enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p>
+<textarea id="notes" data-key="arrosage-plantes" rows="5" placeholder="Matériel à commander, groupe d'élèves, idées d'amélioration…"></textarea>
+<div class="btns"><span class="saved" id="saved"></span><button type="button" class="btn alt small" id="clearNotes">Effacer mes notes</button></div>
+</div>
+</section>
+
+<nav class="wrap pager" aria-label="Projets précédent et suivant">
+<a href="roue-fortune.html">← 🎡 La roue de la fortune</a>
+<a href="tables-addition.html">➕ Apprendre les tables d&#x27;addition →</a>
+</nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p><a href="../../index.html">← Toutes les formations Bruxelles</a></p>
+<p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
