@@ -86,6 +86,12 @@
       const col = (k, t) => `<div><h4>${t}</h4>` + p.filter(c => c.donnees[k]).map(c => `<p><b>${esc(c.groupe)}</b> · ${esc(c.donnees[k])}</p>`).join('') + '</div>';
       return [p.length, '<div class="lv-cols" style="grid-template-columns:repeat(2,1fr)">' + col('maths', 'Mathématiques') + col('francais', 'Français') + '</div>'];
     },
+    station(el) {
+      const n = +el.dataset.s || 1, s = de('station').filter(c => c.donnees && c.donnees.station === n);
+      if (!s.length) return [0, vide('Les réponses des groupes à cette station s’afficheront ici.')];
+      return [s.length, '<div class="lv-cartes">' + s.map(c => { const d = c.donnees, r = d.reponses || [];
+        return `<div class="lv-carte"><b>${esc(c.groupe)}</b>` + (r.length ? r.map((x, k) => x ? `<small>Q${k + 1} · ${esc(x)}</small>` : '').join('') : `<small>${esc(d.texte)}</small>`) + '</div>'; }).join('') + '</div>'];
+    },
     stations() {
       const s = de('station');
       if (!s.length) return [0, vide('Les réponses des stations s’afficheront ici.')];

@@ -39,7 +39,8 @@ body.panel-on #panel{display:flex}
   function ongletDe(slide) { return (slide && slide.dataset.tab) || 'accueil'; }
   function afficher(tab) {
     ongletActuel = tab;
-    panel.querySelector('#pn-onglet').textContent = NOMS[tab] || tab;
+    const base = tab.split(':')[0], st = tab.split(':')[1];
+    panel.querySelector('#pn-onglet').textContent = (NOMS[base] || base) + (st ? ' · station ' + st : '');
     panel.querySelector('#pn-ouvrir').href = 'atelier.html#' + tab;
     if (!ouvert) return;
     if (!frame.src) { frame.src = 'atelier.html#' + tab; return; }
