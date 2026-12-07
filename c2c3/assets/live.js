@@ -80,6 +80,12 @@
       const o = notes('obstacle'); if (!o.length) return [0, vide('Les idées fausses des élèves repérées par le groupe s’afficheront ici.')];
       return [o.length, '<div class="lv-cartes">' + o.map(c => `<div class="lv-carte"><b>${esc(c.donnees.texte)}</b><small>${esc(c.groupe)}</small></div>`).join('') + '</div>'];
     },
+    ponts() {
+      const p = notes('pont');
+      if (!p.length) return [0, vide('Les réponses du cadre « Les ponts » (onglet 3 · Stations) s’afficheront ici.')];
+      const col = (k, t) => `<div><h4>${t}</h4>` + p.filter(c => c.donnees[k]).map(c => `<p><b>${esc(c.groupe)}</b> · ${esc(c.donnees[k])}</p>`).join('') + '</div>';
+      return [p.length, '<div class="lv-cols" style="grid-template-columns:repeat(2,1fr)">' + col('maths', 'Mathématiques') + col('francais', 'Français') + '</div>'];
+    },
     stations() {
       const s = de('station');
       if (!s.length) return [0, vide('Les réponses des stations s’afficheront ici.')];
