@@ -4,11 +4,11 @@
   const TEMPS = [
     {titre: "Accueil", de: 1, a: 3, duree: 0, c: "#2563EB", l: "#E8F0FF"},
     {titre: "1 · Le défi de la chute", de: 4, a: 17, duree: 45, c: "#0D9488", l: "#E0F5F2"},
-    {titre: "2 · Où en est-on ?", de: 18, a: 25, duree: 20, c: "#7C3AED", l: "#F1EBFF"},
-    {titre: "Pause", de: 26, a: 26, duree: 10, c: "#D97706", l: "#FEF3DC"},
-    {titre: "3 · Montée en compétences", de: 27, a: 44, duree: 45, c: "#0284C7", l: "#E3F4FC"},
-    {titre: "4 · Concevoir", de: 45, a: 48, duree: 40, c: "#EA580C", l: "#FFEDE2"},
-    {titre: "5 · Partage", de: 49, a: 53, duree: 20, c: "#DB2777", l: "#FDE9F3"}
+    {titre: "2 · Où en est-on ?", de: 18, a: 26, duree: 20, c: "#7C3AED", l: "#F1EBFF"},
+    {titre: "Pause", de: 27, a: 27, duree: 10, c: "#D97706", l: "#FEF3DC"},
+    {titre: "3 · Montée en compétences", de: 28, a: 45, duree: 45, c: "#0284C7", l: "#E3F4FC"},
+    {titre: "4 · Concevoir", de: 46, a: 49, duree: 40, c: "#EA580C", l: "#FFEDE2"},
+    {titre: "5 · Partage", de: 50, a: 54, duree: 20, c: "#DB2777", l: "#FDE9F3"}
   ];
   const slides = [...document.querySelectorAll('.slide')];
   const tempsDe = i => TEMPS.find(t => i + 1 >= t.de && i + 1 <= t.a) || TEMPS[TEMPS.length - 1];
