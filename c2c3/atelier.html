@@ -40,6 +40,10 @@
   @media (max-width:620px){.row{grid-template-columns:1fr}}
   .btn{display:inline-block;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
   .btn.sec{background:var(--accent-soft);color:var(--accent)}
+  .p-projet{border:1px solid var(--line,#dfe4e0);border-radius:10px;padding:10px 14px 14px;margin:0 0 12px;display:flex;flex-direction:column}
+  .p-projet legend{font-weight:700;padding:0 6px;display:flex;align-items:center;gap:8px}
+  .p-suppr{border:0;background:#f3e3e0;color:#a8453a;border-radius:50%;width:24px;height:24px;font:inherit;font-weight:700;line-height:1;cursor:pointer}
+  .p-ajout{align-self:flex-start;margin-bottom:6px}
   .btn.ghost{background:none;color:var(--accent);padding:6px 8px}
   .btn:disabled{opacity:.5;cursor:default}
   .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
@@ -220,12 +224,18 @@
     <h2>2 · Où en est-on ? Le mur des pratiques</h2>
     <p class="lead">Un projet en sciences ou en technologie mené cette année ou l'an dernier, la discipline à laquelle vous l'avez relié, et ce qui vous freine.</p>
     <form class="card" id="f-pratique">
-      <label for="p-niveau">Niveau</label>
-      <select id="p-niveau"><option>CP</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option><option>Plusieurs niveaux</option></select>
-      <label for="p-activite">Un projet en sciences ou en technologie que j'ai mené</label>
-      <textarea id="p-activite" required maxlength="600" placeholder="Ex. : plantations de haricots, observation de la germination"></textarea>
-      <label for="p-lien">Avec quelle autre discipline l'ai-je relié, même un peu ?</label>
-      <input type="text" id="p-lien" maxlength="200" placeholder="Français, maths, arts plastiques, EPS…">
+      <div id="p-projets">
+        <fieldset class="p-projet">
+          <legend>Projet 1</legend>
+          <label>Niveau</label>
+          <select class="p-niveau"><option>CP</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option><option>Plusieurs niveaux</option></select>
+          <label>Un projet en sciences ou en technologie que j'ai mené</label>
+          <textarea class="p-activite" required maxlength="600" placeholder="Ex. : plantations de haricots, observation de la germination"></textarea>
+          <label>Avec quelle autre discipline l'ai-je relié, même un peu ?</label>
+          <input type="text" class="p-lien" maxlength="200" placeholder="Français, maths, arts plastiques, EPS…">
+        </fieldset>
+      </div>
+      <button class="btn sec p-ajout" type="button" id="p-ajouter">＋ Ajouter un autre projet</button>
       <label for="p-frein">Ce qui me freine</label>
       <textarea id="p-frein" maxlength="600" placeholder="Le temps, le matériel, la place dans l'emploi du temps, l'évaluation…"></textarea>
       <div class="actions"><button class="btn" type="submit">Envoyer sur le mur</button><span class="status"></span></div>
@@ -547,8 +557,26 @@ async function submitSimple(form, type, data){
   finally{ btn.disabled = false; }
 }
 function wireSimpleForms(){
-  $('#f-pratique').addEventListener('submit', e => { e.preventDefault();
-    submitSimple(e.target, 'pratique', {niveau: $('#p-niveau').value, activite: $('#p-activite').value.trim(), lien: $('#p-lien').value.trim(), frein: $('#p-frein').value.trim()}); });
+  const pBox = $('#p-projets'), pModele = pBox.querySelector('.p-projet').cloneNode(true);
+  const pNumeroter = () => [...pBox.children].forEach((f, i) => f.querySelector('legend').firstChild.textContent = 'Projet ' + (i + 1));
+  $('#p-ajouter').addEventListener('click', () => {
+    const f = pModele.cloneNode(true);
+    f.querySelector('.p-niveau').value = pBox.lastElementChild.querySelector('.p-niveau').value;
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'p-suppr'; x.title = 'Retirer ce projet'; x.textContent = '×';
+    x.addEventListener('click', () => { f.remove(); pNumeroter(); });
+    f.querySelector('legend').appendChild(x); pBox.appendChild(f); pNumeroter(); f.querySelector('.p-activite').focus();
+  });
+  $('#f-pratique').addEventListener('submit', async e => { e.preventDefault();
+    const form = e.target, btn = form.querySelector('button[type=submit]'), frein = $('#p-frein').value.trim();
+    const projets = [...pBox.children].map(f => ({niveau: f.querySelector('.p-niveau').value, activite: f.querySelector('.p-activite').value.trim(), lien: f.querySelector('.p-lien').value.trim()})).filter(p => p.activite);
+    btn.disabled = true; setStatus(form, 'Envoi…');
+    try{
+      for(const [i, p] of projets.entries()) await api.save('pratique', Object.assign(p, {frein: i === 0 ? frein : ''}));
+      form.reset(); [...pBox.children].slice(1).forEach(f => f.remove()); pNumeroter();
+      setStatus(form, projets.length > 1 ? `Merci, vos ${projets.length} projets sont sur le mur.` : 'Merci, c’est sur le mur.');
+    }catch(err){ setStatus(form, 'Échec de l’envoi : ' + err.message); }
+    finally{ btn.disabled = false; }
+  });
   const radio = (f, n) => (f.querySelector(`input[name=${n}]:checked`) || {}).value;
   $('#f-vote').addEventListener('submit', async e => { e.preventDefault();
     await submitSimple(e.target, 'note', {kind: 'vote', vote: radio(e.target, 'vote'), pourquoi: $('#v-pourquoi').value.trim()}); refresh(); });
