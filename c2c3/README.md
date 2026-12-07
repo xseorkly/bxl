@@ -9,7 +9,7 @@ EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE
 | Fichier | Rôle |
 | --- | --- |
 | `index.html` | Accueil du site |
-| `diaporama.html` | Diaporama de la formation de 3 h (56 diapositives, notes, vidéos, QR code) |
+| `diaporama.html` | Diaporama de la formation de 3 h (60 diapositives, notes, vidéos, QR code) |
 | `affiches.html` | Les 4 affiches des stations du temps 4, à imprimer en A3 |
 | `dossier/*.html` | Le dossier complet en 7 pages, dont le déroulé des 3 h et le guide de l'animateur |
 | `mediatheque.html` | Vidéos et diaporamas de référence |

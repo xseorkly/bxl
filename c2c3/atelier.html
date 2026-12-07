@@ -264,7 +264,7 @@
   <!-- 4 STATIONS -->
   <section id="stations" role="tabpanel" hidden>
     <h2>3 · Montée en compétences : les stations</h2>
-    <p class="lead">Quatre stations de 7 minutes. À chaque station, répondez à la question posée : votre réponse rejoint l'affiche commune.</p>
+    <p class="lead">Quatre projets, quatre stations de 7 minutes. À chaque station, quatre questions : deux didactiques (le savoir, la difficulté) et deux pédagogiques (les disciplines, en classe). Répondez au moins à deux.</p>
     <form class="card" id="f-pont">
       <h3 style="margin-top:0">Les ponts : retour sur le défi de la chute</h3>
       <p class="status" style="margin-top:0">Au temps 1, vous avez protégé une construction LEGO lâchée de 2 m.</p>
@@ -278,9 +278,7 @@
     <form class="card" id="f-station">
       <label for="st-num">Station</label>
       <select id="st-num"></select>
-      <p class="status" id="st-question"></p>
-      <label for="st-texte">Notre réponse</label>
-      <textarea id="st-texte" required maxlength="600"></textarea>
+      <div id="st-questions"></div>
       <div class="actions"><button class="btn" type="submit">Coller sur l'affiche</button><span class="status"></span></div>
     </form>
     <div id="stations-board"></div>
@@ -456,11 +454,12 @@ const SUGGESTIONS = {
   'pj-au': ['EPS : mesurer une course, un saut, le pouls','Histoire : histoire des sciences, frise','Géographie : plan, climat, risque local','EMC : règles, sécurité, agir pour l’environnement','Numérique : programmer un robot ou une micro:bit','Sciences participatives (Vigie-Nature École)']
 };
 const STATIONS = [
-  ['1 · Le Monstre, en version complète','À quel moment les élèves ont-ils besoin de mesurer et de comparer ?'],
-  ['2 · micro:bit, EDU:BIT et REKA:BIT','Quelle grandeur la carte mesure-t-elle, et qu’est-ce que l’élève en fait ?'],
-  ['3 · NIRD, le numérique responsable','Qu’est-ce qu’un objet durable ? Comment en débattre avec des élèves de 8 ans ?'],
-  ['4 · La Nuit du Code','Programmer, est-ce écrire ? Qu’est-ce qui change entre un texte et un programme ?']
+  ["1 · Le Monstre, en version complète", ["Qu'apprennent les élèves sur les longueurs et les proportions en passant du dessin à l'objet ?", "Où peuvent-ils se tromper : les unités (mm, cm), l'échelle, les vues de l'objet ?", "À quoi sert le texte descriptif pour fabriquer la figurine ?", "Comment organiser le projet avec une seule imprimante 3D ? Quelle trace garder ?"]],
+  ["2 · micro:bit, EDU:BIT et REKA:BIT", ["Quelle grandeur la carte mesure-t-elle (lumière, son, température) ? Qu'en fait l'élève ?", "Quelle idée fausse peut-on attendre ? Par exemple : « la carte comprend », « elle voit ».", "Comment l'élève écrit-il l'algorithme en phrases « si… alors… » avant de programmer ?", "Combien de cartes, quels groupes, quels rôles ? Comment vérifier que le programme marche ?"]],
+  ["3 · NIRD, le numérique responsable", ["Qu'est-ce qu'un objet durable ? Quels critères donner à des élèves de 8 ans ?", "Quelles idées reçues ont les élèves ? Par exemple : « neuf, c'est mieux », « un ordinateur lent est cassé ».", "Comment organiser un oral argumenté sur ce sujet (français, EMC) ?", "Quel objet de l'école peut servir de point de départ ? Quelle action concrète mener ?"]],
+  ["4 · La Nuit du Code", ["Programmer, est-ce écrire ? Qu'est-ce qui change entre un texte et un programme ?", "Où les élèves bloquent-ils : l'ordre des instructions, les boucles, les coordonnées ?", "Quelles maths l'élève utilise-t-il sans le savoir : coordonnées, angles, nombres ?", "Comment garder l'esprit du concours (en équipe, en temps limité) dans une classe de CM1 ou CM2 ?"]]
 ];
+const TYPES_Q = ["Didactique · Le savoir", "Didactique · La difficulté", "Pédagogique · Les disciplines", "Pédagogique · En classe"];
 const DISCIPLINES = ['Sciences','Technologie','Mathématiques','Français'];
 const DOMAINES_EQUIPE = ['La matière (mesures, électricité, mouvements, signaux)','Les êtres vivants dans leur environnement','Le corps humain et la santé','Les objets techniques au cœur de la société'];
 const BANQUE = [
@@ -602,7 +601,10 @@ function wireSimpleForms(){
     if(!maths && !francais){ setStatus(e.target, 'Écrivez au moins une réponse.'); return; }
     await submitSimple(e.target, 'note', {kind: 'pont', maths, francais}); refresh(); });
   $('#f-station').addEventListener('submit', async e => { e.preventDefault();
-    const n = $('#st-num').value; await submitSimple(e.target, 'station', {station: +n, texte: $('#st-texte').value.trim()}); $('#st-num').value = n; refresh(); });
+    const n = +$('#st-num').value, reponses = $$('#st-questions textarea').map(t => t.value.trim());
+    if(!reponses.some(Boolean)){ setStatus(e.target, 'Répondez au moins à une question.'); return; }
+    const texte = reponses.map((r, k) => r ? 'Q' + (k + 1) + ' · ' + r : '').filter(Boolean).join(' / ');
+    await submitSimple(e.target, 'station', {station: n, reponses, texte}); $('#st-num').value = n; refresh(); });
   $('#f-engagement').addEventListener('submit', async e => { e.preventDefault();
     await submitSimple(e.target, 'engagement', {texte: $('#e-texte').value.trim()}); refresh(); });
   $('#f-representation').addEventListener('submit', e => { e.preventDefault();
@@ -745,7 +747,7 @@ function carte(c){
     }
     case 'mot': return `<div class="post">${who}<span class="tag">Accroche</span><p><b>${esc(d.mot)}</b></p></div>`;
     case 'competence': return `<div class="post">${who}<span class="tag">${esc(d.discipline)}</span>${d.niveau ? `<span class="tag">${esc(d.niveau)}</span>` : ''}<p>${d.necessaire ? '◉ ' : ''}${esc(d.texte)}</p></div>`;
-    case 'station': return `<div class="post">${who}<span class="tag">${esc((STATIONS[(d.station||1)-1]||[''])[0])}</span><p>${esc(d.texte)}</p></div>`;
+    case 'station': return `<div class="post">${who}<span class="tag">${esc((STATIONS[(d.station||1)-1]||[''])[0])}</span>${(d.reponses || []).length ? d.reponses.map((r, k) => r ? `<p><b>${esc(TYPES_Q[k])} :</b> ${esc(r)}</p>` : '').join('') : `<p>${esc(d.texte)}</p>`}</div>`;
     case 'engagement': return `<div class="post" style="border-color:var(--accent)">${who}<span class="tag">Engagement</span><p>${esc(d.texte)}</p></div>`;
     case 'besoin': return `<div class="post">${who}${['lieux','materiel','niveaux','envies','contraintes'].filter(k => d[k]).map(k => `<p><b>${k[0].toUpperCase()+k.slice(1)} :</b> ${esc(d[k])}</p>`).join('')}</div>`;
     case 'note':
@@ -817,14 +819,18 @@ function renderCompetences(){
     DISCIPLINES.map(d => '<td>' + cs.filter(c => c.donnees.discipline === d).sort((a, b) => (b.donnees.necessaire ? 1 : 0) - (a.donnees.necessaire ? 1 : 0)).map(c => `<p style="margin:4px 0">${c.donnees.necessaire ? '<b>◉ ' + esc(c.donnees.texte) + '</b>' : esc(c.donnees.texte)}${c.donnees.niveau ? ' <small>(' + esc(c.donnees.niveau) + ')</small>' : ''}</p>`).join('') + '</td>').join('') + '</tr></table><p class="status">◉ = appris pendant le défi, pas seulement utilisé</p>';
 }
 function renderStations(){
-  $('#stations-board').innerHTML = STATIONS.map(([nom, q], i) => {
+  $('#stations-board').innerHTML = STATIONS.map(([nom, qs], i) => {
     const rs = donnees.filter(c => c.type === 'station' && c.donnees.station === i + 1);
-    return `<div class="card"><h3 style="margin-top:0">${esc(nom)}</h3><p><b>${esc(q)}</b></p>${rs.length ? '<div class="wall">' + rs.map(c => `<div class="post"><div class="who">${esc(c.groupe)}</div><p>${esc(c.donnees.texte)}</p></div>`).join('') + '</div>' : '<p class="status">Pas encore de réponse.</p>'}</div>`;
+    const parQ = qs.map((q, k) => { const l = rs.filter(c => (c.donnees.reponses || [])[k]);
+      return `<p style="margin:10px 0 4px"><b>${esc(TYPES_Q[k])}</b> · ${esc(q)}</p>` + (l.length ? '<div class="wall">' + l.map(c => `<div class="post"><div class="who">${esc(c.groupe)}</div><p>${esc(c.donnees.reponses[k])}</p></div>`).join('') + '</div>' : ''); }).join('');
+    const anciens = rs.filter(c => !c.donnees.reponses);
+    return `<div class="card"><h3 style="margin-top:0">${esc(nom)}</h3>${rs.length ? parQ : '<p class="status">Pas encore de réponse.</p>'}${anciens.map(c => `<div class="post"><div class="who">${esc(c.groupe)}</div><p>${esc(c.donnees.texte)}</p></div>`).join('')}</div>`;
   }).join('');
 }
 function buildStations(){
   $('#st-num').innerHTML = STATIONS.map(([nom], i) => `<option value="${i + 1}">${esc(nom)}</option>`).join('');
-  const maj = () => $('#st-question').innerHTML = '<b>La question :</b> ' + esc(STATIONS[$('#st-num').value - 1][1]);
+  const maj = () => { const qs = STATIONS[$('#st-num').value - 1][1];
+    $('#st-questions').innerHTML = qs.map((q, k) => `<label for="st-r${k}"><span class="hint">${esc(TYPES_Q[k])}</span><br>${esc(q)}</label><textarea id="st-r${k}" maxlength="500"></textarea>`).join(''); };
   $('#st-num').addEventListener('change', maj); maj();
 }
 function renderRepresentations(){
@@ -869,12 +875,14 @@ function init(){
     const b = $('#mode-banner'); b.hidden = false;
     b.textContent = 'Mode local : les contributions restent sur cet appareil. Pour un mur partagé, collez l’URL Apps Script dans le code (voir README).';
   }
-  const start = (location.hash || '#accueil').slice(1);
-  showTab(ONGLETS.some(o => o[0] === start) ? start : 'accueil');
+  const ouvrirStation = st => { if(st && $('#st-num').value !== st){ $('#st-num').value = st; $('#st-num').dispatchEvent(new Event('change')); } if(st) $('#f-station').scrollIntoView({block:'start'}); };
+  const [start, st0] = (location.hash || '#accueil').slice(1).split(':');
+  showTab(ONGLETS.some(o => o[0] === start) ? start : 'accueil'); if(start === 'stations') setTimeout(() => ouvrirStation(st0), 300);
   // L'onglet suit l'adresse (#accroche, #stations…) : utilisé par la vue stagiaire du diaporama formateur
   addEventListener('hashchange', () => {
-    const id = location.hash.slice(1);
+    const [id, st] = location.hash.slice(1).split(':');
     if(ONGLETS.some(o => o[0] === id) && $('#' + id).hidden) showTab(id);
+    if(id === 'stations') setTimeout(() => ouvrirStation(st), 300);
   });
   setInterval(() => { if(['mur','representations','accroche','stations'].some(id => !$('#' + id).hidden)) refresh(); }, REFRESH_MS);
 }
