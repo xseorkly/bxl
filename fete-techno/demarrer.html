@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démarrer · Fête de la techno</title>
+<meta name="description" content="Six projets EDU:BIT et micro:bit pour une fête de la science et de la technologie, avec fiches élève, fiches professeur et parcours de formation.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" data-page="demarrer">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Fête de la techno</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="projets.html">Les 6 projets</a><a href="edubit.html">La carte EDU:BIT</a><a href="parcours.html">Parcours du livre</a><a href="demarrer.html" class="on">Démarrer</a><a href="organiser.html">Organiser la fête</a></nav>
+</div></header>
+<main id="main">
+
+<section class="phead"><div class="wrap"><div class="k">Préparer</div><h1>Démarrer avec MakeCode et l'EDU:BIT</h1>
+<p class="lead">Ce qu'il faut faire une fois, avant la première séance, pour que tout fonctionne en classe.</p></div></section>
+<section class="wrap sec">
+<ol class="big-steps">
+<li><h3>Ouvrir MakeCode</h3><p>Aller sur <a href="https://makecode.microbit.org/" target="_blank" rel="noopener">makecode.microbit.org</a> avec Chrome ou Edge, puis « Nouveau projet ». Rien à installer.</p></li>
+<li><h3>Ajouter l'extension EDU:BIT</h3><p>Dans la boîte à outils : <b>Extensions</b>, chercher <b>edubit</b>, cliquer sur la carte EDU:BIT. De nouvelles catégories de blocs apparaissent (feux, servo, moteur, IR, RVB…). Les programmes des six projets l'incluent déjà. <a href="https://github.com/cytrontechnologies/pxt-edubit" target="_blank" rel="noopener">Page de l'extension ↗</a></p></li>
+<li><h3>Brancher et allumer</h3><p>Insérer le micro:bit dans l'EDU:BIT, brancher le câble USB, mettre l'interrupteur sur <b>ON</b>. Pour les moteurs, utiliser l'alimentation de l'EDU:BIT : l'USB seul ne suffit pas.</p></li>
+<li><h3>Téléverser (flasher) le programme</h3><p>Bouton <b>Télécharger</b> : le fichier .hex se copie sur le lecteur MICROBIT. La LED au dos clignote pendant le transfert, puis le programme démarre. Encore plus simple : roue dentée › « Appairer l'appareil » pour téléverser en un clic.</p></li>
+<li><h3>Partager</h3><p>Bouton <b>Partager</b> › « Publier » : on obtient un lien que l'élève colle dans son compte rendu, ou que le professeur ouvre pour corriger.</p></li>
+</ol>
+</section>
+<section class="wrap sec">
+<h2>Quand ça ne marche pas</h2>
+<div class="faq">
+<details><summary>Rien ne se passe après le téléversement</summary><p>Vérifier l'interrupteur ON de l'EDU:BIT, puis appuyer sur RESET au dos du micro:bit. Recommencer le téléversement si la LED n'a pas clignoté.</p></details>
+<details><summary>Le moteur ou le servo ne bouge pas, ou la carte redémarre</summary><p>Alimentation trop faible : brancher l'alimentation de l'EDU:BIT. Vérifier aussi le numéro du port (M1 ou M2, S1 à S3) dans le bloc.</p></details>
+<details><summary>Le capteur IR détecte tout le temps, ou jamais</summary><p>Régler sa sensibilité avec le petit potentiomètre au dos du module, puis tester avec la main à différentes distances.</p></details>
+<details><summary>Les blocs EDU:BIT ont disparu</summary><p>L'extension n'est pas chargée dans ce projet : la rajouter (étape 2). Les projets ouverts depuis un lien de partage la contiennent déjà.</p></details>
+<details><summary>Le simulateur n'affiche pas les modules EDU:BIT</summary><p>Le simulateur ne représente pas tous les modules. Il sert à vérifier la logique ; le test final se fait toujours sur la vraie carte.</p></details>
+</div>
+<p><a href="../microbit/depannage.html">Plus de dépannage micro:bit sur Micro:Lab →</a></p>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p><a href="../index.html">← Toutes les formations Bruxelles</a></p>
+<p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

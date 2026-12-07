@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La roue de la fortune · Fête de la techno</title>
+<meta name="description" content="Choisis ta force, lance la roue : elle tourne plus ou moins longtemps, avec sons et lumières.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="roue-fortune" style="--c:#7C3AED">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Fête de la techno</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../projets.html" class="on">Les 6 projets</a><a href="../edubit.html">La carte EDU:BIT</a><a href="../parcours.html">Parcours du livre</a><a href="../demarrer.html">Démarrer</a><a href="../organiser.html">Organiser la fête</a></nav>
+</div></header>
+<main id="main">
+
+<section class="phead" style="--c:#7C3AED"><div class="wrap">
+<p class="crumb"><a href="../projets.html">Les projets</a> › Projet 4</p>
+<div class="k">Projet 4 · Confirmé · 4 séances</div>
+<h1>🎡 La roue de la fortune</h1>
+<p class="lead">Choisis ta force, lance la roue : elle tourne plus ou moins longtemps, avec sons et lumières.</p>
+<div class="chips"><span class="chip m-potentio">Potentio Bit</span><span class="chip m-dc">Moteur DC (M1, M2)</span><span class="chip m-button">Button Bit</span><span class="chip m-ir">IR Bit</span><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-rgb">RGB Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+</div></section>
+
+<section class="wrap sec">
+<div class="split v">
+<div><div class="yt" data-id="a4PYDjHMSJ8" style="background-image:url(https://i.ytimg.com/vi/a4PYDjHMSJ8/hqdefault.jpg)"><button type="button" aria-label="Lire la vidéo : La roue de la fortune"><span>▶</span></button></div><p class="cap">Le prototype en fonctionnement.</p></div>
+<div class="box">
+<h2>Le besoin</h2><p>Animer un stand de kermesse ou un jeu de classe avec une roue qui désigne un gage, une question ou un lot.</p>
+<h3>Le programme</h3>
+<p>Le programme complet est partagé sur MakeCode. Tu peux l'ouvrir, le tester dans le simulateur et le modifier.</p>
+<div class="btns"><a class="btn" href="https://makecode.microbit.org/_ihKPE1Jfgcsb" target="_blank" rel="noopener">Ouvrir dans MakeCode ↗</a>
+<button type="button" class="btn alt" data-sim="_ihKPE1Jfgcsb">Voir le simulateur</button></div>
+<div class="sim" hidden></div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<h2>Comment ça marche : la chaîne d'information</h2>
+<div class="fns"><div class="fn f0"><b>Acquérir</b><p>Le Potentio Bit choisit la force du lancer ; le bouton A lance ; l&#x27;IR demande l&#x27;affichage du score.</p></div><div class="fn f1"><b>Traiter</b><p>Trois zones de force : faible (&lt; 400), moyenne (400 à 850), forte (&gt; 850).</p></div><div class="fn f2"><b>Communiquer</b><p>Jingle différent selon la force, feux qui clignotent, LEDs RVB qui tournent, fantôme et tête de mort qui alternent.</p></div><div class="fn f3"><b>Agir</b><p>Le moteur DC fait tourner la roue 1,5 s, 2,5 s ou 4 s.</p></div></div>
+</section>
+
+<section class="wrap sec">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="eleve">Fiche élève</button>
+<button role="tab" aria-selected="false" data-tab="prof">Fiche professeur</button>
+<button type="button" class="print" onclick="window.print()">Imprimer</button>
+</div>
+
+<div class="panel" data-panel="eleve">
+<div class="sheet">
+<div class="sheet-h"><div><small>Fiche élève · Projet 4</small><h2>La roue de la fortune</h2></div><div class="name">Nom : ……………………… Classe : ………</div></div>
+<div class="mission"><b>Ta mission</b><p>Animer un stand de kermesse ou un jeu de classe avec une roue qui désigne un gage, une question ou un lot. Construis et programme un prototype qui répond à ce besoin, puis présente-le le jour de la fête.</p></div>
+<h3>Matériel</h3><div class="chips"><span class="chip m-potentio">Potentio Bit</span><span class="chip m-dc">Moteur DC (M1, M2)</span><span class="chip m-button">Button Bit</span><span class="chip m-ir">IR Bit</span><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-rgb">RGB Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+<h3>Étapes</h3>
+<ol class="check" data-key="roue-fortune"><li><label><input type="checkbox"> <span>Fabrique la roue (carton, CD) et fixe-la sur l&#x27;axe du moteur.</span></label></li><li><label><input type="checkbox"> <span>Programme un lancer simple : bouton A = le moteur tourne 2 s puis freine.</span></label></li><li><label><input type="checkbox"> <span>Lis le potentiomètre et affiche sa valeur pour trouver les seuils.</span></label></li><li><label><input type="checkbox"> <span>Crée trois fonctions de lancer et choisis la bonne selon la valeur lue.</span></label></li><li><label><input type="checkbox"> <span>Ajoute le compteur de lancers et l&#x27;affichage avec l&#x27;IR.</span></label></li><li><label><input type="checkbox"> <span>Ajoute l&#x27;ambiance : sons, feux, LEDs RVB, icônes.</span></label></li></ol>
+<h3>Ce que fait le programme, en français</h3>
+<ol class="algo"><li>Au démarrage : icône fantôme, sonnerie, compteur de lancers à 0, quatre LEDs RVB rouge, jaune, vert, magenta.</li><li>Chaque appui sur A ajoute 1 au compteur de lancers.</li><li>En boucle : lire le potentiomètre. Si A est appuyé : force forte = tourner 4 s, moyenne = 2,5 s, faible = 1,5 s, puis jingle et clignotement des feux.</li><li>En parallèle : les icônes fantôme / tête de mort alternent, les LEDs RVB tournent toutes les 0,5 s.</li><li>Quand l&#x27;IR détecte une main : afficher le nombre de lancers pendant 2 s.</li></ol>
+<h3>Défis bonus</h3>
+<ul class="bonus"><li>Rendre le résultat moins prévisible : ajouter une durée aléatoire.</li><li>Faire varier la vitesse du moteur selon le potentiomètre au lieu de la durée.</li><li>Afficher le meilleur score de la journée.</li></ul>
+<div class="selfcheck"><b>Avant de dire « j'ai fini »</b>
+<ul><li>Mon prototype fonctionne trois fois de suite sans aide.</li><li>Je sais expliquer ce que détecte le capteur et ce que fait l'actionneur.</li><li>J'ai enregistré mon programme (fichier .hex ou lien MakeCode).</li><li>Je peux présenter mon projet en 2 minutes.</li></ul></div>
+</div>
+</div>
+
+<div class="panel" data-panel="prof" hidden>
+<div class="sheet prof">
+<div class="sheet-h"><div><small>Fiche professeur · Projet 4</small><h2>La roue de la fortune</h2></div><div class="name">Confirmé · 4 séances</div></div>
+<div class="cols2">
+<div><h3>Notions travaillées</h3><ul><li>Entrée analogique et seuils</li><li>Conditions multiples (si / sinon si / sinon)</li><li>Fonctions (une par force de lancer)</li><li>Plusieurs boucles qui tournent en parallèle</li><li>Variable compteur</li></ul></div>
+<div><h3>Pour s'y préparer : chapitres du livre</h3><ul><li><a href="../parcours.html#ch3">Chapitre 3 : Un peu de musique</a> <small>(Music Bit)</small></li><li><a href="../parcours.html#ch4">Chapitre 4 : Dessinez, c&#x27;est gagné</a> <small>(Traffic Light Bit)</small></li><li><a href="../parcours.html#ch6">Chapitre 6 : C&#x27;est toi le chat !</a> <small>(Potentio Bit)</small></li><li><a href="../parcours.html#ch8">Chapitre 8 : Allons faire un tour !</a> <small>(Moteur DC)</small></li><li><a href="../parcours.html#ch10">Chapitre 10 : Mastermind</a> <small>(RGB Bit)</small></li></ul></div>
+</div>
+<h3>Attendus</h3>
+<ul>
+<li>L'élève décrit le besoin et la fonction de l'objet avec ses mots.</li>
+<li>Il identifie, pour chaque composant, s'il acquiert, traite, communique ou agit.</li>
+<li>Il produit un programme qui fonctionne et sait en expliquer chaque partie.</li>
+<li>Il teste, repère un dysfonctionnement et propose une correction.</li>
+<li>Il présente l'objet à un public non spécialiste.</li>
+</ul>
+<h3>Points de vigilance</h3>
+<ul class="warn"><li>Bon support pour parler du parallélisme : quatre boucles « toujours » tournent en même temps.</li><li>Les seuils 400 et 850 dépendent du potentiomètre : les faire retrouver par la mesure plutôt que les donner.</li><li>Le moteur doit freiner (« brake ») et pas seulement s&#x27;arrêter, sinon la roue continue sur sa lancée.</li></ul>
+<h3>Différencier</h3>
+<div class="cols2">
+<div class="soft-box"><b>Pour aider</b><p>Donner le programme d'origine à ouvrir dans MakeCode et faire annoter chaque bloc, plutôt que de partir d'une page blanche.</p></div>
+<div class="soft-box"><b>Pour aller plus loin</b><p>Faire réaliser un des défis bonus, ou demander une version en Python dans MakeCode.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="box notes">
+<h2>Mes notes sur ce projet</h2>
+<p class="small">Enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p>
+<textarea id="notes" data-key="roue-fortune" rows="5" placeholder="Matériel à commander, groupe d'élèves, idées d'amélioration…"></textarea>
+<div class="btns"><span class="saved" id="saved"></span><button type="button" class="btn alt small" id="clearNotes">Effacer mes notes</button></div>
+</div>
+</section>
+
+<nav class="wrap pager" aria-label="Projets précédent et suivant">
+<a href="lavage-mains.html">← 🧼 Lavage automatique des mains</a>
+<a href="arrosage-plantes.html">🌱 Arrosage automatique des plantes →</a>
+</nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p><a href="../../index.html">← Toutes les formations Bruxelles</a></p>
+<p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

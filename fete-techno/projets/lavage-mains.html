@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lavage automatique des mains · Fête de la techno</title>
+<meta name="description" content="Approche les mains : l&#x27;eau coule, la musique dure 20 secondes, puis le séchoir démarre.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="lavage-mains" style="--c:#0D9488">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Fête de la techno</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../projets.html" class="on">Les 6 projets</a><a href="../edubit.html">La carte EDU:BIT</a><a href="../parcours.html">Parcours du livre</a><a href="../demarrer.html">Démarrer</a><a href="../organiser.html">Organiser la fête</a></nav>
+</div></header>
+<main id="main">
+
+<section class="phead" style="--c:#0D9488"><div class="wrap">
+<p class="crumb"><a href="../projets.html">Les projets</a> › Projet 3</p>
+<div class="k">Projet 3 · Intermédiaire · 4 séances</div>
+<h1>🧼 Lavage automatique des mains</h1>
+<p class="lead">Approche les mains : l&#x27;eau coule, la musique dure 20 secondes, puis le séchoir démarre.</p>
+<div class="chips"><span class="chip m-ir">IR Bit</span><span class="chip m-servo">Servomoteur (S1 à S3)</span><span class="chip m-dc">Moteur DC (M1, M2)</span><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+</div></section>
+
+<section class="wrap sec">
+<div class="split v">
+<div><div class="yt" data-id="axh7ghxWBoY" style="background-image:url(https://i.ytimg.com/vi/axh7ghxWBoY/hqdefault.jpg)"><button type="button" aria-label="Lire la vidéo : Lavage automatique des mains"><span>▶</span></button></div><p class="cap">Le prototype en fonctionnement.</p></div>
+<div class="box">
+<h2>Le besoin</h2><p>Se laver les mains assez longtemps, sans toucher le robinet, et les sécher : un enjeu d&#x27;hygiène à l&#x27;école.</p>
+<h3>Le programme</h3>
+<p>Le programme complet est partagé sur MakeCode. Tu peux l'ouvrir, le tester dans le simulateur et le modifier.</p>
+<div class="btns"><a class="btn" href="https://makecode.microbit.org/_1PC25o977i1c" target="_blank" rel="noopener">Ouvrir dans MakeCode ↗</a>
+<button type="button" class="btn alt" data-sim="_1PC25o977i1c">Voir le simulateur</button></div>
+<div class="sim" hidden></div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<h2>Comment ça marche : la chaîne d'information</h2>
+<div class="fns"><div class="fn f0"><b>Acquérir</b><p>Le capteur IR détecte les mains sous le robinet.</p></div><div class="fn f1"><b>Traiter</b><p>La carte enchaîne trois phases : lavage 20 s, séchage 20 s, retour au repos.</p></div><div class="fn f2"><b>Communiquer</b><p>Rouge = repos ; vert + compte à rebours + musique = lavage ; jaune + « drying » = séchage.</p></div><div class="fn f3"><b>Agir</b><p>Le servo ouvre le robinet ; le moteur DC fait tourner le ventilateur de séchage.</p></div></div>
+</section>
+
+<section class="wrap sec">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="eleve">Fiche élève</button>
+<button role="tab" aria-selected="false" data-tab="prof">Fiche professeur</button>
+<button type="button" class="print" onclick="window.print()">Imprimer</button>
+</div>
+
+<div class="panel" data-panel="eleve">
+<div class="sheet">
+<div class="sheet-h"><div><small>Fiche élève · Projet 3</small><h2>Lavage automatique des mains</h2></div><div class="name">Nom : ……………………… Classe : ………</div></div>
+<div class="mission"><b>Ta mission</b><p>Se laver les mains assez longtemps, sans toucher le robinet, et les sécher : un enjeu d&#x27;hygiène à l&#x27;école. Construis et programme un prototype qui répond à ce besoin, puis présente-le le jour de la fête.</p></div>
+<h3>Matériel</h3><div class="chips"><span class="chip m-ir">IR Bit</span><span class="chip m-servo">Servomoteur (S1 à S3)</span><span class="chip m-dc">Moteur DC (M1, M2)</span><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+<h3>Étapes</h3>
+<ol class="check" data-key="lavage-mains"><li><label><input type="checkbox"> <span>Écris le scénario complet en français : que se passe-t-il, dans quel ordre, combien de temps ?</span></label></li><li><label><input type="checkbox"> <span>Programme l&#x27;ouverture du robinet quand une main est détectée.</span></label></li><li><label><input type="checkbox"> <span>Ajoute le compte à rebours de 20 secondes avec une variable.</span></label></li><li><label><input type="checkbox"> <span>Ajoute la phase de séchage avec le moteur.</span></label></li><li><label><input type="checkbox"> <span>Ajoute les couleurs du feu et la musique pour guider l&#x27;utilisateur.</span></label></li><li><label><input type="checkbox"> <span>Construis la maquette : robinet, bac, ventilateur.</span></label></li></ol>
+<h3>Ce que fait le programme, en français</h3>
+<ol class="algo"><li>Au démarrage : feu rouge, robinet fermé (servo à 0°), compteur à 20.</li><li>Quand l&#x27;IR détecte des mains : attendre 0,5 s, ouvrir le robinet (servo à 90°), passer au vert, jouer une mélodie.</li><li>Répéter 20 fois : enlever 1 au compteur, attendre 1 s, afficher le compteur (compte à rebours de 20 s).</li><li>Arrêter la musique, remettre le compteur à 20, passer au jaune, fermer le robinet.</li><li>Faire tourner le ventilateur (moteur M1) 20 s en affichant « drying », puis l&#x27;arrêter.</li><li>Repasser au rouge et jouer une mélodie de fin.</li></ol>
+<h3>Défis bonus</h3>
+<ul class="bonus"><li>Régler la durée de lavage avec le Potentio Bit.</li><li>Compter le nombre de lavages de la journée.</li><li>Arrêter le séchage plus tôt si les mains sont retirées.</li></ul>
+<div class="selfcheck"><b>Avant de dire « j'ai fini »</b>
+<ul><li>Mon prototype fonctionne trois fois de suite sans aide.</li><li>Je sais expliquer ce que détecte le capteur et ce que fait l'actionneur.</li><li>J'ai enregistré mon programme (fichier .hex ou lien MakeCode).</li><li>Je peux présenter mon projet en 2 minutes.</li></ul></div>
+</div>
+</div>
+
+<div class="panel" data-panel="prof" hidden>
+<div class="sheet prof">
+<div class="sheet-h"><div><small>Fiche professeur · Projet 3</small><h2>Lavage automatique des mains</h2></div><div class="name">Intermédiaire · 4 séances</div></div>
+<div class="cols2">
+<div><h3>Notions travaillées</h3><ul><li>Séquence d&#x27;actions</li><li>Boucle « répéter n fois »</li><li>Variable compteur (compte à rebours)</li><li>Moteur DC : sens et vitesse</li><li>Servomoteur : position</li></ul></div>
+<div><h3>Pour s'y préparer : chapitres du livre</h3><ul><li><a href="../parcours.html#ch3">Chapitre 3 : Un peu de musique</a> <small>(Music Bit)</small></li><li><a href="../parcours.html#ch4">Chapitre 4 : Dessinez, c&#x27;est gagné</a> <small>(Traffic Light Bit)</small></li><li><a href="../parcours.html#ch5">Chapitre 5 : Dé numérique… roule !</a> <small>(IR Bit)</small></li><li><a href="../parcours.html#ch8">Chapitre 8 : Allons faire un tour !</a> <small>(Moteur DC)</small></li><li><a href="../parcours.html#ch9">Chapitre 9 : Tir au but… goal !</a> <small>(Servomoteur)</small></li></ul></div>
+</div>
+<h3>Attendus</h3>
+<ul>
+<li>L'élève décrit le besoin et la fonction de l'objet avec ses mots.</li>
+<li>Il identifie, pour chaque composant, s'il acquiert, traite, communique ou agit.</li>
+<li>Il produit un programme qui fonctionne et sait en expliquer chaque partie.</li>
+<li>Il teste, repère un dysfonctionnement et propose une correction.</li>
+<li>Il présente l'objet à un public non spécialiste.</li>
+</ul>
+<h3>Points de vigilance</h3>
+<ul class="warn"><li>Pour fermer le robinet, le programme d&#x27;origine envoie le servo à −90°, hors de sa plage (0° à 180°). Faire corriger en 0° : excellente occasion de lire la documentation d&#x27;un composant.</li><li>Pendant les 40 s du cycle, la carte ne réagit à rien d&#x27;autre : faire remarquer ce fonctionnement « bloquant ».</li><li>Un moteur DC tire beaucoup de courant : utiliser les piles ou l&#x27;alimentation de l&#x27;EDU:BIT, pas seulement l&#x27;USB.</li></ul>
+<h3>Différencier</h3>
+<div class="cols2">
+<div class="soft-box"><b>Pour aider</b><p>Donner le programme d'origine à ouvrir dans MakeCode et faire annoter chaque bloc, plutôt que de partir d'une page blanche.</p></div>
+<div class="soft-box"><b>Pour aller plus loin</b><p>Faire réaliser un des défis bonus, ou demander une version en Python dans MakeCode.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="box notes">
+<h2>Mes notes sur ce projet</h2>
+<p class="small">Enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p>
+<textarea id="notes" data-key="lavage-mains" rows="5" placeholder="Matériel à commander, groupe d'élèves, idées d'amélioration…"></textarea>
+<div class="btns"><span class="saved" id="saved"></span><button type="button" class="btn alt small" id="clearNotes">Effacer mes notes</button></div>
+</div>
+</section>
+
+<nav class="wrap pager" aria-label="Projets précédent et suivant">
+<a href="remplissage-eau.html">← 💧 Capteur de remplissage d&#x27;eau</a>
+<a href="roue-fortune.html">🎡 La roue de la fortune →</a>
+</nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p><a href="../../index.html">← Toutes les formations Bruxelles</a></p>
+<p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

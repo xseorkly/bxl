@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apprendre les tables d&#x27;addition · Fête de la techno</title>
+<meta name="description" content="Un jeu de calcul mental : incline pour une question, compose ta réponse, secoue pour voir ton score.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="tables-addition" style="--c:#DB2777">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Fête de la techno</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../projets.html" class="on">Les 6 projets</a><a href="../edubit.html">La carte EDU:BIT</a><a href="../parcours.html">Parcours du livre</a><a href="../demarrer.html">Démarrer</a><a href="../organiser.html">Organiser la fête</a></nav>
+</div></header>
+<main id="main">
+
+<section class="phead" style="--c:#DB2777"><div class="wrap">
+<p class="crumb"><a href="../projets.html">Les projets</a> › Projet 6</p>
+<div class="k">Projet 6 · Intermédiaire · 3 à 4 séances</div>
+<h1>➕ Apprendre les tables d&#x27;addition</h1>
+<p class="lead">Un jeu de calcul mental : incline pour une question, compose ta réponse, secoue pour voir ton score.</p>
+<div class="chips"><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-rgb">RGB Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+</div></section>
+
+<section class="wrap sec">
+<div class="split v">
+<div><div class="yt" data-id="NmlQj-Yh5qM" style="background-image:url(https://i.ytimg.com/vi/NmlQj-Yh5qM/hqdefault.jpg)"><button type="button" aria-label="Lire la vidéo : Apprendre les tables d&#x27;addition"><span>▶</span></button></div><p class="cap">Le prototype en fonctionnement.</p></div>
+<div class="box">
+<h2>Le besoin</h2><p>S&#x27;entraîner au calcul mental (additions et soustractions) de façon ludique, seul ou en défi entre élèves.</p>
+<h3>Le programme</h3>
+<p>Le programme complet est partagé sur MakeCode. Tu peux l'ouvrir, le tester dans le simulateur et le modifier.</p>
+<div class="btns"><a class="btn" href="https://makecode.microbit.org/_cz3im3WJH1Y9" target="_blank" rel="noopener">Ouvrir dans MakeCode ↗</a>
+<button type="button" class="btn alt" data-sim="_cz3im3WJH1Y9">Voir le simulateur</button></div>
+<div class="sim" hidden></div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<h2>Comment ça marche : la chaîne d'information</h2>
+<div class="fns"><div class="fn f0"><b>Acquérir</b><p>Boutons A (dizaines) et B (unités), A+B pour valider, inclinaison à gauche, secousse.</p></div><div class="fn f1"><b>Traiter</b><p>Tirage d&#x27;une addition ou d&#x27;une soustraction (jamais négative), vérification de la réponse, score.</p></div><div class="fn f2"><b>Communiquer</b><p>Compte à rebours 3-2-1 sur les feux ; coche + vert si juste ; croix + rouge + bonne réponse si faux ; « GAME OVER » et score.</p></div><div class="fn f3"><b>Agir</b><p>Aucun actionneur : tout passe par l&#x27;affichage, la lumière et le son.</p></div></div>
+</section>
+
+<section class="wrap sec">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="eleve">Fiche élève</button>
+<button role="tab" aria-selected="false" data-tab="prof">Fiche professeur</button>
+<button type="button" class="print" onclick="window.print()">Imprimer</button>
+</div>
+
+<div class="panel" data-panel="eleve">
+<div class="sheet">
+<div class="sheet-h"><div><small>Fiche élève · Projet 6</small><h2>Apprendre les tables d&#x27;addition</h2></div><div class="name">Nom : ……………………… Classe : ………</div></div>
+<div class="mission"><b>Ta mission</b><p>S&#x27;entraîner au calcul mental (additions et soustractions) de façon ludique, seul ou en défi entre élèves. Construis et programme un prototype qui répond à ce besoin, puis présente-le le jour de la fête.</p></div>
+<h3>Matériel</h3><div class="chips"><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-rgb">RGB Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+<h3>Étapes</h3>
+<ol class="check" data-key="tables-addition"><li><label><input type="checkbox"> <span>Écris le déroulement d&#x27;une partie comme une bande dessinée.</span></label></li><li><label><input type="checkbox"> <span>Programme le tirage d&#x27;une addition quand on incline la carte.</span></label></li><li><label><input type="checkbox"> <span>Programme la saisie de la réponse avec A (dizaines) et B (unités).</span></label></li><li><label><input type="checkbox"> <span>Programme la vérification avec A+B et le score.</span></label></li><li><label><input type="checkbox"> <span>Ajoute les soustractions (sans résultat négatif).</span></label></li><li><label><input type="checkbox"> <span>Ajoute le compte à rebours de départ et l&#x27;écran de fin.</span></label></li></ol>
+<h3>Ce que fait le programme, en français</h3>
+<ol class="algo"><li>Au démarrage : compte à rebours 3 (rouge), 2 (jaune), 1 (vert) avec un bip, puis tout s&#x27;éteint.</li><li>Incliner à gauche : tirer une addition (1 à 49 + 1 à 50) ou une soustraction (le plus grand nombre en premier) et la faire défiler.</li><li>Bouton A : +1 aux dizaines ; bouton B : +1 aux unités (retour à 0 après 9).</li><li>A+B : valider. Réponse = dizaines × 10 + unités. Juste : coche, vert, +1 au score. Faux : croix, rouge, affichage de la bonne réponse.</li><li>Secouer : fin de partie, LEDs RVB vertes, « GAME OVER », affichage du score.</li></ol>
+<h3>Défis bonus</h3>
+<ul class="bonus"><li>Ajouter la minuterie de 2 minutes prévue dans les commentaires du programme mais jamais codée.</li><li>Proposer un niveau « tables de multiplication ».</li><li>Duel : deux cartes, la question part par radio, le premier qui répond juste gagne.</li></ul>
+<div class="selfcheck"><b>Avant de dire « j'ai fini »</b>
+<ul><li>Mon prototype fonctionne trois fois de suite sans aide.</li><li>Je sais expliquer ce que détecte le capteur et ce que fait l'actionneur.</li><li>J'ai enregistré mon programme (fichier .hex ou lien MakeCode).</li><li>Je peux présenter mon projet en 2 minutes.</li></ul></div>
+</div>
+</div>
+
+<div class="panel" data-panel="prof" hidden>
+<div class="sheet prof">
+<div class="sheet-h"><div><small>Fiche professeur · Projet 6</small><h2>Apprendre les tables d&#x27;addition</h2></div><div class="name">Intermédiaire · 3 à 4 séances</div></div>
+<div class="cols2">
+<div><h3>Notions travaillées</h3><ul><li>Variables (dizaines, unités, score, mode)</li><li>Nombre aléatoire</li><li>Conditions et comparaison</li><li>Gestes de l&#x27;accéléromètre</li><li>Mode de fonctionnement (machine à états)</li></ul></div>
+<div><h3>Pour s'y préparer : chapitres du livre</h3><ul><li><a href="../parcours.html#ch2">Chapitre 2 : Pierre, Papier, Ciseaux !</a> <small>(Button Bit)</small></li><li><a href="../parcours.html#ch3">Chapitre 3 : Un peu de musique</a> <small>(Music Bit)</small></li><li><a href="../parcours.html#ch4">Chapitre 4 : Dessinez, c&#x27;est gagné</a> <small>(Traffic Light Bit)</small></li></ul></div>
+</div>
+<h3>Attendus</h3>
+<ul>
+<li>L'élève décrit le besoin et la fonction de l'objet avec ses mots.</li>
+<li>Il identifie, pour chaque composant, s'il acquiert, traite, communique ou agit.</li>
+<li>Il produit un programme qui fonctionne et sait en expliquer chaque partie.</li>
+<li>Il teste, repère un dysfonctionnement et propose une correction.</li>
+<li>Il présente l'objet à un public non spécialiste.</li>
+</ul>
+<h3>Points de vigilance</h3>
+<ul class="warn"><li>Projet idéal pour un pont avec les mathématiques (décomposition dizaines / unités, calcul mental).</li><li>La variable « mode » est la notion la plus difficile : la faire dessiner sous forme d&#x27;états et de flèches avant de coder.</li><li>Ce projet n&#x27;utilise que la carte micro:bit et les LEDs : il peut se faire sans EDU:BIT en simplifiant l&#x27;affichage.</li></ul>
+<h3>Différencier</h3>
+<div class="cols2">
+<div class="soft-box"><b>Pour aider</b><p>Donner le programme d'origine à ouvrir dans MakeCode et faire annoter chaque bloc, plutôt que de partir d'une page blanche.</p></div>
+<div class="soft-box"><b>Pour aller plus loin</b><p>Faire réaliser un des défis bonus, ou demander une version en Python dans MakeCode.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="box notes">
+<h2>Mes notes sur ce projet</h2>
+<p class="small">Enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p>
+<textarea id="notes" data-key="tables-addition" rows="5" placeholder="Matériel à commander, groupe d'élèves, idées d'amélioration…"></textarea>
+<div class="btns"><span class="saved" id="saved"></span><button type="button" class="btn alt small" id="clearNotes">Effacer mes notes</button></div>
+</div>
+</section>
+
+<nav class="wrap pager" aria-label="Projets précédent et suivant">
+<a href="arrosage-plantes.html">← 🌱 Arrosage automatique des plantes</a>
+<span></span>
+</nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p><a href="../../index.html">← Toutes les formations Bruxelles</a></p>
+<p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

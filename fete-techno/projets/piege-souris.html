@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piège à souris · Fête de la techno</title>
+<meta name="description" content="Capturer une souris sans la blesser : la trappe se ferme dès qu&#x27;elle entre.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="piege-souris" style="--c:#E8590C">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Fête de la techno</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../projets.html" class="on">Les 6 projets</a><a href="../edubit.html">La carte EDU:BIT</a><a href="../parcours.html">Parcours du livre</a><a href="../demarrer.html">Démarrer</a><a href="../organiser.html">Organiser la fête</a></nav>
+</div></header>
+<main id="main">
+
+<section class="phead" style="--c:#E8590C"><div class="wrap">
+<p class="crumb"><a href="../projets.html">Les projets</a> › Projet 1</p>
+<div class="k">Projet 1 · Découverte · 3 à 4 séances</div>
+<h1>🐭 Piège à souris</h1>
+<p class="lead">Capturer une souris sans la blesser : la trappe se ferme dès qu&#x27;elle entre.</p>
+<div class="chips"><span class="chip m-ir">IR Bit</span><span class="chip m-servo">Servomoteur (S1 à S3)</span><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-button">Button Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+</div></section>
+
+<section class="wrap sec">
+<div class="split v">
+<div><div class="yt" data-id="lLRt74XLpYE" style="background-image:url(https://i.ytimg.com/vi/lLRt74XLpYE/hqdefault.jpg)"><button type="button" aria-label="Lire la vidéo : Piège à souris"><span>▶</span></button></div><p class="cap">Le prototype en fonctionnement.</p></div>
+<div class="box">
+<h2>Le besoin</h2><p>Dans une réserve ou une cantine, on veut attraper une souris vivante pour la relâcher dehors, sans poison ni piège qui blesse.</p>
+<h3>Le programme</h3>
+<p>Le programme complet est partagé sur MakeCode. Tu peux l'ouvrir, le tester dans le simulateur et le modifier.</p>
+<div class="btns"><a class="btn" href="https://makecode.microbit.org/S39629-74264-13411-77721" target="_blank" rel="noopener">Ouvrir dans MakeCode ↗</a>
+<button type="button" class="btn alt" data-sim="S39629-74264-13411-77721">Voir le simulateur</button></div>
+<div class="sim" hidden></div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<h2>Comment ça marche : la chaîne d'information</h2>
+<div class="fns"><div class="fn f0"><b>Acquérir</b><p>Le capteur IR détecte la souris qui entre dans la boîte.</p></div><div class="fn f1"><b>Traiter</b><p>La carte attend une demi-seconde (la souris est bien entrée), puis décide de fermer.</p></div><div class="fn f2"><b>Communiquer</b><p>Feu rouge = piège armé ; feu vert + smiley = souris capturée ; un bip au moment de la détection.</p></div><div class="fn f3"><b>Agir</b><p>Le servomoteur pivote de 0° à 90° et ferme la trappe.</p></div></div>
+</section>
+
+<section class="wrap sec">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="eleve">Fiche élève</button>
+<button role="tab" aria-selected="false" data-tab="prof">Fiche professeur</button>
+<button type="button" class="print" onclick="window.print()">Imprimer</button>
+</div>
+
+<div class="panel" data-panel="eleve">
+<div class="sheet">
+<div class="sheet-h"><div><small>Fiche élève · Projet 1</small><h2>Piège à souris</h2></div><div class="name">Nom : ……………………… Classe : ………</div></div>
+<div class="mission"><b>Ta mission</b><p>Dans une réserve ou une cantine, on veut attraper une souris vivante pour la relâcher dehors, sans poison ni piège qui blesse. Construis et programme un prototype qui répond à ce besoin, puis présente-le le jour de la fête.</p></div>
+<h3>Matériel</h3><div class="chips"><span class="chip m-ir">IR Bit</span><span class="chip m-servo">Servomoteur (S1 à S3)</span><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-button">Button Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+<h3>Étapes</h3>
+<ol class="check" data-key="piege-souris"><li><label><input type="checkbox"> <span>Dessine le piège : où se place le capteur IR ? Où est la trappe ?</span></label></li><li><label><input type="checkbox"> <span>Programme le feu rouge et la trappe ouverte au démarrage. Teste.</span></label></li><li><label><input type="checkbox"> <span>Ajoute la détection : quand ta main passe devant le capteur, la trappe se ferme.</span></label></li><li><label><input type="checkbox"> <span>Règle la pause : la trappe doit se fermer quand la « souris » est entièrement entrée.</span></label></li><li><label><input type="checkbox"> <span>Ajoute le bouton de réarmement, puis le son et les icônes.</span></label></li><li><label><input type="checkbox"> <span>Construis la boîte (carton, bois) et fixe le servo sur la trappe.</span></label></li></ol>
+<h3>Ce que fait le programme, en français</h3>
+<ol class="algo"><li>Au démarrage : trappe ouverte (servo à 0°), feu rouge allumé, icône « oui ».</li><li>Quand le capteur IR détecte quelque chose : bip sonore.</li><li>En boucle : si le capteur IR est déclenché, attendre 0,5 s, fermer la trappe (servo à 90°), passer au vert, afficher un smiley.</li><li>Bouton A : réarmer le piège (trappe ouverte, feu rouge).</li></ol>
+<h3>Défis bonus</h3>
+<ul class="bonus"><li>Compter le nombre de captures et l&#x27;afficher avec le bouton B.</li><li>Prévenir à distance : envoyer un message radio à une 2e carte quand le piège se ferme.</li><li>Ajouter un appât lumineux avec le RGB Bit.</li></ul>
+<div class="selfcheck"><b>Avant de dire « j'ai fini »</b>
+<ul><li>Mon prototype fonctionne trois fois de suite sans aide.</li><li>Je sais expliquer ce que détecte le capteur et ce que fait l'actionneur.</li><li>J'ai enregistré mon programme (fichier .hex ou lien MakeCode).</li><li>Je peux présenter mon projet en 2 minutes.</li></ul></div>
+</div>
+</div>
+
+<div class="panel" data-panel="prof" hidden>
+<div class="sheet prof">
+<div class="sheet-h"><div><small>Fiche professeur · Projet 1</small><h2>Piège à souris</h2></div><div class="name">Découverte · 3 à 4 séances</div></div>
+<div class="cols2">
+<div><h3>Notions travaillées</h3><ul><li>Événement déclenché par un capteur</li><li>Capteur logique (tout ou rien)</li><li>Temporisation (pause)</li><li>Position d&#x27;un servomoteur</li><li>Retour à l&#x27;état initial (réarmement)</li></ul></div>
+<div><h3>Pour s'y préparer : chapitres du livre</h3><ul><li><a href="../parcours.html#ch1">Chapitre 1 : Bonjour, monde !</a> <small>(Matrice de LEDs)</small></li><li><a href="../parcours.html#ch4">Chapitre 4 : Dessinez, c&#x27;est gagné</a> <small>(Traffic Light Bit)</small></li><li><a href="../parcours.html#ch5">Chapitre 5 : Dé numérique… roule !</a> <small>(IR Bit)</small></li><li><a href="../parcours.html#ch9">Chapitre 9 : Tir au but… goal !</a> <small>(Servomoteur)</small></li></ul></div>
+</div>
+<h3>Attendus</h3>
+<ul>
+<li>L'élève décrit le besoin et la fonction de l'objet avec ses mots.</li>
+<li>Il identifie, pour chaque composant, s'il acquiert, traite, communique ou agit.</li>
+<li>Il produit un programme qui fonctionne et sait en expliquer chaque partie.</li>
+<li>Il teste, repère un dysfonctionnement et propose une correction.</li>
+<li>Il présente l'objet à un public non spécialiste.</li>
+</ul>
+<h3>Points de vigilance</h3>
+<ul class="warn"><li>Régler la distance de détection de l&#x27;IR Bit (petit potentiomètre au dos) avant de chercher une erreur dans le programme.</li><li>Le servo doit être solidement fixé : si la trappe est lourde, il « broute » et n&#x27;atteint pas 90°.</li><li>Le même déclenchement est traité deux fois (événement + boucle) : c&#x27;est un bon support pour faire chercher aux élèves pourquoi le bip et la fermeture ne sont pas au même endroit du programme.</li></ul>
+<h3>Différencier</h3>
+<div class="cols2">
+<div class="soft-box"><b>Pour aider</b><p>Donner le programme d'origine à ouvrir dans MakeCode et faire annoter chaque bloc, plutôt que de partir d'une page blanche.</p></div>
+<div class="soft-box"><b>Pour aller plus loin</b><p>Faire réaliser un des défis bonus, ou demander une version en Python dans MakeCode.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="box notes">
+<h2>Mes notes sur ce projet</h2>
+<p class="small">Enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p>
+<textarea id="notes" data-key="piege-souris" rows="5" placeholder="Matériel à commander, groupe d'élèves, idées d'amélioration…"></textarea>
+<div class="btns"><span class="saved" id="saved"></span><button type="button" class="btn alt small" id="clearNotes">Effacer mes notes</button></div>
+</div>
+</section>
+
+<nav class="wrap pager" aria-label="Projets précédent et suivant">
+<span></span>
+<a href="remplissage-eau.html">💧 Capteur de remplissage d&#x27;eau →</a>
+</nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p><a href="../../index.html">← Toutes les formations Bruxelles</a></p>
+<p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

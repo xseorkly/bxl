@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capteur de remplissage d&#x27;eau · Fête de la techno</title>
+<meta name="description" content="Le réservoir se remplit seul et s&#x27;arrête avant de déborder, alarme à l&#x27;appui.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-page="remplissage-eau" style="--c:#2563EB">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="logo" aria-hidden="true"></span>Fête de la techno</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../projets.html" class="on">Les 6 projets</a><a href="../edubit.html">La carte EDU:BIT</a><a href="../parcours.html">Parcours du livre</a><a href="../demarrer.html">Démarrer</a><a href="../organiser.html">Organiser la fête</a></nav>
+</div></header>
+<main id="main">
+
+<section class="phead" style="--c:#2563EB"><div class="wrap">
+<p class="crumb"><a href="../projets.html">Les projets</a> › Projet 2</p>
+<div class="k">Projet 2 · Intermédiaire · 3 à 4 séances</div>
+<h1>💧 Capteur de remplissage d&#x27;eau</h1>
+<p class="lead">Le réservoir se remplit seul et s&#x27;arrête avant de déborder, alarme à l&#x27;appui.</p>
+<div class="chips"><span class="chip m-ir">IR Bit</span><span class="chip m-servo">Servomoteur (S1 à S3)</span><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-rgb">RGB Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+</div></section>
+
+<section class="wrap sec">
+<div class="split v">
+<div><div class="yt" data-id="4db1rxknnxQ" style="background-image:url(https://i.ytimg.com/vi/4db1rxknnxQ/hqdefault.jpg)"><button type="button" aria-label="Lire la vidéo : Capteur de remplissage d&#x27;eau"><span>▶</span></button></div><p class="cap">Le prototype en fonctionnement.</p></div>
+<div class="box">
+<h2>Le besoin</h2><p>Une cuve (abreuvoir, récupérateur d&#x27;eau de pluie, aquarium) doit se remplir sans surveillance et ne jamais déborder.</p>
+<h3>Le programme</h3>
+<p>Le programme complet est partagé sur MakeCode. Tu peux l'ouvrir, le tester dans le simulateur et le modifier.</p>
+<div class="btns"><a class="btn" href="https://makecode.microbit.org/S92482-82251-11681-21177" target="_blank" rel="noopener">Ouvrir dans MakeCode ↗</a>
+<button type="button" class="btn alt" data-sim="S92482-82251-11681-21177">Voir le simulateur</button></div>
+<div class="sim" hidden></div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<h2>Comment ça marche : la chaîne d'information</h2>
+<div class="fns"><div class="fn f0"><b>Acquérir</b><p>Le capteur IR repère le niveau haut (un flotteur qui monte devant lui).</p></div><div class="fn f1"><b>Traiter</b><p>Niveau haut atteint ? On ferme. Niveau redescendu ? On rouvre.</p></div><div class="fn f2"><b>Communiquer</b><p>Vert + smiley = remplissage en cours ; rouge + arc-en-ciel + damier + bip aigu = cuve pleine.</p></div><div class="fn f3"><b>Agir</b><p>Le servomoteur ouvre la vanne (180°) ou la ferme (0°).</p></div></div>
+</section>
+
+<section class="wrap sec">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="eleve">Fiche élève</button>
+<button role="tab" aria-selected="false" data-tab="prof">Fiche professeur</button>
+<button type="button" class="print" onclick="window.print()">Imprimer</button>
+</div>
+
+<div class="panel" data-panel="eleve">
+<div class="sheet">
+<div class="sheet-h"><div><small>Fiche élève · Projet 2</small><h2>Capteur de remplissage d&#x27;eau</h2></div><div class="name">Nom : ……………………… Classe : ………</div></div>
+<div class="mission"><b>Ta mission</b><p>Une cuve (abreuvoir, récupérateur d&#x27;eau de pluie, aquarium) doit se remplir sans surveillance et ne jamais déborder. Construis et programme un prototype qui répond à ce besoin, puis présente-le le jour de la fête.</p></div>
+<h3>Matériel</h3><div class="chips"><span class="chip m-ir">IR Bit</span><span class="chip m-servo">Servomoteur (S1 à S3)</span><span class="chip m-traffic">Traffic Light Bit</span><span class="chip m-rgb">RGB Bit</span><span class="chip m-music">Music Bit</span><span class="chip m-microbit">Carte micro:bit</span></div>
+<h3>Étapes</h3>
+<ol class="check" data-key="remplissage-eau"><li><label><input type="checkbox"> <span>Explique avec un schéma comment l&#x27;eau arrive dans la cuve et où se trouve la vanne.</span></label></li><li><label><input type="checkbox"> <span>Fabrique un flotteur (bouchon, polystyrène) qui monte devant le capteur IR.</span></label></li><li><label><input type="checkbox"> <span>Programme l&#x27;état « remplissage » au démarrage.</span></label></li><li><label><input type="checkbox"> <span>Programme la fermeture quand le flotteur est détecté. Teste à sec avec ta main.</span></label></li><li><label><input type="checkbox"> <span>Programme la réouverture quand le niveau redescend.</span></label></li><li><label><input type="checkbox"> <span>Ajoute l&#x27;alarme visuelle et sonore, puis teste avec de l&#x27;eau.</span></label></li></ol>
+<h3>Ce que fait le programme, en français</h3>
+<ol class="algo"><li>Au démarrage : message « Hello! », vanne ouverte (servo à 180°), feu vert.</li><li>En boucle : si l&#x27;IR détecte le niveau haut, fermer la vanne (servo à 0°), passer au rouge, LEDs arc-en-ciel, icône damier, bip aigu.</li><li>Quand l&#x27;IR ne détecte plus rien (le niveau a baissé) : rouvrir la vanne, repasser au vert, smiley.</li></ol>
+<h3>Défis bonus</h3>
+<ul class="bonus"><li>Éviter que la vanne s&#x27;ouvre et se ferme sans arrêt : ajouter une attente avant de rouvrir.</li><li>Compter le nombre de remplissages dans la journée.</li><li>Remplacer l&#x27;IR par un capteur d&#x27;humidité sur la broche P0 et comparer.</li></ul>
+<div class="selfcheck"><b>Avant de dire « j'ai fini »</b>
+<ul><li>Mon prototype fonctionne trois fois de suite sans aide.</li><li>Je sais expliquer ce que détecte le capteur et ce que fait l'actionneur.</li><li>J'ai enregistré mon programme (fichier .hex ou lien MakeCode).</li><li>Je peux présenter mon projet en 2 minutes.</li></ul></div>
+</div>
+</div>
+
+<div class="panel" data-panel="prof" hidden>
+<div class="sheet prof">
+<div class="sheet-h"><div><small>Fiche professeur · Projet 2</small><h2>Capteur de remplissage d&#x27;eau</h2></div><div class="name">Intermédiaire · 3 à 4 séances</div></div>
+<div class="cols2">
+<div><h3>Notions travaillées</h3><ul><li>Capteur logique et seuil</li><li>Les deux fronts d&#x27;un signal (apparition / disparition)</li><li>Boucle de régulation tout ou rien</li><li>Signalisation d&#x27;un état</li></ul></div>
+<div><h3>Pour s'y préparer : chapitres du livre</h3><ul><li><a href="../parcours.html#ch4">Chapitre 4 : Dessinez, c&#x27;est gagné</a> <small>(Traffic Light Bit)</small></li><li><a href="../parcours.html#ch5">Chapitre 5 : Dé numérique… roule !</a> <small>(IR Bit)</small></li><li><a href="../parcours.html#ch9">Chapitre 9 : Tir au but… goal !</a> <small>(Servomoteur)</small></li><li><a href="../parcours.html#ch10">Chapitre 10 : Mastermind</a> <small>(RGB Bit)</small></li></ul></div>
+</div>
+<h3>Attendus</h3>
+<ul>
+<li>L'élève décrit le besoin et la fonction de l'objet avec ses mots.</li>
+<li>Il identifie, pour chaque composant, s'il acquiert, traite, communique ou agit.</li>
+<li>Il produit un programme qui fonctionne et sait en expliquer chaque partie.</li>
+<li>Il teste, repère un dysfonctionnement et propose une correction.</li>
+<li>Il présente l'objet à un public non spécialiste.</li>
+</ul>
+<h3>Points de vigilance</h3>
+<ul class="warn"><li>L&#x27;infrarouge voit mal l&#x27;eau transparente : un flotteur opaque rend la détection fiable.</li><li>Le bip est rejoué à chaque tour de boucle tant que la cuve est pleine : c&#x27;est voulu pour l&#x27;alarme, mais on peut demander aux élèves de le faire sonner une seule fois.</li><li>Électronique et eau : la carte reste hors de la zone humide, la vanne est simulée par un clapet si besoin.</li></ul>
+<h3>Différencier</h3>
+<div class="cols2">
+<div class="soft-box"><b>Pour aider</b><p>Donner le programme d'origine à ouvrir dans MakeCode et faire annoter chaque bloc, plutôt que de partir d'une page blanche.</p></div>
+<div class="soft-box"><b>Pour aller plus loin</b><p>Faire réaliser un des défis bonus, ou demander une version en Python dans MakeCode.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="box notes">
+<h2>Mes notes sur ce projet</h2>
+<p class="small">Enregistrées uniquement dans ce navigateur. Rien n'est envoyé.</p>
+<textarea id="notes" data-key="remplissage-eau" rows="5" placeholder="Matériel à commander, groupe d'élèves, idées d'amélioration…"></textarea>
+<div class="btns"><span class="saved" id="saved"></span><button type="button" class="btn alt small" id="clearNotes">Effacer mes notes</button></div>
+</div>
+</section>
+
+<nav class="wrap pager" aria-label="Projets précédent et suivant">
+<a href="piege-souris.html">← 🐭 Piège à souris</a>
+<a href="lavage-mains.html">🧼 Lavage automatique des mains →</a>
+</nav>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p><a href="../../index.html">← Toutes les formations Bruxelles</a></p>
+<p>EF2D Technologie Fehmi KLABI – Groupe EducFi AEFE</p>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
